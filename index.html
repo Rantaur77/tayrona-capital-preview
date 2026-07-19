@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona Capital. Architects of Prosperity</title>
+<meta name="description" content="A vertically integrated global luxury group built across Tayrona Maisons, Global Finance & Development, and Tayrona Ventures." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<script>
+/* Early class hooks so the entry veil never flashes on repeat visits. */
+document.documentElement.classList.add('js');
+try {
+  if (sessionStorage.getItem('tc-entered') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('tc-entered');
+  }
+} catch (e) {}
+</script>
+<style>
+  /* Let the dawn hero footage read bright and true-to-source. */
+  .vignette { box-shadow: inset 0 0 170px 12px rgba(0,0,0,0.28); }
+  .grain { opacity: 0.026; }
+</style>
+</head>
+<body class="home">
+
+<!-- Entry veil: the mark, the name, one gold line — then the site -->
+<div class="entry" aria-hidden="true">
+  <div class="entry__core">
+    <img class="entry__mark" src="assets/swirl_white.png" alt="" />
+    <span class="entry__word">Tayrona Capital</span>
+    <span class="entry__line"></span>
+  </div>
+</div>
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0b0907"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">T</text></svg>
+</template>
+
+<!-- Scroll-fade backdrop (colour scrubs hero → blue → black) -->
+<div class="scene-bg" aria-hidden="true"></div>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation">
+  <a class="nav__brand" href="#top" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_WHITE.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="project-finance.html" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="sovereign-finance.html" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero hero--home" data-screen-label="Hero">
+    <div class="hero__sticky">
+      <div class="hero__media" aria-hidden="true">
+        <video class="hero__video" src="assets/hero-video.mp4" poster="assets/hero.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <div class="hero__grade"></div>
+      </div>
+      <div class="hero__dim" aria-hidden="true"></div>
+      <div class="hero__cue" aria-hidden="true">
+        <span class="hero__cue-line"></span>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STATEMENT ===================== -->
+  <section class="intro" data-screen-label="Statement">
+    <div class="intro__pin">
+      <div class="intro__inner">
+        <span class="eyebrow intro__eyebrow"><span class="intro-mask"><span class="intro-rise">Tayrona Capital Financial Group</span></span></span>
+        <h1 class="display intro__title"><span class="intro-mask"><span class="intro-rise">Architects of Prosperity</span></span></h1>
+        <p class="intro__statement"><span class="intro-mask"><span class="intro-rise">We do not extract value. We create it.</span></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section about" id="about" data-screen-label="About Tayrona">
+    <div class="container">
+      <div class="about__layout">
+        <span class="eyebrow about__eyebrow reveal">About Tayrona</span>
+        <div class="about__head">
+          <h2 class="h2 reveal" style="--d: 80ms; text-align: left">A Group Built Over Generations</h2>
+        </div>
+
+        <p class="about__lede reveal">
+          Tayrona&rsquo;s story begins not with a transaction but with a place. In the 1960s, the Group&rsquo;s earliest roots were in a colonial hotel brand in South America, a small collection of boutique properties built around <em>hospitality, discretion, and a sense of place.</em>
+        </p>
+      </div>
+
+      <p class="about__coda reveal">From the earth&rsquo;s rarest origins to the institutions that endure.</p>
+      <div class="about__more reveal">
+        <a class="text-link" href="about.html">ABOUT TAYRONA
+→</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OUR MODEL ===================== -->
+  <section class="section model" id="group" data-screen-label="Our Model">
+    <div class="container model__inner">
+      <span class="eyebrow model__eyebrow reveal">The Group</span>
+      <p class="model__statement">
+        <span class="m-line"><span class="m-rise">Self-financed and vertically integrated,</span></span>
+        <span class="m-line"><span class="m-rise">the Group owns each step of the journey:</span></span>
+        <span class="m-line"><span class="m-rise">from the mine to the masterpiece,</span></span>
+        <span class="m-line"><span class="m-rise">the fibre to the atelier,</span></span>
+        <span class="m-line"><span class="m-rise"><em>capital to nation.</em></span></span>
+      </p>
+      <p class="model__sub--accent reveal" style="--d:160ms; font-size: 32px; font-weight: 300">This is not extraction. It is stewardship.</p>
+    </div>
+  </section>
+
+  <!-- ===================== MAISONS ===================== -->
+  <section class="section maisons" id="maisons" data-screen-label="The Maisons">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow reveal">Tayrona Maisons</span>
+        <div class="section__head-main">
+          <h2 class="h2 reveal" style="--d:80ms">Owned by Origin</h2>
+        </div>
+        <p class="section__head-intro reveal" style="--d: 140ms">
+          Each Maison begins with a rare material and the discipline to honour it. Each is governed by a single standard: nothing leaves without integrity.
+        </p>
+      </div>
+
+      <div class="reveal" style="text-align:center; margin-top: clamp(-3rem, -4vh, -2rem); margin-bottom: clamp(2.5rem, 5vh, 3.5rem);">
+        <a class="text-link" href="tayrona-maisons.html">Explore Tayrona Maisons&nbsp; <span class="arrow">&rarr;</span></a>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__seq">Qvinto <span class="dot">&middot;</span> Ameria Riva <span class="dot">&middot;</span> Tayrona Cacao <span class="dot">&middot;</span> Rudis Sylva <span class="dot">&middot;</span> Sagana <span class="dot">&middot;</span>&nbsp;</span>
+          <span class="marquee__seq">Qvinto <span class="dot">&middot;</span> Ameria Riva <span class="dot">&middot;</span> Tayrona Cacao <span class="dot">&middot;</span> Rudis Sylva <span class="dot">&middot;</span> Sagana <span class="dot">&middot;</span>&nbsp;</span>
+        </div>
+      </div>
+
+      <ul class="maisons__list">
+        <li class="maison maison--linked reveal" id="qvinto">
+          <a class="maison__link" href="qvinto.html" aria-label="Qvinto, High Jewellery Maison"></a>
+          <div class="maison__head">
+          <span class="maison__num">I</span>
+          <span class="maison__descriptor">High Jewellery Maison</span>
+            <h3 class="maison__name">Qvinto</h3>
+          </div>
+          <div class="maison__body">
+          <p class="maison__desc">Colombian emeralds, owned from the mountain. Every stone traceable to the source it came from. The house also draws on responsibly sourced gemstones and precious metals from across the Group&rsquo;s origin network. Provenance documented. Craftsmanship uncompromised.</p>
+          <span class="maison__more">Explore <span class="arrow">&rarr;</span></span>
+          </div>
+          <image-slot class="maison__media" id="maison-qvinto" shape="rounded" radius="2" placeholder="Colombian emerald, deep green, geological texture"></image-slot>
+        </li>
+
+        <li class="maison maison--linked reveal" id="ameria-riva">
+          <a class="maison__link" href="ameria-riva.html" aria-label="Ameria Riva, Haute Textile Maison"></a>
+          <div class="maison__head">
+          <span class="maison__num">II</span>
+          <span class="maison__descriptor">Haute Textile Maison</span>
+            <h3 class="maison__name">Ameria Riva</h3>
+          </div>
+          <div class="maison__body">
+          <p class="maison__desc">The rarest fibres of the Peruvian Andes, vicuña, guanaco, alpaca, and llama, secured at the source through conservation-minded partnership and transformed into garments of exceptional refinement, complemented by fine Colombian leather. Heritage at the hand. A house in the lineage of the world&rsquo;s great couturiers.</p>
+          <span class="maison__more">Explore <span class="arrow">&rarr;</span></span>
+          </div>
+          <image-slot class="maison__media" id="maison-ameria" shape="rounded" radius="2" placeholder="Woven textile detail, natural fibre, warm studio light"></image-slot>
+        </li>
+
+        <li class="maison maison--linked reveal" id="tayrona-cacao">
+          <a class="maison__link" href="tayrona-cacao.html" aria-label="Tayrona Cacao, Cacao Maison"></a>
+          <div class="maison__head">
+          <span class="maison__num">III</span>
+          <span class="maison__descriptor">Cacao Maison</span>
+            <h3 class="maison__name">Tayrona Cacao</h3>
+          </div>
+          <div class="maison__body">
+          <p class="maison__desc">Single-origin Ecuadorian cacao, controlled from our own plantations with full traceability and recognised sustainability certification. Conceived as the world&rsquo;s first ultra-luxury cacao maison: a house built around the bean, transformed without compromise into an experience of rare distinction.</p>
+          <span class="maison__more">Explore <span class="arrow">&rarr;</span></span>
+          </div>
+          <image-slot class="maison__media" id="maison-cacao" shape="rounded" radius="2" placeholder="Cacao pod cross-section, deep brown tones, botanical precision"></image-slot>
+        </li>
+
+        <li class="maison maison--linked reveal" id="rudis-sylva">
+          <a class="maison__link" href="rudis-sylva.html" aria-label="Rudis Sylva, Haute Horlogerie Maison"></a>
+          <div class="maison__head">
+          <span class="maison__num">IV</span>
+          <span class="maison__descriptor">Haute Horlogerie Maison</span>
+            <h3 class="maison__name">Rudis Sylva</h3>
+          </div>
+          <div class="maison__body">
+          <p class="maison__desc">Swiss haute horlogerie in the independent watchmaking tradition, home to the Harmonious Oscillator, an architectural breakthrough in mechanical timekeeping. Its dual-balance system corrects the effect of gravity in real time, where a classic tourbillon needs a full minute to compensate. Precision engineered. Deliberately limited. Built to outlast the hand that winds it.</p>
+          <span class="maison__more">Explore <span class="arrow">&rarr;</span></span>
+          </div>
+          <image-slot class="maison__media" id="maison-rudis" shape="rounded" radius="2" placeholder="Watch movement macro, precision finishing, ambient light"></image-slot>
+        </li>
+
+        <li class="maison maison--linked reveal" id="sagana">
+          <a class="maison__link" href="sagana.html" aria-label="Sagana, Ultra-Luxury Hospitality Maison"></a>
+          <div class="maison__head">
+          <span class="maison__num">V</span>
+          <span class="maison__descriptor">Ultra-Luxury Hospitality Maison</span>
+            <h3 class="maison__name">Sagana</h3>
+          </div>
+          <div class="maison__body">
+          <p class="maison__desc">A forthcoming collection of destinations defined by landscape, culture, and the art of genuine welcome. The Sagana concierge extends a single standard of service, conceived for those who value privacy above all.</p>
+          <span class="maison__more">Explore <span class="arrow">&rarr;</span></span>
+          </div>
+          <image-slot class="maison__media" id="maison-sagana" shape="rounded" radius="2" placeholder="Private lodge interior, natural materials, open horizon light"></image-slot>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== GLOBAL FINANCE & DEVELOPMENT ===================== -->
+  <section class="section gfd" id="gfd" data-screen-label="Global Finance &amp; Development">
+
+    <div class="container">
+      <span class="eyebrow gfd__top-eyebrow reveal">Global Finance &amp; Development</span>
+      <div class="gfd__grid">
+        <div class="gfd__sticky">
+          <h2 class="h2 reveal" style="--d:80ms">Structured Capital</h2>
+          <p class="gfd__statement reveal" style="--d:160ms">We finance what nations are built on.</p>
+          <p class="body reveal" style="--d:200ms">
+            Tayrona Capital works as a country partner to governments, institutions, and qualified counterparties, structuring durable initiatives through five programs under defined governance and compliance.
+          </p>
+        </div>
+
+        <div>
+          <ul class="gfd__programs reveal" style="--d:80ms">
+            <li class="gfd__program" id="project-finance"><a class="gfd__program-link" href="project-finance.html"><span class="gfd__program-name">Project Finance</span><span class="gfd__program-more">Explore <span class="arrow">&rarr;</span></span></a></li>
+            <li class="gfd__program" id="sovereign-finance"><a class="gfd__program-link" href="sovereign-finance.html"><span class="gfd__program-name">Sovereign Finance</span><span class="gfd__program-more">Explore <span class="arrow">&rarr;</span></span></a></li>
+            <li class="gfd__program" id="joint-ventures"><a class="gfd__program-link" href="joint-venture.html"><span class="gfd__program-name">Joint Venture</span><span class="gfd__program-more">Explore <span class="arrow">&rarr;</span></span></a></li>
+            <li class="gfd__program" id="capital-enhancement"><a class="gfd__program-link" href="capital-enhancement.html"><span class="gfd__program-name">Capital Enhancement</span><span class="gfd__program-more">Explore <span class="arrow">&rarr;</span></span></a></li>
+            <li class="gfd__program" id="strategic-investment"><a class="gfd__program-link" href="strategic-investment.html"><span class="gfd__program-name">Strategic Investment</span><span class="gfd__program-more">Explore <span class="arrow">&rarr;</span></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-bleed project pillars chart -->
+    <div class="gfd__pillars">
+      <div class="container gfd__pillars-inner">
+        <span class="eyebrow reveal">Our Project Pillars</span>
+        <h2 class="h2 reveal" style="--d:80ms; margin-top: clamp(1.1rem, 2vh, 1.6rem);">What every project must support.</h2>
+        <p class="body reveal" style="--d:140ms; max-width: 58ch; margin: clamp(1rem, 2vh, 1.5rem) auto 0; color: var(--text-dim);">Before the Group commits capital, a project must answer for what it leaves behind, the nation it builds, the work it creates, the revenue it returns, and whether it endures.</p>
+      </div>
+      <div class="container">
+        <div class="v-chain v-chain--four">
+        <div class="v-step reveal" data-screen-label="Nation Building">
+          <h3 class="v-step__name">Nation Building</h3>
+          <p class="v-step__desc">We fund what a country is built from. Hospitals, schools, energy, transport, the assets that raise a nation&rsquo;s floor and hold it there.</p>
+        </div>
+        <div class="v-step reveal" style="--d:80ms" data-screen-label="Employment Creation">
+          <h3 class="v-step__name">Employment Creation</h3>
+          <p class="v-step__desc">A project earns its capital when it puts a region to work. We measure the jobs, the skills, and the livelihoods a project creates, generation after generation.</p>
+        </div>
+        <div class="v-step reveal" style="--d:160ms" data-screen-label="Tax Generation">
+          <h3 class="v-step__name">Tax Generation</h3>
+          <p class="v-step__desc">A project should strengthen the state that hosts it. We weigh the revenue it returns, the revenue that funds the very institutions a nation depends on.</p>
+        </div>
+        <div class="v-step reveal" style="--d:240ms" data-screen-label="Sustainability">
+          <h3 class="v-step__name">Sustainability</h3>
+          <p class="v-step__desc">We build what endures. A project must stand beyond a single cycle, a single market, a single generation, or it does not meet the standard.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="gfd__slogan reveal">Right project. Right purpose. Right legacy.</p>
+      <div class="reveal" style="--d:120ms; text-align:center; margin-top: clamp(2rem, 4vh, 3.25rem);">
+        <a class="text-link" href="global-finance-development.html">Explore Global Finance &amp; Development&nbsp; <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAYRONA VENTURES ===================== -->
+<section class="section ventures" id="ventures" data-screen-label="Tayrona Ventures">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow reveal" style="text-align: left">Tayrona Ventures</span>
+        <div class="section__head-main">
+          <h2 class="h2 reveal" style="--d:80ms">Building the Backbone for Vertical Integration</h2>
+        </div>
+        <p class="section__head-intro reveal" style="--d:140ms">
+          The upstream platforms that make the Group possible, where raw potential becomes industrial capability and cultural infrastructure. A platform is a repeatable capability with defined partners, milestones, and controls, built to become a durable operating business. The Group currently advances three.
+        </p>
+      </div>
+
+      <div class="ventures__grid">
+        <article class="venture v-emeralds venture--linked reveal" id="tayrona-emeralds">
+          <a class="venture__link" href="tayrona-emeralds.html" aria-label="Tayrona Emeralds, Origin Platform"></a>
+          <span class="venture__group">Origin</span>
+          <h3 class="venture__name">Tayrona Emeralds</h3>
+          <p class="venture__desc">Colombian emeralds from the Gachala and Ubala concessions of the Eastern Andes. Owned, controlled, and traceable from the moment they leave the earth. The foundation of everything we craft.</p>
+          <span class="venture__arrow">Explore <span class="arrow">&rarr;</span></span>
+        </article>
+
+        <article class="venture v-mgo venture--linked reveal" id="tayrona-mgo" style="--d:100ms">
+          <a class="venture__link" href="tayrona-mgo.html" aria-label="Tayrona MgO, Industrial Platform"></a>
+          <span class="venture__group">Industrial</span>
+          <h3 class="venture__name">Tayrona MgO</h3>
+          <p class="venture__desc">Magnesium-oxide board and structural insulated panels: fire-resistant, moisture-stable, and built to endure. In a world of accelerating natural disaster, this is the material foundation of sovereign housing and infrastructure designed to last, advancing a long-term Canadian supply base.</p>
+          <span class="venture__arrow">Explore <span class="arrow">&rarr;</span></span>
+        </article>
+
+        <article class="venture v-teg venture--linked reveal" id="tayrona-entertainment" style="--d:200ms">
+          <a class="venture__link" href="tayrona-entertainment-group.html" aria-label="Tayrona Entertainment Group, Cultural Platform"></a>
+          <span class="venture__group">Cultural</span>
+          <h3 class="venture__name">Tayrona Entertainment Group</h3>
+          <p class="venture__desc">Culture and storytelling, carried forward. A heritage in cinema and the arts, renewed for a new generation through film, music, and live performance, and the audiences who will carry it onward.</p>
+          <span class="venture__arrow">Explore <span class="arrow">&rarr;</span></span>
+        </article>
+      </div>
+      <div class="reveal" style="--d:120ms; text-align:center; margin-top: clamp(2.5rem, 5vh, 4rem);">
+        <a class="text-link" href="tayrona-ventures.html">Explore Tayrona Ventures&nbsp; <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRINCIPLES ===================== -->
+  <section class="section principles" id="principles" data-screen-label="Principles">
+    <div class="container principles__inner">
+      <span class="eyebrow reveal" style="display:block; text-align:center; margin-bottom: clamp(1.5rem, 3vh, 2.5rem);">Our Principles</span>
+      <ul class="principles__list">
+        <li class="principles__item reveal">Vertical integration<br>at origin</li>
+        <li class="principles__item reveal">Long-horizon value<br>creation</li>
+        <li class="principles__item reveal">Cultural<br>preservation</li>
+        <li class="principles__item reveal">Sovereign<br>partnership</li>
+      </ul>
+      <p class="principles__closing reveal" style="--d:360ms">We do not follow the world.<br>We build what it will need next.</p>
+      <div class="reveal" style="--d:440ms; text-align:center; margin-top: clamp(2.5rem, 5vh, 4rem);">
+        <a class="text-link" href="principles.html">Read our principles&nbsp; <span class="arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== LEGACY CLOSE ===================== -->
+  <section class="section home-close" data-screen-label="Legacy Close">
+    <div class="container">
+      <span class="home-close__eyebrow reveal">Architects of Prosperity</span>
+      <img class="home-close__logo reveal" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" style="--d:100ms" />
+      <p class="home-close__line">
+        <span class="reveal-line" style="--d:160ms"><span>Building Nations.</span></span>
+        <span class="reveal-line" style="--d:340ms"><span>Creating Prosperity.</span></span>
+        <span class="reveal-line" style="--d:520ms"><span>Shaping Generations.</span></span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="#top" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="project-finance.html">Project Finance</a></li>
+          <li><a href="sovereign-finance.html">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>
+
+<style id="__om-edit-overrides">
+#about >.container :is(h1,h2,h3,h4,h5,h6) >div { text-align: left !important }
+</style>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona Entertainment Group. Cultural Platform. Tayrona Ventures.</title>
+<meta name="description" content="Tayrona Entertainment Group. The cultural platform of Tayrona Ventures. Storytelling, intellectual property, and the seventh art, carrying the Group's work outward to the world." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="ventures.css" />
+<style>
+  /* Hero photograph — full-bleed background, true-to-source treatment. */
+  .vhero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .vhero__scrim {
+    background: linear-gradient(to top,
+      rgba(6,7,6,0.90) 0%,
+      rgba(6,7,6,0.58) 12%,
+      rgba(6,7,6,0.20) 28%,
+      rgba(6,7,6,0.02) 46%,
+      transparent 62%);
+  }
+  .vignette { box-shadow: inset 0 0 160px 10px rgba(0,0,0,0.30); }
+  /* Cinema world: lean into the film grain a touch harder than the siblings. */
+  .grain { opacity: 0.055; }
+
+  /* ==========================================================================
+     TEG AWARD LAYER — oxblood cinema world.
+     Local to this page only. Everything degrades: reduced-motion is killed
+     globally by homepage.css; no-JS keeps all content visible.
+     ========================================================================== */
+
+  /* ---- Hero cinema: slow one-way Ken Burns on the still ---- */
+  .vhero__img {
+    transform: scale(1.03);
+    transform-origin: 50% 38%;
+    animation: tegKen 26s var(--ease-out) 0.3s forwards;
+    will-change: transform;
+  }
+  @keyframes tegKen {
+    from { transform: scale(1.03); }
+    to   { transform: scale(1.08); }
+  }
+
+  /* ---- Ghost typography: an oversized stroke-serif "Cine" behind The Platform ---- */
+  .teg-hasghost { position: relative; overflow: hidden; }
+  .teg-ghost {
+    position: absolute;
+    left: 50%;
+    top: clamp(0.6rem, 3.5vh, 2.4rem);
+    transform: translateX(-50%);
+    z-index: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(9rem, 24vw, 20rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(246, 240, 228, 0.07);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+  }
+  .teg-hasghost .v-position__inner { z-index: 1; }
+
+  /* ---- Projector beam: a warm light wedge sweeping from the top-left
+          corner of The Model, as if thrown across the darkened set ---- */
+  .teg-beam {
+    position: absolute;
+    inset: -16% -8%;
+    z-index: 0;
+    pointer-events: none;
+    transform-origin: 0 0;
+    background:
+      radial-gradient(38% 30% at 2% 2%, rgba(210, 135, 125, 0.16), transparent 72%),
+      conic-gradient(from 96deg at 0% 0%,
+        transparent 0deg,
+        rgba(210, 135, 125, 0.10) 12deg,
+        rgba(162, 59, 54, 0.20) 24deg,
+        rgba(210, 135, 125, 0.05) 38deg,
+        transparent 52deg);
+    mix-blend-mode: screen;
+    animation: tegBeamSway 17s ease-in-out infinite alternate;
+  }
+  @keyframes tegBeamSway {
+    from { transform: rotate(-1.8deg); opacity: 0.85; }
+    to   { transform: rotate(2.2deg);  opacity: 1; }
+  }
+  .v-origin .container { position: relative; z-index: 1; }
+
+  /* ---- The Library: film index — roman numerals, large serif lines,
+          each row warming and turning the reel to its still ---- */
+  .teg-library {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    gap: clamp(1.8rem, 3.4vw, 3.6rem);
+    align-items: center;
+  }
+  .teg-index {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line-soft);
+  }
+  .teg-index__row {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 1.1rem;
+    width: 100%;
+    text-align: left;
+    padding: clamp(0.85rem, 1.6vh, 1.2rem) 0.4rem;
+    border-bottom: 1px solid var(--line-soft);
+    cursor: pointer;
+  }
+  .teg-index__row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(162, 59, 54, 0.18), transparent 72%);
+    opacity: 0;
+    transition: opacity 0.55s var(--ease-out);
+    pointer-events: none;
+  }
+  .teg-index__row:hover::before,
+  .teg-index__row.is-active::before { opacity: 1; }
+  .teg-index__num {
+    position: relative;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    color: var(--text-faint);
+    min-width: 2.4em;
+    transition: color 0.55s var(--ease-out);
+  }
+  .teg-index__name {
+    position: relative;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.2rem, 1.75vw, 1.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--text-dim);
+    transition: color 0.55s var(--ease-out);
+    text-wrap: balance;
+  }
+  .teg-index__row:hover .teg-index__num { color: var(--v-accent-soft); }
+  .teg-index__row:hover .teg-index__name { color: var(--text); }
+  .teg-index__row.is-active .teg-index__num { color: var(--gold); }
+  .teg-index__row.is-active .teg-index__name { color: var(--text); }
+  .teg-index__row:focus-visible {
+    outline: 1px solid var(--line-gold);
+    outline-offset: -1px;
+  }
+  @media (max-width: 1024px) {
+    .teg-library { grid-template-columns: 1fr; gap: 1.7rem; }
+    .teg-index {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(1.2rem, 3vw, 2.4rem);
+    }
+  }
+  @media (max-width: 600px) {
+    .teg-index { grid-template-columns: 1fr; }
+  }
+
+  /* ---- Legacy close: masked line-rise with descender room ---- */
+  .v-legacy .reveal-line {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+    --rev: 2000ms;
+  }
+</style>
+</head>
+<body class="v-teg">
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#160807"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#D2877D" text-anchor="middle">T</text></svg>
+</template>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation" style="--nav-panel-bg: #1B1B1D">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="vhero" data-screen-label="Tayrona Entertainment Group Hero">
+    <div class="vhero__scene" aria-hidden="true">
+      <img class="vhero__img" src="assets/teg-hero.jpg" alt="A young cinephile inside a tunnel of film posters, looking upward." decoding="async" fetchpriority="high" />
+    </div>
+    <div class="vhero__scrim" aria-hidden="true"></div>
+
+    <div class="vhero__inner">
+      <span class="v-eyebrow vhero__eyebrow reveal">Tayrona Ventures <span style="color:var(--gold-deep)">/</span> Cultural Platform</span>
+      <h1 class="vhero__title reveal" style="--d:120ms">Tayrona Entertainment Group</h1>
+      <p class="vhero__sub reveal" style="--d:260ms">We make <span style="color:var(--v-accent-soft)">history</span>.</p>
+    </div>
+
+  </section>
+
+  <!-- ===================== THE PLATFORM ===================== -->
+  <section class="section v-section v-position" data-screen-label="The Platform">
+    <div class="container v-position__inner">
+      <span class="v-eyebrow v-position__eyebrow reveal">The Platform</span>
+      <h2 class="v-position__title reveal" style="--d:80ms">We Are the Group&rsquo;s Voice</h2>
+      <p class="v-position__lede reveal" style="--d:160ms">Tayrona Ventures builds the platforms the Group stands on. Tayrona Entertainment Group is the cultural one.</p>
+      <p class="v-position__note reveal" style="--d:220ms">Every institution needs a voice, a way to reach past its industries and meet the world through story. Tayrona Entertainment Group is that voice. It shapes the Group&rsquo;s work into narrative and owns the intellectual property behind it. It carries that story outward through film, the seventh art, where architecture, music, and memory converge on a single screen.</p>
+      <p class="v-position__note reveal" style="--d:240ms">This is not the finished object. It is how the object reaches the world, and the story that travels with it.</p>
+      <p class="v-position__accent reveal" style="--d:300ms">We do not chase the audience. <span class="gold">We give it something worth keeping.</span></p>
+
+      <div class="v-creedline reveal" style="--d:360ms">
+        <span>Narrative</span><span class="sep">&middot;</span>
+        <span>Cinema</span><span class="sep">&middot;</span>
+        <span>Ownership</span><span class="sep">&middot;</span>
+        <span>Culture</span><span class="sep">&middot;</span>
+        <span>Legacy</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== THE MODEL ===================== -->
+  <section class="section v-section--accent v-origin" data-screen-label="The Model">
+    <div class="container">
+      <div class="v-split">
+        <figure class="v-figure v-split__media" data-magnetic data-screen-label="On set">
+          <image-slot id="teg-model" shape="rect" fit="cover" placeholder="A production in progress: camera, lighting rig, and crew on a darkened set"></image-slot>
+        </figure>
+        <div class="v-split__text">
+          <span class="v-eyebrow v-eyebrow--accent v-split__eyebrow reveal">The Model</span>
+          <h2 class="v-split__title reveal" style="--d:80ms"><span class="ln">We Share in the Story</span><span class="ln">We Help Create.</span></h2>
+          <p class="v-split__lead reveal" style="--d:140ms">Built into the work, not billed against it.</p>
+          <p class="v-split__body reveal" style="--d:200ms">Tayrona Entertainment Group does not stand outside the films it supports. It invests its capability into the film, production, financing, logistics, and distribution. It shares in what that work becomes. The discipline is the one that runs through the whole Group: take a hand in the thing at its origin, carry it through every stage, and keep a record of the journey. A story built this way belongs in part to the house that helped it stand.</p>
+          <p class="v-split__accent reveal" style="--d:280ms">We do not rent our services. We share in the story.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== THE WORK ===================== -->
+  <section class="section v-section v-chainsec" data-screen-label="The Work">
+    <div class="container">
+      <div class="v-chain__head">
+        <span class="v-eyebrow v-chain__eyebrow reveal">The Work</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms">Carried from first page to final cut.</h2>
+      </div>
+      <div class="v-chain">
+        <div class="v-step reveal">
+          <span class="v-step__num">01</span>
+          <h3 class="v-step__name">Story</h3>
+          <p class="v-step__desc">The idea, the script, the world worth building.</p>
+        </div>
+        <div class="v-step reveal" style="--d:80ms">
+          <span class="v-step__num">02</span>
+          <h3 class="v-step__name">Development</h3>
+          <p class="v-step__desc">Financing structured, partners aligned, the production made ready.</p>
+        </div>
+        <div class="v-step reveal" style="--d:160ms">
+          <span class="v-step__num">03</span>
+          <h3 class="v-step__name">Production</h3>
+          <p class="v-step__desc">Cast, craft, and logistics brought together on the floor.</p>
+        </div>
+        <div class="v-step reveal" style="--d:240ms">
+          <span class="v-step__num">04</span>
+          <h3 class="v-step__name">Distribution</h3>
+          <p class="v-step__desc">The finished work carried to audiences in every market.</p>
+        </div>
+        <div class="v-step reveal" style="--d:320ms">
+          <span class="v-step__num">05</span>
+          <h3 class="v-step__name">Stewardship</h3>
+          <p class="v-step__desc">The rights held, the catalogue kept, the story earning across generations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== FROM THE GROUP TO THE WORLD ===================== -->
+  <section class="section v-section--accent v-bridge" data-screen-label="From the Group to the World">
+    <div class="container v-bridge__inner">
+      <div class="v-bridge__text">
+        <span class="v-eyebrow v-eyebrow--accent v-bridge__eyebrow reveal">From First Page to Lasting Work</span>
+        <h2 class="v-bridge__title reveal" style="--d:80ms">Capital that believes in the picture.</h2>
+        <p class="v-split__body v-bridge__body reveal" style="--d:160ms">Tayrona Entertainment Group puts capital behind film. It funds the production and carries it from first page to release. In return, it shares in what the work earns. Not a loan against the story. A stake in it.</p>
+        <p class="v-split__accent reveal" style="--d:240ms">The story earns. <span class="gold">So do we.</span></p>
+        <p class="reveal" style="--d:320ms; margin-top:2.2rem;"><a class="text-link" href="about.html">Discover the Group&nbsp; <span class="arrow">&rarr;</span></a></p>
+      </div>
+      <figure class="v-figure v-bridge__media" data-magnetic data-screen-label="To the world" style="min-height:clamp(320px,46vh,460px)">
+        <image-slot id="teg-bridge" shape="rect" fit="cover" placeholder="A film frame meeting its audience: a lit screen glowing in a darkened hall"></image-slot>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== THE LIBRARY ===================== -->
+  <section class="section v-section v-platessec" data-screen-label="The Library">
+    <div class="container">
+      <div class="v-plates__head">
+        <span class="v-eyebrow v-plates__eyebrow reveal">Award-Winning Films We Backed</span>
+        <h2 class="v-plates__title reveal" style="--d:80ms">Films we backed.<br />Awards they won.</h2>
+      </div>
+      <div class="v-reel reveal" style="--d:60ms" data-screen-label="Films reel">
+        <div class="v-reel__viewport">
+          <article class="v-reel__slide is-active" data-i="0" data-screen-label="Juana La Loca">
+            <div class="v-figure v-reel__media">
+              <image-slot id="teg-film-1" src="assets/films/teg-film-1.webp" shape="rect" fit="cover" placeholder="Juana La Loca, film still"></image-slot>
+            </div>
+            <div class="v-reel__scrim" aria-hidden="true"></div>
+            <div class="v-reel__info">
+              <h3 class="v-reel__title">Juana La Loca <span class="v-reel__alt">(Mad Love)</span></h3>
+              <p class="v-reel__desc">Juana of Castile, love and power at the edge of madness.</p>
+              <span class="v-plate__award v-reel__award">Multiple Goya Awards</span>
+            </div>
+          </article>
+          <article class="v-reel__slide" data-i="1" data-screen-label="Chronicle of a Death Foretold">
+            <div class="v-figure v-reel__media">
+              <image-slot id="teg-film-2" src="assets/films/teg-film-2.webp" shape="rect" fit="cover" placeholder="Chronicle of a Death Foretold, film still"></image-slot>
+            </div>
+            <div class="v-reel__scrim" aria-hidden="true"></div>
+            <div class="v-reel__info">
+              <h3 class="v-reel__title">Chronicle of a Death Foretold</h3>
+              <p class="v-reel__desc">M&aacute;rquez&rsquo;s small town, where everyone knows the killing before it comes.</p>
+              <span class="v-plate__award v-reel__award">Selected at Cannes</span>
+            </div>
+          </article>
+          <article class="v-reel__slide" data-i="2" data-screen-label="The Mission">
+            <div class="v-figure v-reel__media">
+              <image-slot id="teg-film-3" src="assets/films/teg-film-3.webp" shape="rect" fit="cover" placeholder="The Mission, film still"></image-slot>
+            </div>
+            <div class="v-reel__scrim" aria-hidden="true"></div>
+            <div class="v-reel__info">
+              <h3 class="v-reel__title">The Mission</h3>
+              <p class="v-reel__desc">A Jesuit priest, the Guaran&iacute;, and the cost of empire.</p>
+              <span class="v-plate__award v-reel__award">Palme d&rsquo;Or, Cannes</span>
+            </div>
+          </article>
+          <article class="v-reel__slide" data-i="3" data-screen-label="Fitzcarraldo">
+            <div class="v-figure v-reel__media">
+              <image-slot id="teg-film-4" src="assets/films/teg-film-4.webp" shape="rect" fit="cover" placeholder="Fitzcarraldo, film still"></image-slot>
+            </div>
+            <div class="v-reel__scrim" aria-hidden="true"></div>
+            <div class="v-reel__info">
+              <h3 class="v-reel__title">Fitzcarraldo</h3>
+              <p class="v-reel__desc">One man drags a steamship over a mountain to build an opera house.</p>
+              <span class="v-plate__award v-reel__award">Best Director, Cannes</span>
+            </div>
+          </article>
+          <article class="v-reel__slide" data-i="4" data-screen-label="Quo Vadis">
+            <div class="v-figure v-reel__media">
+              <image-slot id="teg-film-5" src="assets/films/teg-film-5.webp" shape="rect" fit="cover" placeholder="Quo Vadis, film still"></image-slot>
+            </div>
+            <div class="v-reel__scrim" aria-hidden="true"></div>
+            <div class="v-reel__info">
+              <h3 class="v-reel__title">Quo Vadis</h3>
+              <p class="v-reel__desc">Rome under Nero, love caught in the turn from empire to faith.</p>
+              <span class="v-plate__award v-reel__award">Multiple Polish Film Awards</span>
+            </div>
+          </article>
+          <article class="v-reel__slide" data-i="5" data-screen-label="Agora">
+            <div class="v-figure v-reel__media">
+              <image-slot id="teg-film-6" src="assets/films/teg-film-6.webp" shape="rect" fit="cover" placeholder="Agora, film still"></image-slot>
+            </div>
+            <div class="v-reel__scrim" aria-hidden="true"></div>
+            <div class="v-reel__info">
+              <h3 class="v-reel__title">Agora</h3>
+              <p class="v-reel__desc">Hypatia of Alexandria, reason against the rising tide.</p>
+              <span class="v-plate__award v-reel__award">Seven Goya Awards</span>
+            </div>
+          </article>
+
+          <button class="v-reel__arrow v-reel__arrow--prev" type="button" data-dir="-1" aria-label="Previous film">&larr;</button>
+          <button class="v-reel__arrow v-reel__arrow--next" type="button" data-dir="1" aria-label="Next film">&rarr;</button>
+        </div>
+      </div>
+      <p class="v-plates__foot reveal" style="--d:120ms">The names change with each film.<br />The hand behind them does not.</p>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== LEGACY CLOSE ===================== -->
+  <section class="section v-section--accent v-legacy" data-screen-label="The Legacy">
+    <div class="container">
+      <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">From story to screen.</span>
+      <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+      <p class="v-legacy__line reveal" style="--d:160ms">We own the origin.<br />We control the journey.<br />We create the extraordinary.</p>
+    </div>
+  </section>
+
+  <!-- ===================== INQUIRE ===================== -->
+  <section class="v-inquire" id="inquire" data-screen-label="Inquire">
+    <div class="container">
+      <div class="v-inquire__wordmark reveal">
+        <h2 class="v-inquire__title">Tayrona Entertainment Group</h2>
+        <span class="v-inquire__caption">The Cultural Platform of Tayrona Ventures</span>
+      </div>
+      <a class="text-link reveal" style="--d:160ms" href="enquire.html?interest=tayrona-entertainment">ENQUIRE WITH TAYRONA ENTERTAINMENT GROUP&nbsp; <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+<script src="ventures.js"></script>
+
+<script>
+/* Films reel — auto-flipping carousel */
+(function () {
+  var reel = document.querySelector('.v-reel');
+  if (!reel) return;
+  var slides = Array.prototype.slice.call(reel.querySelectorAll('.v-reel__slide'));
+  var arrows = Array.prototype.slice.call(reel.querySelectorAll('.v-reel__arrow'));
+  var viewport = reel.querySelector('.v-reel__viewport');
+  var n = slides.length;
+  var cur = 0;
+  var DELAY = 7000;
+  var timer = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function place() {
+    slides.forEach(function (s, i) {
+      var active = i === cur;
+      s.classList.toggle('is-active', active);
+      if (!active) {
+        var before = i < cur;
+        s.style.setProperty('--reel-x', before ? '-6%' : '6%');
+        s.style.setProperty('--reel-r', before ? '8deg' : '-8deg');
+      }
+    });
+  }
+
+  function go(i) {
+    cur = (i + n) % n;
+    place();
+  }
+
+  function start() {
+    if (reduce || timer) return;
+    timer = setInterval(function () { go(cur + 1); }, DELAY);
+  }
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function restart() { stop(); start(); }
+
+  arrows.forEach(function (a) {
+    a.addEventListener('click', function () { go(cur + parseInt(a.dataset.dir, 10)); restart(); });
+  });
+  reel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { go(cur - 1); restart(); }
+    else if (e.key === 'ArrowRight') { go(cur + 1); restart(); }
+  });
+  viewport.addEventListener('mouseenter', stop);
+  viewport.addEventListener('mouseleave', start);
+
+  place();
+  start();
+})();
+</script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

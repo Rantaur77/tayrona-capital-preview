@@ -1,0 +1,784 @@
+/* ==========================================================================
+   TAYRONA CACAO. Cacao Maison. A maison page within the Tayrona Capital
+   system. Inherits homepage.css (type scale, nav, footer, reveal engine).
+   Warmed near-black canvas, roasted cacao as the living accent, canopy
+   green held connective, gold stays the hairline. Award layer: slow hero
+   settle, molten drift behind the Maison statement, cursor-lit rooms,
+   the Route thread that draws on scroll, masked line-rise close.
+   ========================================================================== */
+
+:root {
+  /* QVINTO sub-palette inside the house system
+     Aligned to the homepage: warm near-black canvas, gold hairline,
+     and the homepage's living cacao (the Qvinto row wash + glow). */
+  --bg:            #0D0A07;   /* warmed near-black, the cacao canvas */
+  --bg-raise:      #120E09;   /* raised panel */
+  --bg-cacao:      #2A1A0E;   /* lifted cacao-black, pod-lit not murk */
+  --ink:           #0E0B08;
+
+  --text:          #EDE7DA;   /* homepage primary on dark */
+  --text-dim:      #A89F8E;
+  --text-faint:    #6E665A;
+
+  /* cacao, the living warm accent: roasted bean + amber pod-light */
+  --cacao:         #A96B38;
+  --cacao-deep:    #4A2B17;
+  --cacao-abyss:   #1F1209;
+  --cacao-glow:    rgba(224, 164, 104, 0.30);
+  --cacao-line:    rgba(224, 164, 104, 0.44);
+
+  /* canopy, the secondary rainforest green: connective, used sparingly */
+  --canopy:        #3C5A34;
+  --canopy-bright: #6F9462;
+
+  /* parchment, the single light band */
+  --parchment:     #EDE6D6;
+
+  /* Tayrona Cacao pace: a touch slower than the parent site */
+  --rev: 1300ms;
+
+  --line:          rgba(236, 230, 216, 0.10);
+  --line-soft:     rgba(236, 230, 216, 0.06);
+}
+
+body { background-color: var(--bg); color: var(--text); }
+::selection { background: var(--cacao); color: var(--text); }
+
+/* The vignette goes a touch deeper than the parent site */
+.vignette { box-shadow: inset 0 0 220px 40px rgba(0, 0, 0, 0.55); }
+
+/* Mono eyebrow/label, per the maison label spec */
+.q-eyebrow {
+  font-family: var(--mono);
+  font-size: clamp(0.6rem, 0.72vw, 0.72rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.q-eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+.q-eyebrow--plain::before { display: none; }
+.q-eyebrow--cacao { color: var(--cacao); }
+.q-eyebrow--cacao::before { background: linear-gradient(to right, var(--cacao), transparent); }
+
+/* ==========================================================================
+   GOLD SCROLL SPINE  (consistent with Our History)
+   ========================================================================== */
+.spine {
+  position: fixed;
+  top: 0;
+  left: clamp(1rem, 3vw, 3.2rem);
+  width: 1px;
+  height: 100vh;
+  background: rgba(236, 230, 216, 0.10);
+  z-index: 6000;
+  pointer-events: none;
+}
+.spine__fill {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(to bottom, var(--gold), var(--gold-deep));
+}
+
+/* ==========================================================================
+   HERO. The cacao grove at the edge of night.
+   A full-bleed image slot (opened cacao pod, pale interior, warm amber
+   light within) under baked canopy and pod-glow gradients. Fixed framing:
+   no zoom, no parallax, no cursor-reactive layer (later engineering pass).
+   ========================================================================== */
+.qhero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #0D0A07;
+}
+.qhero__scene { position: absolute; inset: 0; z-index: 0; }
+.qhero__slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+/* photographic grove with a single slow settle: the frame breathes in
+   from 1.06 and comes to rest. Ends at scale(1), so reduced motion and
+   headless capture land on the true framing. */
+.qhero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  display: block;
+  transform-origin: 50% 62%;
+}
+html.js .qhero__img { animation: cacaoHeroSettle 16s var(--ease-out) 0.2s both; }
+@keyframes cacaoHeroSettle {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1); }
+}
+/* baked composition: canopy masses closing in from the edges */
+.qhero__grove {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(44% 36% at 12% 16%, rgba(9, 15, 9, 0.78), transparent 64%),
+    radial-gradient(48% 38% at 88% 12%, rgba(9, 15, 9, 0.8), transparent 64%),
+    radial-gradient(38% 30% at 50% 4%, rgba(7, 11, 7, 0.85), transparent 66%),
+    radial-gradient(42% 38% at 2% 80%, rgba(11, 15, 10, 0.5), transparent 66%),
+    radial-gradient(42% 38% at 98% 82%, rgba(11, 15, 10, 0.5), transparent 66%);
+}
+/* the warm light from within the opened pod, baked, not reactive */
+.qhero__podglow {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  z-index: 1;
+  transform: translateX(-50%);
+  width: min(64vw, 780px);
+  height: 48vh;
+  pointer-events: none;
+  background: radial-gradient(48% 42% at 50% 64%,
+    rgba(224, 164, 104, 0.32),
+    rgba(150, 96, 48, 0.13) 52%,
+    transparent 76%);
+  filter: blur(6px);
+}
+.qhero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top,
+    rgba(13, 10, 7, 0.96) 0%,
+    rgba(13, 10, 7, 0.74) 16%,
+    rgba(13, 10, 7, 0.28) 36%,
+    rgba(13, 10, 7, 0.02) 56%,
+    transparent 72%);
+}
+.qhero__inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 0 var(--margin) clamp(4rem, 9vh, 7rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.qhero__eyebrow { margin-bottom: 1.9rem; }
+.qhero__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(3.4rem, 9vw, 8.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0;
+}
+.qhero__sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  color: var(--gold-soft);
+  margin: 1.6rem 0 0;
+}
+
+/* ==========================================================================
+   SHARED SECTION SCAFFOLD
+   ========================================================================== */
+.q-section { background: var(--bg); border-top: 1px solid var(--line-soft); }
+.q-section--cacao {
+  /* the cacao row wash: pod-lit at top-left, settling to deep roast */
+  background: radial-gradient(135% 240% at 1% -14%, #4a2b17 0%, #261507 34%, #0f0905 100%);
+  position: relative;
+  overflow: hidden;
+}
+.q-section--cacao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 55% at 50% 0%, rgba(224,164,104,0.10), transparent 64%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   MOLTEN VEIL. Deep roasted-brown washes with a gold-lit molten gradient
+   drifting slower than the copy behind the Maison statement (the local
+   twin of Qvinto's .q-parallax — Qvinto.css is not loaded on this page).
+   The rAF scroll handler in the page's inline script moves .c-molten__bg;
+   without JS or with reduced motion the layer simply stands still.
+   ========================================================================== */
+.c-molten {
+  position: relative;
+  overflow: hidden;
+  background: #120B06;
+}
+.c-molten__bg {
+  position: absolute;
+  inset: -55% 0;
+  z-index: 0;
+  background:
+    radial-gradient(56% 40% at 30% 40%, rgba(224, 164, 104, 0.15), transparent 68%),
+    radial-gradient(44% 34% at 68% 30%, rgba(188, 165, 109, 0.08), transparent 70%),
+    radial-gradient(72% 56% at 72% 66%, rgba(111, 71, 39, 0.55), transparent 74%),
+    radial-gradient(120% 90% at 50% 50%, #2A1A0E 0%, #150D07 58%, #0D0A07 100%);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+.c-molten__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(120% 92% at 50% 46%,
+    rgba(13, 10, 7, 0) 0%,
+    rgba(13, 10, 7, 0.42) 68%,
+    rgba(13, 10, 7, 0.78) 100%);
+}
+.c-molten .q-position__inner { z-index: 2; }
+
+/* divider rule with a single sweep of gold light on enter */
+.q-divider {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.q-divider::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-110%);
+  opacity: 0;
+}
+.q-divider.swept::after { animation: ruleSweep 1.9s var(--ease-out) forwards; }
+@keyframes ruleSweep {
+  0%   { transform: translateX(-110%); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateX(360%); opacity: 0; }
+}
+
+/* ==========================================================================
+   POSITIONING
+   ========================================================================== */
+.q-position { text-align: center; }
+.q-position__inner { max-width: 56rem; margin-inline: auto; position: relative; }
+.q-position__eyebrow { margin-bottom: 2.6rem; }
+.q-position__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+}
+.q-position__lede {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.5;
+  color: var(--text);
+  max-width: 40ch;
+  margin: clamp(2rem, 4vh, 3rem) auto 0;
+  text-wrap: balance;
+}
+.q-position__note {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.7;
+  color: var(--text-dim);
+  max-width: 46ch;
+  margin: clamp(1.4rem, 2.6vh, 2rem) auto 0;
+  text-wrap: pretty;
+}
+.q-position__accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  color: var(--cacao);
+  margin: clamp(2.2rem, 4vh, 3rem) 0 0;
+  letter-spacing: 0.01em;
+}
+.q-position__accent .gold { color: var(--gold-soft); }
+.q-position__coda {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1rem, 1.35vw, 1.22rem);
+  color: var(--cacao);
+  margin: clamp(1.4rem, 3vh, 2.2rem) 0 0;
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   EDITORIAL SPLIT  (origin, lapidary)
+   ========================================================================== */
+.q-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+.q-split--reverse .q-split__media { order: 2; }
+.q-split--reverse .q-split__text { order: 1; }
+.q-split__text { max-width: 38ch; }
+.q-split__eyebrow { margin-bottom: 1.8rem; }
+.q-split__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 1.8rem;
+  text-wrap: balance;
+}
+.q-split__lead {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  margin: 0 0 1.9rem;
+  text-wrap: balance;
+}
+.q-split__body {
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+.q-split__body + .q-split__body { margin-top: 1.3rem; }
+.q-split__accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+  color: var(--gold-soft);
+  margin: 2rem 0 0;
+}
+
+/* ==========================================================================
+   MAGNETIC, GEM-LIT FIGURE
+   gentle scale + soft cacao rim-light on hover; JS adds a restrained drift
+   ========================================================================== */
+.q-figure {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  background: radial-gradient(120% 105% at 50% 28%, #241709 0%, #140D06 46%, #0C0804 100%);
+  transition: transform 0.85s var(--ease-out),
+              box-shadow 0.85s var(--ease-out),
+              border-color 0.85s var(--ease-out);
+  will-change: transform;
+}
+.q-figure:hover {
+  border-color: var(--cacao-line);
+  box-shadow:
+    0 34px 90px -34px rgba(0, 0, 0, 0.78),
+    0 0 52px -8px var(--cacao-glow),
+    inset 0 0 0 1px rgba(15, 107, 82, 0.28);
+}
+.q-figure__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.q-figure image-slot,
+.q-figure .image-slot { width: 100%; height: 100%; }
+.q-figure__cap {
+  position: absolute;
+  left: 1.2rem;
+  bottom: 1.1rem;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(236, 230, 216, 0.62);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+.q-figure__cap .dot { color: var(--gold); margin: 0 0.5rem; }
+
+.q-split__media { height: clamp(360px, 52vh, 560px); }
+
+/* Origin: the specimen frame spans the full height of the text column,
+   from the top of the headline to the baseline of the gold accent. */
+.q-origin .q-split { align-items: stretch; grid-template-columns: 0.9fr 1.1fr; }
+.q-origin .q-split__media { height: auto; min-height: clamp(360px, 52vh, 560px); }
+.q-origin .q-split__text { max-width: 50ch; }
+.q-split__title .nowrap { white-space: nowrap; }
+.q-split__title .ln { display: block; }
+
+/* ==========================================================================
+   THE EXPERIENCES. The maison you walk through.
+   ========================================================================== */
+.q-experiences__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+}
+.q-experiences__eyebrow { margin-bottom: 1.6rem; }
+.q-experiences__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.q-experiences__intro {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--text-dim);
+  max-width: 44ch;
+  margin: 1.6rem auto 0;
+  text-wrap: balance;
+}
+.q-rooms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.4rem, 2.2vw, 2.2rem);
+}
+/* Spotlight room card: a quiet frame that warms under the cursor.
+   The pod-light glow tracks the pointer via --sx/--sy (inline script),
+   the local twin of the homepage .venture__spot pattern. */
+.q-room {
+  position: relative;
+  padding: clamp(1rem, 1.5vw, 1.4rem) clamp(1rem, 1.5vw, 1.4rem) clamp(1.6rem, 2.2vw, 2rem);
+  border: 1px solid var(--line-soft);
+  background: rgba(246, 240, 228, 0.012);
+  overflow: hidden;
+  transition: border-color 0.6s var(--ease-out);
+}
+.q-room:hover { border-color: rgba(224, 164, 104, 0.26); }
+.q-room__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 40%),
+    rgba(224, 164, 104, 0.13), transparent 72%);
+  transition: opacity 0.6s var(--ease-out);
+}
+.q-room:hover .q-room__spot { opacity: 1; }
+.q-room > :not(.q-room__spot) { position: relative; z-index: 1; }
+.q-room__media { height: clamp(280px, 38vh, 420px); margin: 0; }
+.q-room__below { margin-top: 1.4rem; }
+.q-room__name {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0 0 0.7rem;
+}
+.q-room__desc {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   ROUTE OF CACAO. The single parchment band: Sagana at the source.
+   ========================================================================== */
+.q-route {
+  position: relative;
+  background: var(--parchment);
+  text-align: center;
+  border-top: 1px solid var(--line-soft);
+}
+.q-route__inner { max-width: 54rem; margin-inline: auto; }
+
+/* The journey thread: a gold plumb line dropping from the dark of the
+   boutique into the parchment of the estate, drawing itself on scroll
+   (scaleY driven by the inline rAF handler) toward a small stop marker.
+   Without JS, or under reduced motion, the thread stands fully drawn. */
+.q-route__thread {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: clamp(4.5rem, 9vh, 6.5rem);
+  background: rgba(138, 111, 60, 0.16);
+}
+.q-route__thread-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(to bottom, #8A6F3C, rgba(138, 111, 60, 0.45));
+  transform-origin: top center;
+}
+.q-route__thread::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 5px;
+  height: 5px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #8A6F3C;
+  opacity: 0.65;
+}
+.q-route .q-eyebrow { color: var(--gold-deep, #8A6F3C); }
+.q-route .q-eyebrow::before { background: linear-gradient(to right, var(--gold-deep, #8A6F3C), transparent); }
+.q-route__eyebrow { margin-bottom: 2.2rem; }
+.q-route__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #2E1B0E;
+  margin: 0;
+}
+.q-route__body {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.75;
+  color: #5A4632;
+  max-width: 52ch;
+  margin: clamp(1.6rem, 3vh, 2.4rem) auto 0;
+  text-wrap: pretty;
+}
+.q-route__accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  color: var(--cacao-deep);
+  margin: clamp(2rem, 4vh, 3rem) 0 0;
+}
+.q-route__sagana {
+  display: block;
+  width: clamp(158px, 17vw, 200px);
+  height: auto;
+  margin: clamp(2.6rem, 5.5vh, 4rem) auto 0;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   BOUTIQUE ARCHITECTURE — full-bleed gem-lit interior
+   ========================================================================== */
+.q-boutique {
+  position: relative;
+  min-height: 92svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-top: 1px solid var(--line-soft);
+  background: #120C06;
+}
+.q-boutique__media { position: absolute; inset: 0; z-index: 0; }
+.q-boutique .q-figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  background: #120C06;
+}
+.q-boutique .q-figure:hover { transform: none; box-shadow: none; }
+.q-boutique__grade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to top, rgba(13,10,7,0.9) 0%, rgba(13,10,7,0.58) 19%, rgba(13,10,7,0.2) 42%, rgba(13,10,7,0.02) 62%, transparent 74%),
+    linear-gradient(to right, rgba(13,10,7,0.66) 0%, rgba(13,10,7,0.3) 26%, rgba(13,10,7,0.0) 50%);
+  pointer-events: none;
+}
+.q-boutique__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 0 var(--margin) clamp(3.5rem, 8vh, 6rem);
+}
+.q-boutique__eyebrow { margin-bottom: 1.6rem; }
+.q-boutique__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2.4rem, 5.5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.q-boutique__cap {
+  margin-top: 1.6rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(236, 230, 216, 0.5);
+}
+.q-boutique__body { max-width: 46ch; margin-top: 1.6rem; }
+
+/* ==========================================================================
+   LEGACY CLOSE
+   ========================================================================== */
+.q-legacy {
+  text-align: center;
+  border-top: 1px solid var(--line-gold);
+}
+.q-legacy__eyebrow { margin-bottom: 2.4rem; }
+.q-legacy__logo {
+  width: 196px;
+  height: 82px;
+  display: block;
+  margin: 0 auto 2.4rem;
+  opacity: 0.95;
+}
+.q-legacy__line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+  line-height: 1.45;
+  color: var(--gold-soft);
+  margin: 0 auto;
+  text-wrap: balance;
+}
+/* masked line-rise close: room for italic descenders, a slower rise */
+.q-legacy .reveal-line {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  --rev: 1800ms;
+}
+
+/* ==========================================================================
+   INQUIRE band
+   ========================================================================== */
+.q-inquire {
+  text-align: center;
+  background: var(--bg);
+  border-top: 1px solid var(--line-soft);
+  padding-block: clamp(4.5rem, 9vh, 8rem);
+}
+.q-inquire__eyebrow { margin-bottom: 1.8rem; }
+.q-inquire__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--text);
+  margin: 0;
+  text-wrap: balance;
+  transition: color 0.4s ease;
+}
+
+/* Wordmark link into the Qvinto maison route */
+.q-inquire__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  margin-bottom: 2.8rem;
+}
+/* Title underline draws in from center on desktop hover */
+.q-inquire__title {
+  position: relative;
+}
+.q-inquire__title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+  box-shadow: 0 0 5px rgba(188, 165, 109, 0.45);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.q-inquire__caption {
+  font-family: var(--mono);
+  font-size: clamp(0.6rem, 0.72vw, 0.72rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #BCA56D;
+  transition: color 0.4s ease;
+}
+@media (hover: hover) {
+  .q-inquire__wordmark:hover .q-inquire__title::after { transform: scaleX(1); }
+  .q-inquire__wordmark:hover .q-inquire__caption { color: var(--glow, #E0A468); }
+}
+.q-inquire .text-link { font-size: 0.8rem; }
+.q-inquire .text-link::after {
+  background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+  box-shadow: 0 0 5px rgba(188, 165, 109, 0.45);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .q-split { grid-template-columns: 1fr; gap: 2.5rem; }
+  .q-split--reverse .q-split__media { order: 0; }
+  .q-split--reverse .q-split__text { order: 0; }
+  .q-split__text { max-width: none; }
+  .q-origin .q-split { align-items: stretch; }
+  .q-origin .q-split__media { height: clamp(360px, 52vh, 560px); min-height: 0; }
+  .q-rooms { grid-template-columns: 1fr; gap: 2.4rem; }
+  .q-room__media { height: clamp(280px, 44vh, 400px); }
+}
+@media (max-width: 680px) {
+  .spine { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-divider.swept::after { animation: none !important; opacity: 0 !important; }
+  html.js .qhero__img { animation: none !important; transform: none !important; }
+  .c-molten__bg { transform: none !important; }
+  .q-route__thread-fill { transform: none !important; }
+}

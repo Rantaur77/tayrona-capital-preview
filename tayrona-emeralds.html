@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona Emeralds. Origin Platform. Tayrona Ventures.</title>
+<meta name="description" content="Tayrona Emeralds. The origin platform of Tayrona Ventures. Colombian emeralds owned and traced from the Gachala and Ubala concessions of the Eastern Andes, upstream of Qvinto." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="ventures.css" />
+<style>
+  /* ===== Tayrona Emeralds — photographic hero, true-to-source (bright, no colour dimming) ===== */
+  .vhero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block; }
+  /* Text-legibility scrim only: anchored bottom-left, weighted away from the
+     emerald on the right so the image stays bright and true to colour. */
+  .vhero__scrim {
+    background:
+      linear-gradient(to top,
+        rgba(4,8,7,0.90) 0%,
+        rgba(4,8,7,0.55) 13%,
+        rgba(4,8,7,0.14) 30%,
+        rgba(4,8,7,0.00) 46%),
+      linear-gradient(to right,
+        rgba(4,8,7,0.42) 0%,
+        rgba(4,8,7,0.10) 34%,
+        rgba(4,8,7,0.00) 58%);
+  }
+
+  /* ===== AWARD LAYER (page-local) — the geological emerald world ===== */
+
+  /* Deeper, rawer accent washes than the shared Ventures default: this is the
+     mountain register (#14463a), not the boutique. Page-scoped override. */
+  body.v-emeralds {
+    --v-wash-from: #14463a;
+    --v-wash-mid:  #0c2e24;
+    --v-wash-to:   #071710;
+  }
+
+  /* ---- 1. Hero cinema: slow Ken Burns push-in on the mine-face photo ---- */
+  html.js .vhero__img {
+    animation: emKenBurns 16s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+    transform-origin: 60% 45%;
+    will-change: transform;
+  }
+  @keyframes emKenBurns {
+    from { transform: scale(1.03); }
+    to   { transform: scale(1.08); }
+  }
+  /* masked line-rise for the hero title (descender room for the italic y) */
+  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
+
+  /* ---- 2. Ghost stroke-type behind the Positioning statement ---- */
+  .em-ghost-host { position: relative; overflow: hidden; }
+  .em-ghost-host .v-position__inner { z-index: 1; }
+  .em-ghost {
+    position: absolute;
+    left: 50%;
+    top: clamp(0.5rem, 4vh, 2.5rem);
+    transform: translateX(-50%) translateY(var(--em-ghost-y, 0px));
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(7rem, 22vw, 19rem);
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(88, 188, 149, 0.10);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  /* ---- 3. Traceability: the gold chain-of-custody thread ---- */
+  .v-chainsec .v-chain { position: relative; }
+  .em-thread {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
+    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
+    transform: scaleX(var(--em-thread, 0));
+    transform-origin: left center;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+  }
+  html:not(.js) .em-thread { display: none; }
+  .v-chainsec .v-step::before {
+    transition: background-color 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+  }
+  .v-chainsec .v-step.lit::before {
+    background: var(--gold-soft);
+    box-shadow: 0 0 14px 3px rgba(203, 183, 131, 0.72);
+  }
+  .v-chainsec .v-step__num { transition: color 0.7s var(--ease-out); }
+  .v-chainsec .v-step.lit .v-step__num { color: var(--gold-soft); }
+
+  /* ---- 4. Beyond the Emerald: drifting crystal veil (parallax texture) ---- */
+  .em-parallax { position: relative; overflow: hidden; }
+  .em-parallax .em-parallax__bg {
+    position: absolute;
+    inset: -55% 0;
+    z-index: 0;
+    background-image: url('assets/emerald-origin-crystal.jpg');
+    background-size: cover;
+    background-position: center;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+  .em-parallax .em-parallax__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(125% 100% at 50% 40%, rgba(6, 18, 13, 0.68) 0%, rgba(5, 15, 11, 0.80) 55%, rgba(3, 10, 7, 0.92) 100%),
+      linear-gradient(160deg, rgba(20, 70, 58, 0.28), rgba(7, 23, 16, 0.10));
+  }
+  .em-parallax .container { position: relative; z-index: 2; }
+
+  /* ---- 5. Legacy close: masked line-rise, slow and deliberate ---- */
+  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
+
+  /* ---- Reduced motion: everything settles, nothing hides ---- */
+  @media (prefers-reduced-motion: reduce) {
+    html.js .vhero__img { animation: none !important; transform: none !important; }
+    .em-parallax .em-parallax__bg { transform: none !important; }
+    .em-ghost { transform: translateX(-50%) !important; }
+    .em-thread { transform: scaleX(1) !important; }
+  }
+</style>
+</head>
+<body class="v-emeralds">
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#08160F"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#58BC95" text-anchor="middle">E</text></svg>
+</template>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation" style="--nav-panel-bg: #11201A">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="vhero" data-screen-label="Tayrona Emeralds Hero">
+    <div class="vhero__scene" aria-hidden="true">
+      <img class="vhero__img" src="assets/emeralds-hero.jpg" alt="A raw emerald crystal in quartz matrix at the mine face." decoding="async" fetchpriority="high" />
+    </div>
+    <div class="vhero__scrim" aria-hidden="true"></div>
+
+    <div class="vhero__inner">
+      <span class="v-eyebrow vhero__eyebrow reveal">Tayrona Ventures <span style="color:var(--gold-deep)">/</span> Origin Platform</span>
+      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>Tayrona Emeralds</span></span></h1>
+      <p class="vhero__sub reveal" style="--d:260ms">From the source of civilization,<br />to the future of <span class="em">luxury</span>.</p>
+    </div>
+
+  </section>
+
+  <!-- ===================== POSITIONING ===================== -->
+  <section class="section v-section v-position em-ghost-host" data-screen-label="The Platform">
+    <span class="em-ghost" aria-hidden="true">Origin</span>
+    <div class="container v-position__inner">
+      <span class="v-eyebrow v-position__eyebrow reveal">The Platform</span>
+      <h2 class="v-position__title reveal" style="--d:80ms">We Begin at the Source</h2>
+      <p class="v-position__lede reveal" style="--d:160ms">Tayrona Ventures builds the platforms the Group stands on. Tayrona Emeralds is the first of them.</p>
+      <p class="v-position__note reveal" style="--d:220ms">It is the origin platform behind the Group&rsquo;s high jewellery, working the Colombian emerald where it begins and built to carry the coloured stones, diamonds, and gold its Maisons draw on. Each stone is owned, controlled, and traced from the seam onward. This is not the jewel. It is the ground the jewel is drawn from, and the record that follows it forward.</p>
+      <p class="v-position__accent reveal" style="--d:300ms">We do not extract value. <span class="gold">We create it.</span></p>
+
+      <div class="v-creedline reveal" style="--d:360ms">
+        <span>Ownership</span><span class="sep">&middot;</span>
+        <span>Transparency</span><span class="sep">&middot;</span>
+        <span>Provenance</span><span class="sep">&middot;</span>
+        <span>Traceability</span><span class="sep">&middot;</span>
+        <span>Authenticity</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== ORIGIN & OWNERSHIP ===================== -->
+  <section class="section v-section--accent v-origin" data-screen-label="Origin &amp; Ownership">
+    <div class="container">
+      <div class="v-split">
+        <figure class="v-figure v-split__media" data-magnetic data-screen-label="Source specimen">
+          <div class="v-figure__bg" style="background-image:url('assets/emerald-2020s.jpg')"></div>
+        </figure>
+        <div class="v-split__text">
+          <span class="v-eyebrow v-eyebrow--accent v-split__eyebrow reveal">Origin &amp; Ownership</span>
+          <h2 class="v-split__title reveal" style="--d:80ms"><span class="ln">Gachal&aacute; and Ubal&aacute;,</span><span class="ln">the Eastern Andes.</span></h2>
+          <p class="v-split__lead reveal" style="--d:140ms">Owned from the moment it leaves the earth.</p>
+          <p class="v-split__body reveal" style="--d:200ms">The finest Colombian emeralds rise from the Gachal&aacute; and Ubal&aacute; concessions of the Eastern Andes, where Tayrona Emeralds works the source upstream of the Maison. Each stone is held rather than bought, controlled from the seam to the sorting table, and recorded at every step. What reaches Qvinto carries its origin with it.</p>
+          <p class="v-split__accent reveal" style="--d:280ms">We do not buy the stone. We own it from the ground.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== TRACEABILITY CHAIN ===================== -->
+  <section class="section v-section v-chainsec" data-screen-label="Traceability">
+    <div class="container">
+      <div class="v-chain__head">
+        <span class="v-eyebrow v-chain__eyebrow reveal">Provenance</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms">A record kept from rock to hand.</h2>
+      </div>
+      <div class="v-chain">
+        <div class="em-thread" aria-hidden="true"></div>
+        <div class="v-step reveal">
+          <span class="v-step__num">01</span>
+          <h3 class="v-step__name">Source</h3>
+          <p class="v-step__desc">Gachal&aacute; and Ubal&aacute;, the emerald belt of the Eastern Andes.</p>
+        </div>
+        <div class="v-step reveal" style="--d:80ms">
+          <span class="v-step__num">02</span>
+          <h3 class="v-step__name">Recovery</h3>
+          <p class="v-step__desc">Lifted from the seam under our own control, not a contract for it.</p>
+        </div>
+        <div class="v-step reveal" style="--d:160ms">
+          <span class="v-step__num">03</span>
+          <h3 class="v-step__name">Sorting</h3>
+          <p class="v-step__desc">Graded and selected by hand, stone by stone.</p>
+        </div>
+        <div class="v-step reveal" style="--d:240ms">
+          <span class="v-step__num">04</span>
+          <h3 class="v-step__name">Record</h3>
+          <p class="v-step__desc">Documented provenance held at each step of the way.</p>
+        </div>
+        <div class="v-step reveal" style="--d:320ms">
+          <span class="v-step__num">05</span>
+          <h3 class="v-step__name">To the Maison</h3>
+          <p class="v-step__desc">Delivered to Qvinto, ready to be released as light.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== BRIDGE TO QVINTO ===================== -->
+  <section class="section v-section--accent v-bridge" data-screen-label="From Origin to Maison">
+    <div class="container v-bridge__inner">
+      <div class="v-bridge__text">
+        <span class="v-eyebrow v-eyebrow--accent v-bridge__eyebrow reveal">From Origin to Maison</span>
+        <h2 class="v-bridge__title reveal" style="--d:80ms">The foundation of everything we craft.</h2>
+        <p class="v-split__body v-bridge__body reveal" style="--d:160ms">Tayrona Emeralds is where the Group&rsquo;s vertical integration begins. The stone it recovers, owns, and documents is the same stone Qvinto cuts and sets, one discipline carried unbroken from the mountain to the hand that wears it. Every material the platform holds travels the same way, origin intact, to whichever Maison it serves.</p>
+        <div class="v-bridge__flow reveal" style="--d:240ms">
+          <span class="v-bridge__node is-accent">The Source</span>
+          <span class="v-bridge__arrow">&rarr;</span>
+          <span class="v-bridge__node">The Stone</span>
+          <span class="v-bridge__arrow">&rarr;</span>
+          <span class="v-bridge__node is-gold">Qvinto</span>
+        </div>
+        <p class="reveal" style="--d:320ms; margin-top:2.2rem;"><a class="text-link" href="qvinto.html">Enter the Qvinto Maison&nbsp; <span class="arrow">&rarr;</span></a></p>
+      </div>
+      <figure class="v-figure v-bridge__media" data-magnetic data-screen-label="Maison image" style="min-height:clamp(320px,46vh,460px)">
+        <image-slot id="em-bridge" shape="rect" fit="cover" placeholder="Cut Colombian emerald beside its rough, the same stone before and after Qvinto"></image-slot>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== SPECIMEN PLATES ===================== -->
+  <section class="section v-section v-platessec" data-screen-label="The Source">
+    <div class="container">
+      <div class="v-plates__head">
+        <span class="v-eyebrow v-plates__eyebrow reveal">The Source</span>
+        <h2 class="v-plates__title reveal" style="--d:80ms">From the Mountain</h2>
+      </div>
+      <div class="v-plates">
+        <figure class="v-figure v-plate reveal" data-magnetic data-screen-label="Plate I">
+          <image-slot id="em-plate-1" shape="rect" fit="cover" placeholder="The seam: emerald in dark schist, in situ at Gachala"></image-slot>
+        </figure>
+        <figure class="v-figure v-plate reveal" data-magnetic style="--d:100ms" data-screen-label="Plate II">
+          <image-slot id="em-plate-2" shape="rect" fit="cover" placeholder="Recovery: raw emerald crystals freed from host rock, on the sorting cloth"></image-slot>
+        </figure>
+        <figure class="v-figure v-plate reveal" data-magnetic style="--d:200ms" data-screen-label="Plate III">
+          <image-slot id="em-plate-3" shape="rect" fit="cover" placeholder="Sorting: graded emerald rough laid out by hand under even light"></image-slot>
+        </figure>
+      </div>
+      <p class="v-plates__foot reveal" style="--d:120ms">We do not promise provenance. We document it.</p>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== BEYOND THE EMERALD ===================== -->
+  <section class="section v-section--accent v-position v-beyond em-parallax" data-screen-label="Beyond the Emerald">
+    <div class="em-parallax__bg" aria-hidden="true"></div>
+    <div class="em-parallax__veil" aria-hidden="true"></div>
+    <div class="container v-position__inner">
+      <span class="v-eyebrow v-position__eyebrow reveal">Beyond the Emerald</span>
+      <h2 class="v-position__title reveal" style="--d:80ms">The emerald leads. It is not the only stone we hold.</h2>
+      <p class="v-position__lede reveal" style="--d:160ms">One discipline, carried across every material of high jewellery.</p>
+      <p class="v-position__note reveal" style="--d:220ms">What Tayrona Emeralds does for the Colombian emerald, it does for every material the Group&rsquo;s high jewellery is built from: sapphires and other gemstones, diamonds, and gold. Each is owned, controlled, and recorded from origin, held to the standard the emerald sets. Qvinto takes the greater share today. The platform is extending the same stones and gold to Rudis Sylva, where origin weighs on the timepiece as it does on the jewel.</p>
+
+      <div class="v-creedline reveal" style="--d:300ms">
+        <span class="is-accent">Colombian Emeralds</span><span class="sep">&middot;</span>
+        <span class="is-sapphire">Sapphires</span><span class="sep">&middot;</span>
+        <span class="is-diamond">Diamonds</span><span class="sep">&middot;</span>
+        <span class="is-gold">Gold</span>
+      </div>
+
+      <p class="v-beyond__closer reveal" style="--d:360ms">We do not source the rare. We hold it at the start.</p>
+    </div>
+  </section>
+
+  <!-- ===================== LEGACY CLOSE ===================== -->
+  <section class="section v-section--accent v-legacy" data-screen-label="The Legacy">
+    <div class="container">
+      <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">From the rock to the hand.</span>
+      <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+      <p class="v-legacy__line">
+        <span class="reveal-line" style="--d:160ms"><span>We own the origin.</span></span>
+        <span class="reveal-line" style="--d:340ms"><span>We control the journey.</span></span>
+        <span class="reveal-line" style="--d:520ms"><span>We create the extraordinary.</span></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== INQUIRE ===================== -->
+  <section class="v-inquire" id="inquire" data-screen-label="Inquire">
+    <div class="container">
+      <div class="v-inquire__wordmark reveal">
+        <h2 class="v-inquire__title">Tayrona Emeralds</h2>
+        <span class="v-inquire__caption">The origin platform of Tayrona Ventures</span>
+      </div>
+      <a class="text-link reveal" style="--d:160ms" href="enquire.html?interest=tayrona-emeralds">ENQUIRE WITH TAYRONA EMERALDS&nbsp; <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+<script src="ventures.js"></script>
+
+<script>
+/* Tayrona Emeralds — page-local award layer:
+   1) gold chain-of-custody thread drawing itself through the Traceability steps,
+   2) crystal-texture parallax drift behind Beyond the Emerald,
+   3) slow drift on the ghost "Origin" stroke-type.
+   All rAF-driven, guarded for reduced motion and missing elements. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var thread = document.querySelector('.em-thread');
+  var chain = document.querySelector('.v-chainsec .v-chain');
+  var steps = chain ? Array.prototype.slice.call(chain.querySelectorAll('.v-step')) : [];
+  var ghost = document.querySelector('.em-ghost');
+  var ghostHost = document.querySelector('.em-ghost-host');
+  var pxItems = Array.prototype.slice.call(document.querySelectorAll('.em-parallax'))
+    .map(function (s) { return { s: s, bg: s.querySelector('.em-parallax__bg') }; })
+    .filter(function (o) { return o.bg; });
+
+  if (reduce) {
+    /* settle everything: thread fully drawn, every custody step lit */
+    if (thread) thread.style.setProperty('--em-thread', '1');
+    steps.forEach(function (st) { st.classList.add('lit'); });
+    return;
+  }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+
+    /* chain-of-custody thread */
+    if (thread && chain) {
+      var r = chain.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
+      thread.style.setProperty('--em-thread', p.toFixed(4));
+      var n = steps.length || 1;
+      steps.forEach(function (st, i) {
+        st.classList.toggle('lit', p >= (i + 0.55) / n);
+      });
+    }
+
+    /* crystal parallax drift */
+    pxItems.forEach(function (o) {
+      var rr = o.s.getBoundingClientRect();
+      var pp = Math.max(0, Math.min(1, (vh - rr.top) / (vh + rr.height)));
+      o.bg.style.transform = 'translate3d(0,' + ((pp - 0.5) * 34).toFixed(3) + '%,0)';
+    });
+
+    /* ghost type drift */
+    if (ghost && ghostHost) {
+      var gr = ghostHost.getBoundingClientRect();
+      var gp = Math.max(0, Math.min(1, (vh - gr.top) / (vh + gr.height)));
+      ghost.style.setProperty('--em-ghost-y', ((gp - 0.5) * 56).toFixed(2) + 'px');
+    }
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+
+  if (thread || pxItems.length || ghost) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+})();
+</script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

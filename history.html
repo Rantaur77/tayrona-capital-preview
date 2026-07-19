@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona Capital. Our History</title>
+<meta name="description" content="A Group Built Over Generations, the history of Tayrona Capital." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<style>
+  /* Unify header/heading text to the body off-white (#EDE7DA) */
+  :root { --vellum: #EDE7DA; }
+  /* Footer column links match header text; gold on hover (unchanged) */
+  .footer__col li a { color: #EDE7DA; }
+
+  /* ---- Progress spine ---- */
+  .spine {
+    position: fixed;
+    top: 0;
+    left: clamp(1rem, 3vw, 3.2rem);
+    width: 1px;
+    height: 100vh;
+    background: rgba(246, 240, 228, 0.10);
+    z-index: 6000;
+    pointer-events: none;
+  }
+  .spine__fill {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 0;
+    background: linear-gradient(to bottom, var(--gold), var(--gold-deep));
+  }
+
+  /* ---- Hero ---- */
+  .hist-hero { min-height: 100svh; }
+  .hist-hero .hero__photo { filter: saturate(0.6) brightness(0.7) contrast(1.05); }
+  .hist-hero .hero__grade {
+    background:
+      linear-gradient(90deg, rgba(6,9,16,0.55) 0%, rgba(6,9,16,0.12) 36%, transparent 60%),
+      linear-gradient(180deg, rgba(8,14,26,0.5) 0%, rgba(8,14,26,0.1) 22%, rgba(8,14,26,0) 46%, rgba(6,8,14,0.55) 82%, rgba(6,8,14,0.9) 100%),
+      linear-gradient(0deg, rgba(10,22,40,0.28), rgba(10,22,40,0.28));
+  }
+  .hist-hero .hero__inner { max-width: var(--maxw); }
+  .hist-hero-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 5.4vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--vellum);
+    max-width: 15ch;
+    margin: 1.6rem 0 0;
+  }
+  .hist-standfirst {
+    margin-top: 1.8rem;
+    max-width: 50ch;
+    font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+    line-height: 1.7;
+    color: var(--vellum);
+    font-weight: 300;
+  }
+
+  /* ---- Chapters ---- */
+  .chapter {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100svh;
+    border-top: 1px solid var(--line-soft);
+  }
+  .chapter__media {
+    position: relative;
+    overflow: hidden;
+    min-height: 56vh;
+  }
+  .chapter__img {
+    position: absolute;
+    inset: -12% 0;
+    will-change: transform;
+  }
+  .chapter__img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7,6,5,0.25), transparent 30%, transparent 50%, rgba(7,6,5,0.78));
+  }
+  .chapter__cap {
+    position: absolute;
+    left: clamp(2.6rem, 4vw, 3.6rem);
+    bottom: clamp(1.4rem, 3vh, 2.2rem);
+    z-index: 2;
+    max-width: calc(100% - clamp(4rem, 7vw, 6rem));
+  }
+  .chapter__cap-title {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+    line-height: 1.1;
+    color: var(--vellum);
+    white-space: nowrap;
+  }
+  .chapter__cap-loc {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-top: 0.6rem;
+  }
+  .chapter__cap-note {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(246, 240, 228, 0.55);
+    margin-top: 0.35rem;
+  }
+  .chapter__text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(3rem, 7vw, 7rem);
+    overflow: hidden;
+  }
+  .chapter__year {
+    position: absolute;
+    top: clamp(1.5rem, 5vh, 4rem);
+    left: clamp(2rem, 6vw, 6rem);
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(5rem, 11vw, 11rem);
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    color: rgba(188, 165, 109, 0.07);
+    -webkit-text-stroke: 1px rgba(188, 165, 109, 0.55);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .chapter__label {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+    color: var(--gold-soft);
+    margin-bottom: 1.1rem;
+    position: relative;
+  }
+  .chapter__kicker {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1.6rem;
+    position: relative;
+  }
+  .chapter__body {
+    font-size: clamp(1.02rem, 1.2vw, 1.2rem);
+    line-height: 1.8;
+    color: var(--text);
+    max-width: 52ch;
+    position: relative;
+  }
+  .chapter__body em { font-style: italic; color: var(--gold-soft); }
+
+  /* ---- 1980s film montage ---- */
+  .film-montage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 1fr 1fr;
+    gap: clamp(0.5rem, 1vw, 0.95rem);
+    padding: clamp(2rem, 4.5vw, 4rem);
+    padding-bottom: clamp(4.5rem, 9vh, 6.5rem);
+    background: #0c0a08;
+  }
+  .film-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(188, 165, 109, 0.26);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    /* archival tone applied only when a real photo is present */
+  }
+  .film-frame.is-filled {
+    filter: grayscale(1) contrast(1.06) brightness(0.97);
+  }
+  /* diagonal pinwheel: big landscape shots top-left & bottom-right,
+     portraits small top-right & bottom-left */
+  .film-frame--a { grid-column: 1 / 8;  grid-row: 1 / 2; }  /* group, big TL */
+  .film-frame--b { grid-column: 8 / 13; grid-row: 1 / 2; }  /* Neeson, small TR */
+  .film-frame--c { grid-column: 1 / 6;  grid-row: 2 / 3; }  /* clipping, small BL */
+  .film-frame--d { grid-column: 6 / 13; grid-row: 2 / 3; }  /* Spencer, big BR */
+  /* full newspaper page shown whole (masthead + headline), matted in the frame */
+  .film-frame--clip { background-size: contain; background-position: center; background-color: #100d0a; }
+  /* empty-state placeholder label */
+  .film-frame__ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-align: center;
+    padding: 1rem;
+    background:
+      radial-gradient(120% 100% at 50% 30%, rgba(40, 33, 22, 0.6), rgba(12, 10, 8, 0.9));
+  }
+  .film-frame__name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+    color: rgba(214, 196, 158, 0.8);
+  }
+  .film-frame__cat {
+    font-family: var(--mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(188, 165, 109, 0.5);
+  }
+  .film-frame.is-filled .film-frame__ph { display: none; }
+  .film-montage__veil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(7,6,5,0.2), transparent 24%, transparent 55%, rgba(7,6,5,0.82));
+    z-index: 1;
+  }
+
+  .chapter__creed {
+    font-family: var(--serif), "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1.65vw, 1.55rem);
+    line-height: 1.62;
+    letter-spacing: 0.005em;
+    color: var(--gold-soft);
+    max-width: 42ch;
+    margin: 2rem 0 0;
+    text-wrap: pretty;
+  }
+
+  .chapter__creed--triad {
+    line-height: 1.5;
+  }
+
+  /* ---- closing signed quote ---- */
+  .chapter__quote {
+    width: fit-content;
+    max-width: 100%;
+    margin: 2rem 0 0;
+  }
+  .chapter__quote blockquote {
+    font-family: var(--serif), "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+    line-height: 1.5;
+    letter-spacing: 0.004em;
+    color: var(--gold-soft);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .chapter__quote figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    margin-top: 1.5rem;
+  }
+  .chapter__quote-rule {
+    width: 2.4rem;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.75;
+    margin-bottom: 0.95rem;
+  }
+  .chapter__quote-name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+    color: var(--vellum);
+  }
+  .chapter__quote-role {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(246, 240, 228, 0.5);
+    margin-top: 0.55rem;
+  }
+
+  /* Today beat is content-tall: top-align it so the text clears the ghost year
+     instead of centering up into it */
+  .arc--4 .chapter__text {
+    justify-content: flex-start;
+    padding-top: clamp(8rem, calc(6rem + 9vw), 13rem);
+  }
+
+  .chapter--reverse .chapter__media { order: 2; }
+  .chapter--reverse .chapter__text { order: 1; }
+
+  /* era duotones (placeholders for real photography) */
+  .era-origins { background:
+    radial-gradient(80% 70% at 35% 25%, #5a4327 0%, #2c2012 50%, #0e0a06 100%); }
+  .img-origins { background: #0a0806; overflow: hidden; }
+
+  /* 2020s raw emerald: shot on pure black, blends straight into the page */
+  .img-emerald {
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-color: #000;
+    filter: saturate(1.02) contrast(1.03);
+  }
+  .img-emerald::after {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.35), transparent 26%, transparent 60%, rgba(0,0,0,0.55));
+  }
+  .ch-blur {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(34px) brightness(0.4) saturate(0.5);
+    transform: scale(1.18);
+  }
+  .ch-photo {
+    position: absolute;
+    inset: 0;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: saturate(0.82) brightness(0.86) contrast(1.04) sepia(0.05);
+    transform: scale(1.6);
+    transform-origin: center;
+  }
+  .era-founding { background:
+    radial-gradient(70% 70% at 55% 38%, #33486e 0%, #16223c 52%, #080d18 100%); }
+  .chapter__img.ch-poster-bg { inset: 0; }
+  .ch-poster-bg {
+    background:
+      radial-gradient(80% 90% at 50% 30%, #1a1410 0%, #0d0a07 60%, #070504 100%);
+  }
+  .ch-poster {
+    position: absolute;
+    inset: clamp(3.5rem, 8vh, 6rem) clamp(1.5rem, 5vw, 4rem) clamp(6.5rem, 18vh, 11rem);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(0.92) contrast(1.02) saturate(0.92);
+  }
+  .era-steward { background:
+    linear-gradient(155deg, #16315c 0%, #0a1730 60%, #070d1c 100%); }
+
+  /* 1990s placeholder portrait of James: B&W, with the white studio backdrop
+     vignetted into the dark page so it doesn't float */
+  .img-steward {
+    inset: 0;
+    background-size: cover;
+    background-position: center top;
+    filter: grayscale(1) contrast(1.04) brightness(0.99);
+  }
+  .img-steward::after {
+    background:
+      radial-gradient(78% 76% at 50% 36%, transparent 38%, rgba(7,6,5,0.55) 78%, rgba(7,6,5,0.92) 100%),
+      linear-gradient(180deg, rgba(7,6,5,0.3), transparent 28%, transparent 52%, rgba(7,6,5,0.85));
+  }
+  .era-source { background:
+    radial-gradient(72% 68% at 40% 30%, #1f5240 0%, #0f2a20 54%, #07140f 100%); }
+
+  /* 2000s global-network map: portrait composite baked with matching navy
+     letterbox bars, shown whole (no crop) */
+  .img-countries {
+    inset: 0;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #02091a;
+  }
+  .img-countries::after { display: none; }
+  .era-house { background:
+    radial-gradient(78% 70% at 60% 32%, #6a5535 0%, #2e2616 52%, #100c08 100%); }
+
+  /* 2010s Singapore blue-hour skyline: already moody, only a light grade so it
+     keeps its reflections while sitting in the dark palette */
+  .img-singapore {
+    background-size: cover;
+    background-position: center center;
+    filter: saturate(0.92) brightness(0.9) contrast(1.04);
+  }
+  .img-singapore::after {
+    background:
+      linear-gradient(180deg, rgba(7,6,5,0.45), rgba(7,6,5,0.08) 26%, transparent 50%, rgba(7,6,5,0.7)),
+      radial-gradient(120% 95% at 50% 35%, transparent 62%, rgba(7,6,5,0.4) 100%);
+  }
+  .era-today { background:
+    radial-gradient(70% 66% at 58% 40%, #2c6450 0%, #133026 52%, #0a1813 100%); }
+
+  /* present-day portrait: kept in colour, lightly graded to sit in the palette */
+  .img-today {
+    background-size: cover;
+    background-position: center 32%;
+    filter: saturate(0.95) brightness(0.95) contrast(1.04);
+  }
+
+  /* ---- Chapter title cards ---- */
+  .arc { position: relative; }
+  /* four close steps within one restrained palette — felt, not seen */
+  .arc--1 { background: #0B0907; }
+  .arc--2 { background: #0A0B0C; }
+  .arc--3 { background: #090C12; }
+  .arc--4 { background: #080E18; }
+
+  .chapter-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 76svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(4rem, 12vh, 9rem) var(--margin);
+    border-top: 1px solid var(--line-soft);
+  }
+  .chapter-card__num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .chapter-card__rule {
+    width: 1px;
+    height: clamp(2.2rem, 6vh, 4rem);
+    margin: 1.6rem 0 2rem;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .chapter-card__title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.1rem, 4.6vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--vellum);
+    max-width: 18ch;
+    margin: 0;
+  }
+  .chapter-card__intro {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+    line-height: 1.6;
+    color: var(--gold-soft);
+    max-width: 46ch;
+    margin: 1.8rem auto 0;
+  }
+
+  /* era beats inherit .chapter grid; tighten the kicker now cards carry the chapter id */
+  .beat__meta {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  /* ---- Closing ---- */
+  .hist-close {
+    text-align: center;
+    padding-block: clamp(5rem, 12vh, 11rem);
+    border-top: 1px solid var(--line-gold);
+    background: var(--bg-blue);
+  }
+  .hist-close__logo {
+    height: 64px;
+    width: auto;
+    display: block;
+    margin: 0 auto 2.2rem;
+    opacity: 0.96;
+  }
+  .hist-close__line {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+    line-height: 1.6;
+    color: var(--gold-soft);
+    margin: 0 auto;
+  }
+
+  @media (max-width: 900px) {
+    .chapter { grid-template-columns: 1fr; }
+    .chapter__media { min-height: 48vh; }
+    .chapter--reverse .chapter__media { order: 0; }
+    .chapter--reverse .chapter__text { order: 0; }
+    .chapter__year { position: static; margin-bottom: 1rem; font-size: clamp(4rem, 16vw, 7rem); }
+    .spine { display: none; }
+    .chapter__quote blockquote { white-space: normal; }
+  }
+
+  /* ---- Footer (History page: full six-column sitemap) ---- */
+  .footer__top {
+    grid-template-columns: 1.45fr 0.95fr 1fr 1.35fr 1.05fr 0.85fr;
+    gap: clamp(1.4rem, 2.2vw, 2.6rem);
+  }
+  .footer__logo-link { display: inline-block; margin-bottom: 1.4rem; }
+  .footer__logo {
+    width: 196px;
+    height: auto;
+    min-height: 82px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+  }
+  .footer__brand .footer__tag { margin: 0 0 0 4px; max-width: 192px; }
+  @media (max-width: 1180px) {
+    .footer__top { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .footer__top { grid-template-columns: 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 460px) {
+    .footer__top { grid-template-columns: 1fr; }
+  }
+
+  /* ==========================================================================
+     AWARD LAYER (history page only)
+     Sticky chapter rail, divider light-sweeps, masked line-rises,
+     Ken Burns + magnetic drift plumbing. All progressive enhancement.
+     ========================================================================== */
+
+  /* ---- Masked line-rise (descender room for the shared .reveal-line engine) ---- */
+  .hl-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+  /* ---- Divider light-sweep on each chapter title card's hairline ---- */
+  .chapter-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 32%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: translateX(-110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chapter-card.swept::after { animation: histSweep 1.9s var(--ease-out) forwards; }
+  @keyframes histSweep {
+    0%   { transform: translateX(-110%); opacity: 0; }
+    12%  { opacity: 1; }
+    88%  { opacity: 1; }
+    100% { transform: translateX(340%); opacity: 0; }
+  }
+
+  /* ---- Ghost year numerals: slow counter-drift on scroll ---- */
+  .chapter__year { will-change: transform; }
+
+  /* ---- Sticky chapter rail: mono kicker + era, crossfading per chapter ---- */
+  .hist-rail {
+    position: fixed;
+    right: clamp(1.2rem, 2.6vw, 3rem);
+    bottom: clamp(1.6rem, 4vh, 2.8rem);
+    z-index: 6000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    text-align: right;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  .hist-rail.is-on { opacity: 1; transform: none; }
+  .hist-rail__num {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  }
+  .hist-rail__era {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1;
+    color: rgba(246, 240, 228, 0.66);
+    transition: opacity 0.4s var(--ease-out) 60ms, transform 0.4s var(--ease-out) 60ms;
+  }
+  .hist-rail.is-swap .hist-rail__num,
+  .hist-rail.is-swap .hist-rail__era { opacity: 0; transform: translateY(5px); }
+  .hist-rail__tick {
+    width: 2.2rem;
+    height: 1px;
+    background: linear-gradient(to left, var(--gold), transparent);
+    opacity: 0.7;
+  }
+  @media (max-width: 900px) { .hist-rail { display: none; } }
+</style>
+<link id="gfont-Manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap">
+</head>
+<body>
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0b0907"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">T</text></svg>
+</template>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="spine" aria-hidden="true"><div class="spine__fill"></div></div>
+<div class="hist-rail" aria-hidden="true"><span class="hist-rail__num"></span><span class="hist-rail__era"></span><span class="hist-rail__tick"></span></div>
+
+<!-- NAV -->
+<header class="nav" data-screen-label="Navigation">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero hist-hero" data-screen-label="History Hero">
+    <div class="hero__media" aria-hidden="true">
+      <img class="hero__photo" src="assets/history-hero.jpg" alt="" />
+      <div class="hero__grade"></div>
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <span class="eyebrow reveal">Our History</span>
+      <h1 class="hist-hero-title"><span class="reveal-line hl-mask" style="--d:90ms"><span>A Group Built Over Generations</span></span></h1>
+      <p class="hist-standfirst reveal" style="--d:200ms">
+        Tayrona&rsquo;s story begins not with a transaction but with a place. What follows is the long arc of a house built on ownership at the source, and the discipline to honour it.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER I ============ -->
+  <div class="arc arc--1" data-rail-num="Chapter I" data-rail-era="1960 &mdash; 1995">
+
+    <section class="chapter-card" data-screen-label="Chapter I — Title">
+      <span class="chapter-card__num reveal">Chapter I</span>
+      <span class="chapter-card__rule reveal" style="--d:80ms" aria-hidden="true"></span>
+      <h2 class="chapter-card__title"><span class="reveal-line hl-mask" style="--d:120ms"><span>Where Hospitality Meets Cinema</span></span></h2>
+      <p class="chapter-card__intro reveal" style="--d:220ms; text-wrap: balance;">The first half-century begins where two worlds meet: the warmth of a hotel and the craft of cinema.</p>
+    </section>
+
+    <!-- 1960s -->
+    <section class="chapter" data-screen-label="Chapter I — 1960s">
+      <div class="chapter__media reveal">
+        <div class="chapter__img img-origins">
+          <div class="ch-blur" style="background-image:url('assets/chapter-1960s.jpg')"></div>
+          <div class="ch-photo" style="background-image:url('assets/chapter-1960s.jpg')"></div>
+        </div>
+        <div class="chapter__cap reveal" style="--d:280ms">
+          <span class="chapter__cap-title">La Mesopotamia Hotel</span>
+          <span class="chapter__cap-loc">Villa de Leyva, Colombia</span>
+          <span class="chapter__cap-note">The first property of the Group</span>
+        </div>
+      </div>
+      <div class="chapter__text">
+        <span class="chapter__year" aria-hidden="true">1960s</span>
+        <span class="chapter__label reveal" style="--d:60ms">Origins</span>
+        <p class="chapter__body reveal" style="--d: 120ms; font-family: Manrope">
+          The Group&rsquo;s earliest roots were in a colonial hotel brand in South America, beginning with a single property and growing into a collection of more than ten boutique hotels across Colombia, Peru, Brazil, and Argentina. Each was built around hospitality, discretion, and a sense of place.
+        </p>
+        <p class="chapter__creed reveal" style="--d: 200ms">Before there was capital, there was care, the conviction that what is rare deserves to be honoured rather than exploited.</p>
+      </div>
+    </section>
+
+    <!-- 1970 -->
+    <section class="chapter chapter--reverse" data-screen-label="Chapter I — 1970s">
+      <div class="chapter__media reveal">
+        <div class="chapter__img ch-poster-bg">
+          <div class="ch-poster" style="background-image:url('assets/chapter-1970s.jpg')"></div>
+        </div>
+        <div class="chapter__cap reveal" style="--d:280ms">
+          <span class="chapter__cap-title">&ldquo;Burn!&rdquo;</span>
+          <span class="chapter__cap-loc">Gillo Pontecorvo &middot; 1969</span>
+          <span class="chapter__cap-note" style="white-space: nowrap;">Marlon Brando&rsquo;s 1968 stay drew the world of film to the property</span>
+        </div>
+      </div>
+      <div class="chapter__text">
+        <span class="chapter__year" aria-hidden="true">1970s</span>
+        <span class="chapter__label reveal" style="--d:60ms">The Founding</span>
+        <p class="chapter__body reveal" style="--d:120ms">
+          Tayrona Capital Financial Group was founded in 1970. The turn toward cinema had come a little earlier. In 1968, a stay by Marlon Brando during the production of the film <em>Burn!</em> in Colombia drew the world of film to the properties&rsquo; doors, and a lasting friendship between hospitality and film took hold that would shape everything after it.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1980s -->
+    <section class="chapter" data-screen-label="Chapter I — 1980s">
+      <div class="chapter__media reveal">
+        <div class="film-montage">
+          <div class="film-frame film-frame--a" data-fill="assets/film-group.png">
+            <span class="film-frame__ph"><span class="film-frame__name">Group portrait</span><span class="film-frame__cat">at the property</span></span>
+          </div>
+          <div class="film-frame film-frame--b" data-fill="assets/film-neeson.png">
+            <span class="film-frame__ph"><span class="film-frame__name">Liam Neeson</span><span class="film-frame__cat">on location</span></span>
+          </div>
+          <div class="film-frame film-frame--c film-frame--clip" data-fill="assets/film-clipping.png">
+            <span class="film-frame__ph"><span class="film-frame__name">El Tiempo</span><span class="film-frame__cat">press clipping</span></span>
+          </div>
+          <div class="film-frame film-frame--d" data-fill="assets/film-spencer.png">
+            <span class="film-frame__ph"><span class="film-frame__name">Bud Spencer</span><span class="film-frame__cat">on set in Colombia</span></span>
+          </div>
+        </div>
+        <div class="film-montage__veil" aria-hidden="true"></div>
+        <div class="chapter__cap reveal" style="--d:280ms">
+          <span class="chapter__cap-title">On Location in Colombia</span>
+          <span class="chapter__cap-note">Robert De Niro, Liam Neeson, Klaus Kinski, and Bud Spencer among those hosted</span>
+        </div>
+      </div>
+      <div class="chapter__text">
+        <span class="chapter__year" aria-hidden="true">1980s</span>
+        <span class="chapter__label reveal" style="--d:60ms">The Film Finance Program</span>
+        <p class="chapter__body reveal" style="--d:120ms">
+          Out of that friendship came a model. Rather than charging productions for accommodation, logistics, food, transport, and the full apparatus of a shoot, the Group invested those services in exchange for a share of each film&rsquo;s future revenues and royalties. It is what we now call the Film Finance Program.
+        </p>
+        <p class="chapter__creed reveal" style="--d:200ms">It was the first full expression of the principle Tayrona still holds: lasting value comes from ownership at the source, not from extraction at the margin.</p>
+      </div>
+    </section>
+
+    <!-- 1990s -->
+    <section class="chapter chapter--reverse" data-screen-label="Chapter I — 1990s">
+      <div class="chapter__media reveal">
+        <div class="chapter__img img-steward" style="background-image:url('assets/james-1990s.jpg')"></div>
+        <div class="chapter__cap reveal" style="--d:280ms">
+          <span class="chapter__cap-title">James Ordonez</span>
+          <span class="chapter__cap-loc">A new steward &middot; 1995</span>
+        </div>
+      </div>
+      <div class="chapter__text">
+        <span class="chapter__year" aria-hidden="true">1990s</span>
+        <span class="chapter__label reveal" style="--d:60ms">A New Steward</span>
+        <p class="chapter__body reveal" style="--d:120ms">
+          In 1995, James Ordonez assumed leadership of the Group and carried the model forward, expanding the portfolio as the film library deepened. Across roughly four decades of investment, that library grew into a substantial body of work, and as global distribution matured it became a source of lasting, recurring value.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ CHAPTER II ============ -->
+  <div class="arc arc--2" data-rail-num="Chapter II" data-rail-era="2000 &mdash; 2010">
+
+    <section class="chapter-card" data-screen-label="Chapter II — Title">
+      <span class="chapter-card__num reveal">Chapter II</span>
+      <span class="chapter-card__rule reveal" style="--d:80ms" aria-hidden="true"></span>
+      <h2 class="chapter-card__title" style="max-width: 24ch;"><span class="reveal-line hl-mask" style="--d:120ms"><span>Tayrona,</span></span><span class="reveal-line hl-mask" style="--d:230ms"><span>A Country Partner</span></span></h2>
+      <p class="chapter-card__intro reveal" style="--d:220ms; text-wrap: balance;">
+        What began in culture became a capability that nations could put to work.
+      </p>
+    </section>
+
+    <!-- 2000s -->
+    <section class="chapter" data-screen-label="Chapter II — 2000s">
+      <div class="chapter__media reveal">
+        <div class="chapter__img img-countries" style="background-image:url('assets/countries-2000s.jpg')"></div>
+        <div class="chapter__cap reveal" style="--d:280ms">
+          <span class="chapter__cap-title">A Country Partner</span>
+          <span class="chapter__cap-loc">Alliances across more than twenty nations</span>
+        </div>
+      </div>
+      <div class="chapter__text">
+        <span class="chapter__year" aria-hidden="true">2000s</span>
+        <span class="chapter__label reveal" style="--d:60ms">A Country Partner</span>
+        <p class="chapter__body reveal" style="--d:120ms">
+          The scale of the Group&rsquo;s work in film and hospitality, along with the employment and revenue it generated, drew the attention of governments. Tayrona began to work as a country partner, forming alliances with states across more than twenty countries and reinvesting in the destinations, tourism, hospitality, and cultural projects that leave durable benefit behind.
+        </p>
+        <p class="chapter__creed reveal" style="--d:200ms">In time, the Group came to manage sovereign capital directly, acting as a fund manager on behalf of state partners, each undertaking anchored in a clear public purpose.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ CHAPTER III ============ -->
+  <div class="arc arc--3" data-rail-num="Chapter III" data-rail-era="2010 &mdash; 2025">
+
+    <section class="chapter-card" data-screen-label="Chapter III — Title">
+      <span class="chapter-card__num reveal">Chapter III</span>
+      <span class="chapter-card__rule reveal" style="--d:80ms" aria-hidden="true"></span>
+      <h2 class="chapter-card__title"><span class="reveal-line hl-mask" style="--d:120ms"><span>The New Golden Age</span></span></h2>
+      <p class="chapter-card__intro reveal" style="--d:220ms">
+        With the model proven, the house built at scale, then organized a lifetime&rsquo;s work into a single structure.
+      </p>
+    </section>
+
+    <!-- 2010s -->
+    <section class="chapter" data-screen-label="Chapter III — 2010s">
+      <div class="chapter__media reveal">
+        <div class="chapter__img img-singapore" style="background-image:url('assets/singapore-2010s-web.jpg')"></div>
+        <div class="chapter__cap reveal" style="--d:280ms">
+          <span class="chapter__cap-title">Singapore</span>
+          <span class="chapter__cap-loc">A global financial hub</span>
+        </div>
+      </div>
+      <div class="chapter__text">
+        <span class="chapter__year" aria-hidden="true">2010s</span>
+        <span class="chapter__label reveal" style="--d:60ms">Alliances and Expansion</span>
+        <p class="chapter__body reveal" style="--d:120ms">
+          The Group deepened its relationships with major financial institutions, drawing the capital support that widened its reach. Sagana, the first maison Tayrona established, anchored the hospitality portfolio. Around it, the Group began structuring a set of financial offerings, giving a select circle the opportunity to invest in and take ownership alongside the properties themselves. The mindset shifted: capital and maisons were no longer separate; they were built as one.
+        </p>
+        <p class="chapter__creed reveal" style="--d:200ms">Hospitality remained the core, and alongside it Tayrona began to shape the ideas that would become its houses, defining what a vertically integrated luxury house could be when it owned each step from origin to object.</p>
+      </div>
+    </section>
+
+    <!-- 2020s -->
+    <section class="chapter chapter--reverse" data-screen-label="Chapter III — 2020s">
+      <div class="chapter__media reveal">
+        <div class="chapter__img img-emerald" style="background-image:url('assets/emerald-2020s.jpg')"></div>
+        <div class="chapter__cap reveal" style="--d:280ms">
+          <span class="chapter__cap-title">Tayrona Emeralds</span>
+          <span class="chapter__cap-loc">A rare material, made to last</span>
+        </div>
+      </div>
+      <div class="chapter__text">
+        <span class="chapter__year" aria-hidden="true">2020s</span>
+        <span class="chapter__label reveal" style="--d:60ms">A Singular Architecture</span>
+        <p class="chapter__body reveal" style="--d:120ms">
+          In 2025, a lifetime&rsquo;s work was organized into the structure Tayrona carries now: three operating divisions, unified by a single idea. The Maisons, where a rare material becomes an object made to last. Global Finance &amp; Development, which works as a country partner to governments and institutions. And Tayrona Ventures, the upstream platforms that make the rest possible.
+        </p>
+        <p class="chapter__creed chapter__creed--triad reveal" style="--d:200ms">Capital builds the foundation.<br>Ventures builds the engine.<br>Maisons bring it to the world.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ CHAPTER IV ============ -->
+  <div class="arc arc--4" data-rail-num="Chapter IV" data-rail-era="Today">
+
+    <section class="chapter-card" data-screen-label="Chapter IV — Title">
+      <span class="chapter-card__num reveal">Chapter IV</span>
+      <span class="chapter-card__rule reveal" style="--d:80ms" aria-hidden="true"></span>
+      <h2 class="chapter-card__title" style="max-width: 26ch;"><span class="reveal-line hl-mask" style="--d:120ms"><span>Our Future:</span></span><span class="reveal-line hl-mask" style="--d:230ms"><span>The Best is Yet to Come</span></span></h2>
+      <p class="chapter-card__intro reveal" style="--d:220ms">
+        The houses carry the principle outward, and the long arc continues.
+      </p>
+    </section>
+
+    <!-- Today -->
+    <section class="chapter" data-screen-label="Chapter IV — Today">
+      <div class="chapter__media reveal">
+        <div class="chapter__img img-today" style="background-image:url('assets/james-today.jpg')"></div>
+        <div class="chapter__cap reveal" style="--d:280ms">
+          <span class="chapter__cap-title">James Ordonez</span>
+          <span class="chapter__cap-loc">At the source &middot; the Andes</span>
+          <span class="chapter__cap-note">Where the rarest fibres begin</span>
+        </div>
+      </div>
+      <div class="chapter__text">
+        <span class="chapter__year" aria-hidden="true">Today</span>
+        <span class="chapter__label reveal" style="--d:60ms">Built for Generations</span>
+        <p class="chapter__body reveal" style="--d:120ms">
+          The houses now carry the principle outward. Emeralds owned from the mountain. The rarest fibres of the Andes. Single-origin cacao, controlled from plantation to bar. Independent watchmaking in the Swiss tradition. A hospitality philosophy conceived for those who value privacy above all. Each begins with a rare material and the discipline to honour it, and nothing leaves without integrity.
+        </p>
+        <p class="chapter__body reveal" style="--d:200ms; margin-top:1.4rem;">
+          The story continues as it began, rooted in a place and built to outlast the hands that shape it.
+        </p>
+        <figure class="chapter__quote reveal" style="--d:260ms">
+          <blockquote style="width: fit-content; max-width: 100%; font-size: 25px">“Let us write the future together; the best is yet to come.”</blockquote>
+          <figcaption>
+            <span class="chapter__quote-rule" aria-hidden="true"></span>
+            <span class="chapter__quote-name">James Ordonez</span>
+            <span class="chapter__quote-role">President &amp; Chairman</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CLOSING -->
+  <section class="hist-close" data-screen-label="Closing">
+    <div class="container">
+      <span class="home-close__eyebrow reveal">Architects of Prosperity</span>
+      <img class="hist-close__logo reveal" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" style="width: 196px; height: 82px; --d:80ms" />
+      <p class="hist-close__line" style="font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.5; letter-spacing: 0; color: var(--gold-soft);"><span class="reveal-line hl-mask" style="--d:160ms"><span>Building Nations.</span></span><span class="reveal-line hl-mask" style="--d:320ms"><span>Creating Prosperity.</span></span><span class="reveal-line hl-mask" style="--d:480ms"><span>Shaping Generations.</span></span></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="homepage.js"></script>
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia('(pointer: fine)').matches;
+    var fill = document.querySelector('.spine__fill');
+
+    /* ---- Per-chapter motion state: parallax + slow Ken Burns + magnetic drift.
+       The scroll transform lives on .chapter__img (which no longer carries
+       .reveal, so the reveal engine's `.shown { transform:none !important }`
+       cannot cancel it). ---- */
+    var beats = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.chapter'), function (ch) {
+      var img = ch.querySelector('.chapter__img');
+      var year = ch.querySelector('.chapter__year');
+      var amp = 0, base = 1, srange = 0, eligible = false;
+      if (img) {
+        var c = img.classList;
+        if (!c.contains('ch-poster-bg') && !c.contains('img-steward')) {
+          eligible = true;
+          if (c.contains('img-countries')) {            /* letterboxed contain composite: drift only */
+            amp = 3.5;
+          } else if (c.contains('img-emerald')) {       /* inset:0 cover: scale supplies the overscan */
+            amp = 4; base = 1.06; srange = 0.05;
+          } else {                                      /* -12% overscan covers: full drift + Ken Burns */
+            amp = 7; base = 1.04; srange = 0.05;
+          }
+        }
+      }
+      beats.push({ el: ch, img: eligible ? img : null, year: year,
+                   amp: amp, base: base, srange: srange,
+                   prog: 0.5, mx: 0, my: 0, tx: 0, ty: 0 });
+    });
+
+    function applyImg(b) {
+      if (!b.img) return;
+      var y = (b.prog - 0.5) * b.amp * 2;
+      var t = 'translate3d(' + b.mx.toFixed(2) + 'px, calc(' + y.toFixed(2) + '% + ' + b.my.toFixed(2) + 'px), 0)';
+      var s = b.base + b.prog * b.srange;
+      if (s !== 1) t += ' scale(' + s.toFixed(4) + ')';
+      b.img.style.transform = t;
+    }
+
+    /* ---- Sticky chapter rail: crossfade the kicker per chapter arc ---- */
+    var rail = document.querySelector('.hist-rail');
+    var railNum = rail ? rail.querySelector('.hist-rail__num') : null;
+    var railEra = rail ? rail.querySelector('.hist-rail__era') : null;
+    var arcs = Array.prototype.slice.call(document.querySelectorAll('.arc[data-rail-num]'));
+    var railCurrent = null, railTimer = null;
+    function setRail(arc) {
+      if (!rail || arc === railCurrent) return;
+      railCurrent = arc;
+      if (!arc) { rail.classList.remove('is-on'); return; }
+      var n = arc.getAttribute('data-rail-num') || '';
+      var e = arc.getAttribute('data-rail-era') || '';
+      if (!rail.classList.contains('is-on')) {
+        if (railNum) railNum.textContent = n;
+        if (railEra) railEra.textContent = e;
+        rail.classList.add('is-on');
+        return;
+      }
+      rail.classList.add('is-swap');
+      if (railTimer) clearTimeout(railTimer);
+      railTimer = setTimeout(function () {
+        if (railNum) railNum.textContent = n;
+        if (railEra) railEra.textContent = e;
+        rail.classList.remove('is-swap');
+      }, 240);
+    }
+
+    var ticking = false;
+    function update() {
+      var vh = window.innerHeight;
+      var max = document.documentElement.scrollHeight - vh;
+      var p = max > 0 ? window.scrollY / max : 0;
+      if (fill) fill.style.height = (p * 100).toFixed(2) + '%';
+      if (!reduce) {
+        var driftYear = window.innerWidth > 900;
+        for (var i = 0; i < beats.length; i++) {
+          var b = beats[i];
+          var r = b.el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < vh) {
+            b.prog = (vh - r.top) / (vh + r.height);
+            applyImg(b);
+            if (b.year) {
+              b.year.style.transform = driftYear
+                ? 'translate3d(0,' + ((0.5 - b.prog) * 26).toFixed(2) + 'px,0)' : '';
+            }
+          }
+        }
+      }
+      if (rail && arcs.length) {
+        var mid = vh * 0.5, active = null;
+        for (var j = 0; j < arcs.length; j++) {
+          var ar = arcs[j].getBoundingClientRect();
+          if (ar.top <= mid && ar.bottom >= mid) { active = arcs[j]; break; }
+        }
+        setRail(active);
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+
+    /* ---- Magnetic drift on chapter photographs (fine pointers only) ---- */
+    if (!reduce && fine) {
+      beats.forEach(function (b) {
+        if (!b.img) return;
+        var media = b.el.querySelector('.chapter__media');
+        if (!media) return;
+        var raf = null;
+        function ease() {
+          b.mx += (b.tx - b.mx) * 0.1;
+          b.my += (b.ty - b.my) * 0.1;
+          if (Math.abs(b.tx - b.mx) < 0.1 && Math.abs(b.ty - b.my) < 0.1) {
+            b.mx = b.tx; b.my = b.ty;
+            applyImg(b);
+            raf = null;
+            return;
+          }
+          applyImg(b);
+          raf = requestAnimationFrame(ease);
+        }
+        function kick() { if (raf === null) raf = requestAnimationFrame(ease); }
+        media.addEventListener('mousemove', function (e) {
+          var r = media.getBoundingClientRect();
+          b.tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))) * 7;
+          b.ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2))) * 7;
+          kick();
+        });
+        media.addEventListener('mouseleave', function () { b.tx = 0; b.ty = 0; kick(); });
+      });
+    }
+
+    /* ---- Divider light-sweep: once, as each chapter title card enters ---- */
+    if (!reduce && 'IntersectionObserver' in window) {
+      var sweepIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('swept');
+            sweepIo.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      Array.prototype.forEach.call(document.querySelectorAll('.chapter-card'), function (card) {
+        sweepIo.observe(card);
+      });
+    }
+  })();
+
+  // Fill 1980s montage frames from their data-fill scans when present;
+  // otherwise the labeled placeholder remains.
+  (function () {
+    var frames = document.querySelectorAll('.film-frame[data-fill]');
+    Array.prototype.forEach.call(frames, function (f) {
+      var src = f.getAttribute('data-fill');
+      if (!src) return;
+      var probe = new Image();
+      probe.onload = function () {
+        f.style.backgroundImage = 'url("' + src + '")';
+        f.classList.add('is-filled');
+      };
+      probe.src = src;
+    });
+  })();
+</script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

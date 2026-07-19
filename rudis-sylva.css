@@ -1,0 +1,801 @@
+/* ==========================================================================
+   RUDIS SYLVA. Haute Horlogerie Maison. A maison page within the Tayrona
+   Capital system. Inherits homepage.css (type scale, nav, footer, reveal
+   engine). Cool slate near-black canvas, blued-steel as the living accent,
+   amethyst held as the gemstone secondary, gold stays the hairline.
+   Hero: one slow Ken Burns settle (1.08 to rest), then still.
+   ========================================================================== */
+
+:root {
+  --bg:            #0A0C10;   /* cool slate near-black, the horology canvas */
+  --bg-raise:      #0F1218;   /* raised panel */
+  --bg-steel:      #1A222C;   /* lifted steel-black, light not murk */
+  --ink:           #090A0D;
+
+  --text:          #EDE7DA;   /* homepage primary on dark */
+  --text-dim:      #A4A2A0;
+  --text-faint:    #6B6A6A;
+
+  /* blued steel, the living accent: cool, mechanical, precise */
+  --steel:         #9DB0C6;
+  --steel-bright:  #C3D2E2;
+  --steel-deep:    #2C3946;
+  --steel-abyss:   #0C141C;
+  --steel-glow:    rgba(157, 176, 198, 0.28);
+  --steel-line:    rgba(157, 176, 198, 0.42);
+
+  /* amethyst, the gemstone secondary: used sparingly for the gem references */
+  --amethyst:      #B189C9;
+  --amethyst-deep: #4A335C;
+
+  /* Rudis Sylva pace */
+  --rev: 1250ms;
+
+  --line:          rgba(236, 230, 216, 0.10);
+  --line-soft:     rgba(236, 230, 216, 0.06);
+}
+
+body { background-color: var(--bg); color: var(--text); }
+::selection { background: var(--steel); color: var(--ink); }
+
+.vignette { box-shadow: inset 0 0 220px 40px rgba(0, 0, 0, 0.58); }
+
+/* Mono eyebrow/label, per the maison label spec */
+.q-eyebrow {
+  font-family: var(--mono);
+  font-size: clamp(0.6rem, 0.72vw, 0.72rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.q-eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+.q-eyebrow--plain::before { display: none; }
+.q-eyebrow--steel { color: var(--steel); }
+.q-eyebrow--steel::before { background: linear-gradient(to right, var(--steel), transparent); }
+
+/* ==========================================================================
+   GOLD SCROLL SPINE
+   ========================================================================== */
+.spine {
+  position: fixed;
+  top: 0;
+  left: clamp(1rem, 3vw, 3.2rem);
+  width: 1px;
+  height: 100vh;
+  background: rgba(236, 230, 216, 0.10);
+  z-index: 6000;
+  pointer-events: none;
+}
+.spine__fill {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(to bottom, var(--gold), var(--gold-deep));
+}
+
+/* ==========================================================================
+   HERO. The Harmonious Oscillator, drawn from the raw stone.
+   Full-bleed movement image under baked steel-light and scrim gradients.
+   Fixed framing: no zoom, no parallax.
+   ========================================================================== */
+.qhero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #06080B;
+}
+.qhero__scene { position: absolute; inset: 0; z-index: 0; }
+.qhero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  display: block;
+  transform-origin: 50% 42%;
+  animation: rsKenBurns 11s var(--ease-out) both;
+  will-change: transform;
+}
+@keyframes rsKenBurns {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+/* Text-legibility scrim only: anchored bottom-left, weighted away from the
+   watch on the right so the image stays bright and true to colour. */
+.qhero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(to top,
+      rgba(8, 10, 14, 0.90) 0%,
+      rgba(8, 10, 14, 0.55) 13%,
+      rgba(8, 10, 14, 0.14) 30%,
+      transparent 46%),
+    linear-gradient(to right,
+      rgba(8, 10, 14, 0.42) 0%,
+      rgba(8, 10, 14, 0.10) 34%,
+      transparent 58%);
+}
+.qhero__inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 0 var(--margin) clamp(4rem, 9vh, 7rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.qhero__eyebrow { margin-bottom: 1.9rem; }
+.qhero__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2.2rem, 6.6vw, 6.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0;
+  white-space: nowrap;
+}
+.qhero__sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  color: var(--gold-soft);
+  margin: 2.4rem 0 0;
+}
+.qhero__sub .em { color: var(--steel); font-style: normal; }
+
+/* ==========================================================================
+   SHARED SECTION SCAFFOLD
+   ========================================================================== */
+.q-section { background: var(--bg); border-top: 1px solid var(--line-soft); }
+.q-section--steel {
+  /* the homepage Rudis row wash: steel-lit at top-left, settling to deep */
+  background: radial-gradient(135% 240% at 1% -14%, #545f6c 0%, #20262e 34%, #0b0e12 100%);
+  position: relative;
+  overflow: hidden;
+}
+.q-section--steel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 55% at 50% 0%, rgba(157, 176, 198, 0.12), transparent 64%);
+  pointer-events: none;
+}
+
+/* ===== Precision ornament: a faint balance wheel turning behind the
+   Harmonious Oscillator section. Concentric hairlines and a tick ring,
+   one slow revolution every 150s — felt, never watched. ===== */
+.q-oscillator .container { position: relative; z-index: 2; }
+.rs-wheel {
+  position: absolute;
+  top: 50%;
+  right: -12%;
+  width: clamp(560px, 62vw, 980px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  color: rgba(157, 176, 198, 0.10);
+  pointer-events: none;
+  z-index: 0;
+}
+.rs-wheel svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: rsWheelTurn 150s linear infinite;
+}
+@keyframes rsWheelTurn {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* divider rule with a single sweep of gold light on enter */
+.q-divider {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.q-divider::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-110%);
+  opacity: 0;
+}
+.q-divider.swept::after { animation: ruleSweep 1.9s var(--ease-out) forwards; }
+@keyframes ruleSweep {
+  0%   { transform: translateX(-110%); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateX(360%); opacity: 0; }
+}
+
+/* ==========================================================================
+   POSITIONING
+   ========================================================================== */
+.q-position { text-align: center; }
+.q-position__inner { max-width: 58rem; margin-inline: auto; position: relative; }
+.q-position__eyebrow { margin-bottom: 2.6rem; }
+.q-position__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+}
+.q-position__title em { font-style: italic; color: var(--steel); }
+.q-position__lede {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.5;
+  color: var(--text);
+  max-width: 42ch;
+  margin: clamp(2rem, 4vh, 3rem) auto 0;
+  text-wrap: balance;
+}
+.q-position__note {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--text-dim);
+  max-width: 60ch;
+  margin: clamp(1.4rem, 2.6vh, 2rem) auto 0;
+  text-wrap: pretty;
+}
+.q-position__accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  color: var(--steel);
+  margin: clamp(2.2rem, 4vh, 3rem) 0 0;
+  letter-spacing: 0.01em;
+}
+.q-position__accent .gold { color: var(--gold-soft); }
+
+/* ===== "The Maison" scroll parallax: the movement drifts slower than the copy ===== */
+.q-parallax { position: relative; overflow: hidden; background: #06080B; }
+.q-parallax .q-marble__bg {
+  position: absolute; inset: -35% 0; z-index: 0;
+  background-image: url('assets/rudis-maison-oscillator.avif');
+  background-size: 122% auto; background-position: 50% 50%; background-repeat: no-repeat;
+  background-color: #06080B;
+  filter: brightness(0.82) saturate(1.02);
+  will-change: transform; transform: translate3d(0,0,0);
+}
+.q-parallax .q-marble__veil {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(157,176,198,0.08), transparent 62%),
+    radial-gradient(125% 100% at 50% 45%, rgba(8,11,15,0.74) 0%, rgba(7,10,14,0.82) 55%, rgba(6,8,12,0.92) 100%);
+}
+.q-parallax .q-position__inner { position: relative; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .q-parallax .q-marble__bg { transform: none !important; } }
+
+/* ==========================================================================
+   THE SIGNATURE DISCIPLINES — the three pillars (centerpiece)
+   Three engraved columns standing side by side, hairline-divided.
+   ========================================================================== */
+.rs-pillars {
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(157,176,198,0.07), transparent 60%),
+    var(--bg-raise);
+  border-top: 1px solid var(--line-soft);
+  position: relative;
+  overflow: hidden;
+}
+.rs-pillars__head {
+  text-align: center;
+  max-width: 50rem;
+  margin: 0 auto clamp(3.5rem, 7vh, 6rem);
+}
+.rs-pillars__eyebrow { margin-bottom: 1.8rem; }
+.rs-pillars__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.rs-pillars__title em { font-style: italic; color: var(--steel); }
+.rs-pillars__intro {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--text-dim);
+  max-width: 46ch;
+  margin: 1.6rem auto 0;
+  text-wrap: balance;
+}
+.rs-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.rs-pillar {
+  position: relative;
+  padding: 0 clamp(1.4rem, 2.4vw, 2.6rem);
+  display: flex;
+  flex-direction: column;
+}
+.rs-pillar + .rs-pillar { border-left: 1px solid var(--line); }
+/* editorial index rule: hairline that carries one steel light-sweep on enter */
+.rs-pillar__rule {
+  position: relative;
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: var(--line-soft);
+  overflow: hidden;
+  margin-bottom: 1.7rem;
+}
+.rs-pillar__rule::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 38%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--steel), transparent);
+  transform: translateX(-120%);
+  opacity: 0;
+}
+.rs-pillar.swept .rs-pillar__rule::after {
+  animation: ruleSweep 1.9s var(--ease-out) var(--d, 0ms) forwards;
+}
+.rs-pillar__num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+  margin-bottom: 1.4rem;
+}
+.rs-pillar__name {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 2.1vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0 0 0.4rem;
+  position: relative;
+  padding-top: 1.6rem;
+}
+.rs-pillar__name::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(to right, var(--steel), transparent);
+}
+.rs-pillar__lead {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin: 1.1rem 0 1.6rem;
+  text-wrap: pretty;
+}
+.rs-pillar__points {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.rs-pillar__point {
+  position: relative;
+  padding-left: 1.4rem;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.rs-pillar__point::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.6em;
+  width: 7px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ==========================================================================
+   EDITORIAL SPLIT  (oscillator, ecosystem)
+   ========================================================================== */
+.q-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+.q-split--reverse .q-split__media { order: 2; }
+.q-split--reverse .q-split__text { order: 1; }
+.q-split__text { max-width: 40ch; }
+.q-split__eyebrow { margin-bottom: 1.8rem; }
+.q-split__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 1.8rem;
+  text-wrap: balance;
+}
+.q-split__title em { font-style: italic; color: var(--steel); }
+.q-split__body {
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+.q-split__body + .q-split__body { margin-top: 1.3rem; }
+.q-split__accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+  color: var(--gold-soft);
+  margin: 2rem 0 0;
+}
+.q-split__accent .em { color: var(--steel); font-style: normal; }
+
+/* small spec line under a split */
+.q-spec {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem 2.4rem;
+}
+.q-spec li { display: flex; flex-direction: column; gap: 0.3rem; }
+.q-spec__k {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.q-spec__v {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 1.15rem;
+  color: var(--steel);
+}
+
+/* ==========================================================================
+   MAGNETIC, GEM-LIT FIGURE
+   ========================================================================== */
+.q-figure {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  background: radial-gradient(120% 105% at 50% 28%, #161d26 0%, #0d141c 46%, #080c11 100%);
+  transition: transform 0.85s var(--ease-out),
+              box-shadow 0.85s var(--ease-out),
+              border-color 0.85s var(--ease-out);
+  will-change: transform;
+}
+.q-figure:hover {
+  border-color: var(--steel-line);
+  box-shadow:
+    0 34px 90px -34px rgba(0, 0, 0, 0.8),
+    0 0 52px -8px var(--steel-glow),
+    inset 0 0 0 1px rgba(157, 176, 198, 0.24);
+}
+.q-figure image-slot,
+.q-figure .image-slot { width: 100%; height: 100%; }
+.q-figure__cap {
+  position: absolute;
+  left: 1.2rem;
+  bottom: 1.1rem;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(236, 230, 216, 0.62);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+.q-figure__cap .dot { color: var(--gold); margin: 0 0.5rem; }
+.q-figure__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.q-split__media { height: clamp(380px, 56vh, 600px); }
+
+/* ==========================================================================
+   FULL-BLEED STATEMENT — the movement, large
+   ========================================================================== */
+.q-boutique {
+  position: relative;
+  min-height: 92svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-top: 1px solid var(--line-soft);
+  background: #07090C;
+}
+.q-boutique__media { position: absolute; inset: 0; z-index: 0; }
+.q-boutique__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.q-boutique .q-figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  background: #07090C;
+}
+.q-boutique .q-figure:hover { transform: none; box-shadow: none; }
+.q-boutique__grade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to top, rgba(10,12,16,0.94) 0%, rgba(10,12,16,0.62) 18%, rgba(10,12,16,0.22) 42%, rgba(10,12,16,0.02) 62%, transparent 74%),
+    linear-gradient(to right, rgba(10,12,16,0.7) 0%, rgba(10,12,16,0.32) 28%, rgba(10,12,16,0) 52%);
+  pointer-events: none;
+}
+.q-boutique__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 0 var(--margin) clamp(3.5rem, 8vh, 6rem);
+}
+.q-boutique__eyebrow { margin-bottom: 1.6rem; }
+.q-boutique__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: normal;
+  font-size: clamp(2.4rem, 5.5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.q-boutique__title em { font-style: italic; color: var(--steel); }
+.q-boutique__body { max-width: 44ch; margin-top: 1.6rem; }
+.q-split__body.q-boutique__body { color: var(--text); }
+
+/* ==========================================================================
+   THE NEXT CHAPTER — forward band
+   ========================================================================== */
+.rs-next { background: var(--bg); border-top: 1px solid var(--line-soft); }
+.rs-next__head { text-align: center; max-width: 46rem; margin: 0 auto clamp(2.6rem, 5vh, 4rem); }
+.rs-next__eyebrow { margin-bottom: 1.8rem; }
+.rs-next__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.rs-next__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.6rem, 3vw, 3rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(2.4rem, 4vh, 3.2rem);
+}
+.rs-next__item { transition: transform 0.55s var(--ease-out); }
+.rs-next__item:hover { transform: translateY(-5px); }
+.rs-next__item .rs-next__t { transition: color 0.55s var(--ease-out); }
+.rs-next__item:hover .rs-next__t { color: var(--steel-bright); }
+.rs-next__k {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--steel);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.rs-next__k::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(to right, var(--steel), transparent);
+}
+.rs-next__t {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  line-height: 1.15;
+  color: var(--text);
+  margin: 0 0 0.8rem;
+}
+.rs-next__d {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   LEGACY CLOSE
+   ========================================================================== */
+.q-legacy {
+  text-align: center;
+  border-top: 1px solid var(--line-gold);
+}
+.q-legacy__eyebrow { margin-bottom: 2.4rem; }
+.q-legacy__logo {
+  width: 196px;
+  height: 82px;
+  display: block;
+  margin: 0 auto 2.4rem;
+  opacity: 0.95;
+}
+.q-legacy__line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+  line-height: 1.45;
+  color: var(--gold-soft);
+  margin: 0 auto;
+  text-wrap: balance;
+}
+/* masked line-rise: room for italic descenders + a slower, more deliberate rise */
+.q-legacy .reveal-line {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  --rev: 2100ms;
+}
+
+/* Draped blue-silk closing (fabric lifted from the hero, drifts on scroll) */
+.q-legacy--silk { position: relative; overflow: hidden; border-top: none; background: #0A1A3A; }
+.q-legacy--silk .q-marble__bg {
+  background-image: url('assets/rudis-silk-v3.jpg');
+  background-size: cover; background-position: 50% 50%;
+  background-color: #0A1A3A;
+  filter: brightness(0.94) saturate(1.06);
+}
+.q-legacy--silk .q-legacy__scrim {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(78% 68% at 50% 50%, rgba(5,9,20,0.34) 0%, rgba(5,9,18,0.60) 66%, rgba(4,7,14,0.76) 100%),
+    linear-gradient(180deg, rgba(6,10,22,0.60) 0%, rgba(6,10,22,0.18) 28%, rgba(6,10,22,0.18) 72%, rgba(6,10,22,0.60) 100%);
+}
+.q-legacy--silk .container { position: relative; z-index: 2; }
+.q-legacy--silk .q-legacy__line { color: #F3E7C9; text-shadow: 0 1px 24px rgba(4,8,18,0.45); }
+.q-legacy--silk .q-legacy__eyebrow { color: #E8D9B4; }
+.q-legacy--silk .q-legacy__logo { opacity: 1; filter: drop-shadow(0 2px 18px rgba(4,8,18,0.5)); }
+
+/* ==========================================================================
+   THE MAISON LINK — Rudis Sylva wordmark to rudissylva.ch
+   ========================================================================== */
+.rs-visit {
+  text-align: center;
+  background: var(--bg-raise);
+  border-top: 1px solid var(--line-soft);
+  padding-block: clamp(4.5rem, 9vh, 7.5rem);
+}
+.rs-visit__eyebrow { margin-bottom: 2.2rem; }
+.rs-visit__link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  text-decoration: none;
+}
+.rs-visit__logo {
+  width: clamp(280px, 42vw, 540px);
+  height: auto;
+  display: block;
+  opacity: 0.92;
+  transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+}
+.rs-visit__link:hover .rs-visit__logo { opacity: 1; transform: translateY(-3px); }
+.rs-visit__cta {
+  font-family: var(--mono);
+  font-size: clamp(0.62rem, 0.74vw, 0.74rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  position: relative;
+  padding-bottom: 0.45rem;
+  transition: color 0.4s var(--ease-out);
+}
+.rs-visit__cta::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+  box-shadow: 0 0 5px rgba(188, 165, 109, 0.45);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.5s var(--ease-out);
+}
+.rs-visit__link:hover .rs-visit__cta { color: var(--text); }
+.rs-visit__link:hover .rs-visit__cta::after { transform: scaleX(1); }
+.rs-visit__cta .arrow { transition: transform 0.4s var(--ease-out); }
+.rs-visit__link:hover .rs-visit__cta .arrow { transform: translateX(5px); }
+.rs-visit__contact {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2.4rem, 5vh, 3.6rem);
+}
+.rs-visit__contact .text-link { color: var(--steel); }
+.rs-visit__contact .text-link::after {
+  background: linear-gradient(to right, transparent, var(--steel) 20%, var(--steel-bright) 50%, var(--steel) 80%, transparent);
+  box-shadow: 0 0 5px rgba(157, 176, 198, 0.45);
+}
+.rs-visit__contact .text-link:hover { color: var(--steel-bright); }
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .q-split { grid-template-columns: 1fr; gap: 2.5rem; }
+  .q-split--reverse .q-split__media { order: 0; }
+  .q-split--reverse .q-split__text { order: 0; }
+  .q-split__text { max-width: none; }
+  .rs-pillars__grid { grid-template-columns: 1fr; }
+  .rs-pillar { padding: 0; }
+  /* each pillar now opens with its own .rs-pillar__rule hairline */
+  .rs-pillar + .rs-pillar { border-left: 0; border-top: 0; padding-top: 2.6rem; margin-top: 2.6rem; }
+  .rs-pillar__points { margin-top: 1.6rem; }
+  .rs-next__grid { grid-template-columns: 1fr; gap: 2.4rem; }
+}
+@media (max-width: 680px) {
+  .spine { display: none; }
+  .q-split__media { height: clamp(300px, 50vh, 420px); }
+  .rs-wheel { right: -35%; opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-divider.swept::after { animation: none !important; opacity: 0 !important; }
+  .qhero__img { animation: none !important; }
+  .rs-wheel svg { animation: none !important; }
+  .rs-pillar.swept .rs-pillar__rule::after { animation: none !important; opacity: 0 !important; }
+}

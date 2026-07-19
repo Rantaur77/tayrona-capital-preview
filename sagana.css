@@ -1,0 +1,995 @@
+/* ==========================================================================
+   SAGANA. Ultra-Luxury Hospitality Maison. A maison page within the Tayrona
+   Capital system. Inherits homepage.css (type scale, nav, footer, reveal
+   engine). Official Landor / WPP "Malachite" identity: deep malachite green is
+   the dominant canvas; sandy beige / sparkle gold is the living accent;
+   malachite turquoise and emerald are the secondary highlights.
+   Mood: Host to the World. Forthcoming collection: still framing.
+   ========================================================================== */
+
+:root {
+  /* ---- Official Sagana "Malachite" palette (Landor / WPP, 2024) ---- */
+  --bg:            #003428;   /* Deep Malachite, the dominant canvas (60%) */
+  --bg-raise:      #004B30;   /* Malachite Green, raised panel */
+  --bg-warm:       #08623B;   /* Malachite Emerald, lit panel */
+  --bg-deep:       #050F04;   /* Midnight Malachite, deepest ground */
+  --ink:           #050F04;   /* Midnight Malachite */
+
+  --text:          #F6EFDE;   /* sandy linen, primary type on malachite */
+  --text-dim:      #C7D6CB;   /* muted malachite-tinted linen */
+  --text-faint:    #7FA08F;
+
+  /* sandy beige / sparkle gold, the living accent */
+  --terroir:       #FFE6B4;   /* Sandy Beige / Sparkle Gold */
+  --terroir-bright:#FFF1D2;
+  --terroir-deep:  #E4C78C;
+  --terroir-abyss: #04130D;
+  --terroir-glow:  rgba(255, 230, 180, 0.26);
+  --terroir-line:  rgba(255, 230, 180, 0.42);
+
+  /* malachite turquoise / emerald, the secondary highlights */
+  --canopy:        #20A98A;   /* Malachite Turquoise */
+  --canopy-deep:   #08623B;   /* Malachite Emerald */
+
+  /* re-point the inherited gold tokens to sandy beige so eyebrows, pillar
+     numbers, dividers and rules read in the maison's own accent */
+  --gold:          #FFE6B4;
+  --gold-soft:     #FFF1D2;
+  --gold-deep:     #E4C78C;
+  --line-gold:     rgba(255, 230, 180, 0.40);
+
+  /* Sagana pace, unhurried */
+  --rev: 1300ms;
+
+  --line:          rgba(246, 240, 228, 0.12);
+  --line-soft:     rgba(246, 240, 228, 0.07);
+}
+
+body { background-color: var(--bg); color: var(--text); }
+::selection { background: var(--terroir); color: var(--ink); }
+
+.vignette { box-shadow: inset 0 0 220px 40px rgba(0, 0, 0, 0.56); }
+
+/* Mono eyebrow/label, per the maison label spec */
+.q-eyebrow {
+  font-family: var(--mono);
+  font-size: clamp(0.6rem, 0.72vw, 0.72rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.q-eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+.q-eyebrow--plain::before { display: none; }
+.q-eyebrow--terroir { color: var(--terroir); }
+.q-eyebrow--terroir::before { background: linear-gradient(to right, var(--terroir), transparent); }
+
+/* ==========================================================================
+   SCROLL SPINE
+   ========================================================================== */
+.spine {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: clamp(1rem, 3vw, 3.2rem);
+  width: 1px;
+  height: 100vh;
+  background: rgba(239, 229, 210, 0.10);
+  z-index: 6000;
+  pointer-events: none;
+}
+.spine__fill {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(to bottom, var(--terroir), var(--terroir-deep));
+}
+
+/* ==========================================================================
+   HERO. The collection, drawn from the landscape. Full-bleed image under
+   baked earth-light and scrim gradients. Fixed framing: no zoom, no parallax.
+   ========================================================================== */
+.qhero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #03120C;
+}
+.qhero__scene { position: absolute; inset: 0; z-index: 0; }
+.qhero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  display: block;
+}
+.qhero__scene image-slot,
+.qhero__scene .image-slot { position: absolute; inset: 0; width: 100%; height: 100%; filter: brightness(1.07) contrast(1.04) saturate(1.1); }
+.qhero__video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  filter: brightness(1.07) contrast(1.04) saturate(1.1);
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.qhero__video.is-ready { opacity: 1; }
+.qhero__media-ctrl {
+  position: absolute;
+  right: clamp(20px, 4vw, 56px);
+  bottom: clamp(20px, 4vw, 44px);
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+}
+.qhero__media-ctrl[hidden] { display: none; }
+.qhero__btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(246, 239, 222, 0.4);
+  color: #F6EFDE;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 240ms ease, border-color 240ms ease, transform 240ms ease;
+}
+.qhero__btn:hover { background: rgba(255, 255, 255, 0.24); border-color: rgba(246, 239, 222, 0.7); }
+.qhero__btn:active { transform: scale(0.94); }
+.qhero__btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.qhero__ic { width: 15px; height: 15px; fill: currentColor; }
+.qhero__ic--play, .qhero__ic--muted { display: none; }
+.qhero__btn[aria-pressed="false"][data-video-play] .qhero__ic--pause { display: none; }
+.qhero__btn[aria-pressed="false"][data-video-play] .qhero__ic--play { display: block; }
+.qhero__btn[aria-pressed="false"][data-video-mute] .qhero__ic--sound { display: none; }
+.qhero__btn[aria-pressed="false"][data-video-mute] .qhero__ic--muted { display: block; }
+/* baked composition: dark masses closing in from the edges */
+.qhero__grove {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: none;
+}
+/* a warm earth-light rising from the horizon, baked */
+.qhero__podglow {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  width: min(62vw, 760px);
+  height: 54vh;
+  pointer-events: none;
+  background: radial-gradient(48% 46% at 50% 50%,
+    rgba(255, 230, 180, 0.06),
+    transparent 70%);
+  filter: blur(10px);
+}
+.qhero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(78% 66% at 0% 100%,
+    rgba(2, 8, 6, 0.88) 0%,
+    rgba(2, 8, 6, 0.52) 26%,
+    rgba(2, 8, 6, 0.18) 44%,
+    transparent 62%);
+}
+.qhero__inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 0 var(--margin) clamp(4rem, 9vh, 7rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.qhero__eyebrow { margin-bottom: 1.9rem; }
+.qhero__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2.4rem, 7vw, 7.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0;
+  white-space: nowrap;
+}
+.qhero__sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  color: var(--gold-soft);
+  margin: 2.4rem 0 0;
+}
+.qhero__sub .em { color: var(--terroir); font-style: normal; }
+
+/* ==========================================================================
+   SHARED SECTION SCAFFOLD
+   ========================================================================== */
+.q-section { background: var(--bg); border-top: 1px solid var(--line-soft); }
+.q-section--terroir {
+  /* warm earth wash: ochre-lit at top-left, settling to volcanic deep */
+  background: radial-gradient(135% 240% at 1% -14%, #0a553c 0%, #043a2b 34%, #021e16 100%);
+  position: relative;
+  overflow: hidden;
+}
+.q-section--terroir::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 55% at 50% 0%, rgba(255, 230, 180, 0.12), transparent 64%);
+  pointer-events: none;
+}
+.q-section--canopy {
+  /* cool canopy wash, for the origin/terroir band */
+  background: radial-gradient(135% 240% at 99% -14%, #0d6b50 0%, #064a36 36%, #02160f 100%);
+  position: relative;
+  overflow: hidden;
+}
+.q-section--canopy::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 55% at 50% 0%, rgba(32, 169, 138, 0.16), transparent 64%);
+  pointer-events: none;
+}
+
+/* divider rule with a single sweep of light on enter */
+.q-divider {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.q-divider::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--terroir), transparent);
+  transform: translateX(-110%);
+  opacity: 0;
+}
+.q-divider.swept::after { animation: ruleSweep 1.9s var(--ease-out) forwards; }
+@keyframes ruleSweep {
+  0%   { transform: translateX(-110%); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateX(360%); opacity: 0; }
+}
+
+/* ==========================================================================
+   POSITIONING
+   ========================================================================== */
+.q-position { text-align: center; }
+.q-position__inner { max-width: 58rem; margin-inline: auto; position: relative; }
+.q-position__eyebrow { margin-bottom: 2.6rem; }
+.q-position__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5.4vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+}
+.q-position__title em { font-style: italic; color: var(--terroir); }
+.q-position__lede {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.5;
+  color: var(--text);
+  max-width: 42ch;
+  margin: clamp(2rem, 4vh, 3rem) auto 0;
+  text-wrap: balance;
+}
+.q-position__note {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--text-dim);
+  max-width: 60ch;
+  margin: clamp(1.4rem, 2.6vh, 2rem) auto 0;
+  text-wrap: pretty;
+}
+.q-position__accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+  color: var(--terroir);
+  margin: clamp(2.2rem, 4vh, 3rem) 0 0;
+  letter-spacing: 0.01em;
+}
+.q-position__accent .gold { color: var(--gold-soft); }
+.q-position__coda {
+  font-family: var(--sans);
+  font-size: clamp(0.74rem, 0.95vw, 0.86rem);
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin: clamp(1.6rem, 3vh, 2.2rem) auto 0;
+  max-width: 48ch;
+}
+
+/* ==========================================================================
+   THE THREE PRINCIPLES — the pillars (centerpiece)
+   Three engraved columns standing side by side, hairline-divided.
+   ========================================================================== */
+.sg-pillars {
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(255,230,180,0.07), transparent 60%),
+    var(--bg-raise);
+  border-top: 1px solid var(--line-soft);
+  position: relative;
+  overflow: hidden;
+}
+.sg-pillars__head {
+  text-align: center;
+  max-width: 50rem;
+  margin: 0 auto clamp(3.5rem, 7vh, 6rem);
+}
+.sg-pillars__eyebrow { margin-bottom: 1.8rem; }
+.sg-pillars__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.sg-pillars__title em { font-style: italic; color: var(--terroir); }
+.sg-pillars__intro {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--text-dim);
+  max-width: 46ch;
+  margin: 1.6rem auto 0;
+  text-wrap: balance;
+}
+.sg-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.sg-pillars__grid--four { grid-template-columns: repeat(4, 1fr); }
+.sg-pillars__grid--four .sg-pillar { padding: 0 clamp(0.9rem, 1.7vw, 1.8rem); }
+.sg-pillar {
+  position: relative;
+  padding: 0 clamp(1.4rem, 2.4vw, 2.6rem);
+  display: flex;
+  flex-direction: column;
+}
+.sg-pillar + .sg-pillar { border-left: 1px solid var(--line); }
+.sg-pillar__num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+  margin-bottom: 1.4rem;
+}
+.sg-pillar__name {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.6rem, 2.1vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0 0 0.4rem;
+  position: relative;
+  padding-top: 1.6rem;
+}
+.sg-pillar__name::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(to right, var(--terroir), transparent);
+}
+.sg-pillar__lead {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin: 1.1rem 0 0;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   EDITORIAL SPLIT  (service, terroir)
+   ========================================================================== */
+.q-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+.q-split--reverse .q-split__media { order: 2; }
+.q-split--reverse .q-split__text { order: 1; }
+.q-split__text { max-width: 40ch; }
+.q-split__eyebrow { margin-bottom: 1.8rem; }
+.q-split__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 1.8rem;
+  text-wrap: balance;
+}
+.q-split__title em { font-style: italic; color: var(--terroir); }
+.q-split__body {
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+.q-split__body + .q-split__body { margin-top: 1.3rem; }
+.q-split__accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+  color: var(--gold-soft);
+  margin: 2rem 0 0;
+}
+.q-split__accent .em { color: var(--terroir); font-style: normal; }
+
+/* small spec line under a split */
+.q-spec {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem 2.4rem;
+}
+.q-spec li { display: flex; flex-direction: column; gap: 0.3rem; }
+.q-spec__k {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.q-spec__v {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 1.15rem;
+  color: var(--terroir);
+}
+
+/* ==========================================================================
+   MAGNETIC, EARTH-LIT FIGURE
+   ========================================================================== */
+.q-figure {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  background: radial-gradient(120% 105% at 50% 28%, #06392a 0%, #042a1f 46%, #02130d 100%);
+  transition: transform 0.85s var(--ease-out),
+              box-shadow 0.85s var(--ease-out),
+              border-color 0.85s var(--ease-out);
+  will-change: transform;
+}
+.q-figure:hover {
+  border-color: var(--terroir-line);
+  box-shadow:
+    0 34px 90px -34px rgba(0, 0, 0, 0.8),
+    0 0 52px -8px var(--terroir-glow),
+    inset 0 0 0 1px rgba(255, 230, 180, 0.24);
+}
+.q-figure image-slot,
+.q-figure .image-slot { width: 100%; height: 100%; }
+.q-figure__cap {
+  position: absolute;
+  left: 1.2rem;
+  bottom: 1.1rem;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(239, 229, 210, 0.62);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+.q-figure__cap .dot { color: var(--terroir); margin: 0 0.5rem; }
+.q-figure__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.q-split__media { height: clamp(380px, 56vh, 600px); }
+
+/* ==========================================================================
+   THE VALUES — the five maison values, a quiet centred movement
+   ========================================================================== */
+.sg-values {
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(255, 230, 180, 0.06), transparent 60%),
+    var(--bg-raise);
+  /* the drawn horizon line above replaces the static border */
+}
+.sg-values__head {
+  text-align: center;
+  max-width: 52rem;
+  margin: 0 auto clamp(3.5rem, 7vh, 6rem);
+}
+.sg-values__eyebrow { margin-bottom: 1.8rem; }
+.sg-values__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.sg-values__title em { font-style: italic; color: var(--terroir); }
+.sg-values__intro {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--text-dim);
+  max-width: 52ch;
+  margin: 1.6rem auto 0;
+  text-wrap: balance;
+}
+.sg-values__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(1.6rem, 3vw, 3.2rem);
+}
+.sg-value {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sg-value__name {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.45rem, 1.9vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+  position: relative;
+  padding-top: 1.5rem;
+}
+.sg-value__name::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--terroir), transparent);
+}
+.sg-value__desc {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+  margin: 1rem 0 0;
+  max-width: 22ch;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   THE COLLECTIONS — the five sub-collections, an editorial index
+   ========================================================================== */
+.sg-collections {
+  background: var(--bg);
+  /* the drawn horizon line above replaces the static border */
+}
+.sg-collections__head {
+  text-align: center;
+  max-width: 50rem;
+  margin: 0 auto clamp(2.8rem, 6vh, 4.5rem);
+}
+.sg-collections__eyebrow { margin-bottom: 1.8rem; }
+.sg-collections__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.4vw, 3.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.sg-collections__title em { font-style: italic; color: var(--terroir); }
+.sg-collections__intro {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--text-dim);
+  max-width: 48ch;
+  margin: 1.6rem auto 0;
+  text-wrap: balance;
+}
+.sg-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.sg-row {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) 2.4fr;
+  align-items: baseline;
+  gap: clamp(1.2rem, 3vw, 3.4rem);
+  padding: clamp(1.6rem, 3.2vh, 2.4rem) clamp(1.4rem, 2.2vw, 2.4rem);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+}
+/* left accent bar + soft hover wash, echoing the homepage maison rows */
+.sg-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--terroir);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s var(--ease-out);
+}
+.sg-row:hover {
+  background-color: var(--bg-raise);
+  box-shadow: inset 0 0 90px -28px rgba(32, 169, 138, 0.5);
+}
+.sg-row:hover::before { transform: scaleY(1); }
+.sg-row__head { transition: transform 0.6s var(--ease-out); }
+.sg-row:hover .sg-row__head { transform: translateX(0.5rem); }
+.sg-row__head { }
+.sg-row__name {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0;
+}
+.sg-row__role {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-top: 0.7rem;
+}
+.sg-row__desc {
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   THE PRIVILEGE CLUB — discreet membership feature
+   ========================================================================== */
+.sg-privilege {
+  position: relative;
+  /* the drawn horizon line above replaces the static border */
+  background:
+    radial-gradient(100% 120% at 100% 0%, rgba(32, 169, 138, 0.16), transparent 58%),
+    var(--bg-raise);
+  overflow: hidden;
+}
+.sg-privilege__inner {
+  max-width: 56rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.sg-privilege__eyebrow { margin-bottom: 2.2rem; }
+.sg-privilege__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.sg-privilege__title em { font-style: italic; color: var(--terroir); }
+.sg-privilege__body {
+  font-family: var(--sans);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.8;
+  color: var(--text-dim);
+  max-width: 52ch;
+  margin: clamp(1.6rem, 3vh, 2.2rem) auto 0;
+  text-wrap: pretty;
+}
+.sg-privilege__accent {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  color: var(--gold-soft);
+  margin: clamp(2rem, 4vh, 2.8rem) 0 0;
+}
+
+/* ==========================================================================
+   FULL-BLEED STATEMENT — the welcome, large
+   ========================================================================== */
+.q-boutique {
+  position: relative;
+  min-height: 92svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-top: 1px solid var(--line-soft);
+  background: #02130D;
+}
+.q-boutique__media { position: absolute; inset: 0; z-index: 0; }
+.q-boutique__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.q-boutique .q-figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  background: #02130D;
+}
+.q-boutique .q-figure:hover { transform: none; box-shadow: none; }
+.q-boutique__grade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to top, rgba(0,30,22,0.94) 0%, rgba(0,30,22,0.62) 18%, rgba(0,30,22,0.22) 42%, rgba(0,30,22,0.02) 62%, transparent 74%),
+    linear-gradient(to right, rgba(0,30,22,0.7) 0%, rgba(0,30,22,0.32) 28%, rgba(0,30,22,0) 52%);
+  pointer-events: none;
+}
+.q-boutique__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 0 var(--margin) clamp(3.5rem, 8vh, 6rem);
+}
+.q-boutique__eyebrow { margin-bottom: 1.6rem; }
+.q-boutique__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: normal;
+  font-size: clamp(2.4rem, 5.5vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0;
+}
+.q-boutique__title em { font-style: italic; color: var(--terroir); }
+.q-boutique__body { max-width: 44ch; margin-top: 1.6rem; }
+.q-split__body.q-boutique__body { color: var(--text); }
+
+/* ==========================================================================
+   THE MAISON ONLINE — Sagana wordmark + enquire
+   ========================================================================== */
+.sg-visit {
+  text-align: center;
+  background: var(--bg-raise);
+  border-top: 1px solid var(--line-soft);
+  padding-block: clamp(4.5rem, 9vh, 7.5rem);
+}
+.sg-visit__eyebrow { margin-bottom: 2.4rem; display: inline-flex; }
+.sg-visit__link { display: block; text-decoration: none; }
+.sg-visit__link:hover .sg-visit__logo { opacity: 1; transform: translateY(-3px); }
+.sg-visit__logo {
+  width: clamp(240px, 36vw, 460px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  opacity: 0.92;
+  transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+  /* the wordmark ink is dark; lift it to warm linen on the dark canvas */
+  filter: brightness(0) invert(91%) sepia(18%) saturate(360%) hue-rotate(347deg) brightness(97%) contrast(92%);
+}
+.sg-visit__contact {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2.6rem, 5vh, 3.8rem);
+}
+.sg-visit__contact .text-link { color: var(--terroir); }
+.sg-visit__contact .text-link::after {
+  background: linear-gradient(to right, transparent, var(--terroir) 20%, var(--terroir-bright) 50%, var(--terroir) 80%, transparent);
+  box-shadow: 0 0 5px rgba(255, 230, 180, 0.4);
+}
+.sg-visit__contact .text-link:hover { color: var(--terroir-bright); }
+
+/* ==========================================================================
+   LEGACY CLOSE
+   ========================================================================== */
+.q-legacy {
+  text-align: center;
+  border-top: 1px solid var(--line-gold);
+}
+.q-legacy__eyebrow { margin-bottom: 2.4rem; }
+.q-legacy__logo {
+  width: 196px;
+  height: 82px;
+  display: block;
+  margin: 0 auto 2.4rem;
+  opacity: 0.95;
+}
+.q-legacy__line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+  line-height: 1.45;
+  color: var(--gold-soft);
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .q-split { grid-template-columns: 1fr; gap: 2.5rem; }
+  .q-split--reverse .q-split__media { order: 0; }
+  .q-split--reverse .q-split__text { order: 0; }
+  .q-split__text { max-width: none; }
+  .sg-pillars__grid { grid-template-columns: 1fr; }
+  .sg-pillars__grid--four { grid-template-columns: 1fr; }
+  .sg-pillar { padding: 0; }
+  .sg-pillars__grid--four .sg-pillar { padding: 0; }
+  .sg-pillar + .sg-pillar { border-left: 0; border-top: 1px solid var(--line); padding-top: 2.6rem; margin-top: 2.6rem; }
+  .sg-row { grid-template-columns: 1fr; row-gap: 0.9rem; }
+  .sg-row__desc { grid-column: 1 / -1; }
+  .sg-values__grid { grid-template-columns: repeat(2, 1fr); max-width: 40rem; margin-inline: auto; row-gap: clamp(2.4rem, 5vh, 3.4rem); }
+  .sg-values__grid .sg-value:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .spine { display: none; }
+  .q-split__media { height: clamp(300px, 50vh, 420px); }
+  .qhero__title { white-space: normal; }
+  .sg-values__grid { grid-template-columns: 1fr; max-width: 26rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-divider.swept::after { animation: none !important; opacity: 0 !important; }
+}
+
+/* ==========================================================================
+   AWARD LAYER — SAGANA
+   Masked line-rises, the four ghost S initials of the Standard, hairline
+   sweeps on the Values, cursor-tracked glow on the Collections index, and
+   the horizon-line motif: a thin sand line that draws itself wide on entry.
+   All progressive enhancement: no JS, everything is visible.
+   ========================================================================== */
+
+/* ---- Masked line-rise (descender + italic-overhang room) ---- */
+.sg-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+}
+.sg-mask--slow { --rev: 1800ms; }
+
+/* ---- The four S's: ghost serif initials behind the Standard ---- */
+.sg-pillar__ghost {
+  position: absolute;
+  top: -2rem;
+  left: 0.4rem;
+  z-index: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(5.6rem, 8vw, 8.4rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 230, 180, 0.13);
+  pointer-events: none;
+  user-select: none;
+}
+.sg-pillar > :not(.sg-pillar__ghost) { position: relative; z-index: 1; }
+
+/* ---- Values: the hairline above each value draws itself on reveal ---- */
+html.js .sg-value .sg-value__name::before {
+  transform: translateX(-50%) scaleX(0);
+  transition: transform 1400ms var(--ease-elegant) calc(var(--d, 0ms) + 300ms);
+}
+html.js .sg-value.in .sg-value__name::before,
+html.js .sg-value.shown .sg-value__name::before {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ---- Collections: cursor-tracked glow + index numerals ---- */
+.sg-row__spot {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(300px circle at var(--sx, 50%) var(--sy, 40%),
+    rgba(255, 230, 180, 0.11), transparent 72%);
+  transition: opacity 0.6s var(--ease-out);
+}
+.sg-row:hover .sg-row__spot { opacity: 0.9; }
+.sg-row > :not(.sg-row__spot) { position: relative; z-index: 1; }
+.sg-row::before { z-index: 2; }
+.sg-row__num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--text-faint);
+  margin-bottom: 0.85rem;
+  transition: color 0.5s var(--ease-out);
+}
+.sg-row:hover .sg-row__num { color: var(--gold); }
+
+/* ---- Horizon line: draws itself wide when it enters view ---- */
+.sg-horizon {
+  width: 100%;
+  max-width: var(--content);
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg,
+    transparent, var(--terroir-line) 24%, var(--terroir-line) 76%, transparent);
+  transform-origin: 50% 50%;
+}
+html.js .sg-horizon {
+  transform: scaleX(0);
+  transition: transform 2000ms var(--ease-elegant);
+}
+html.js .sg-horizon.is-drawn { transform: scaleX(1); }
+
+@media (max-width: 1024px) {
+  .sg-pillar__ghost { top: -1rem; font-size: 5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .sg-horizon { transform: none !important; transition: none !important; }
+  html.js .sg-value .sg-value__name::before { transform: translateX(-50%) scaleX(1) !important; transition: none !important; }
+  .sg-row__spot { display: none; }
+}

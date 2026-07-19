@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Strategic Investment Programs | Global Finance &amp; Development | Tayrona Capital</title>
+<meta name="description" content="An invitation-only framework for qualified partners requiring bespoke structuring, executive discretion, and long-term strategic alignment." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="ventures.css" />
+<style>
+  /* ===== Strategic Investment — page-scoped blocks ===== */
+
+  /* Hero photograph — full-bleed background, true-to-source treatment. */
+  .vhero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .vhero__scrim {
+    background: linear-gradient(to top,
+      rgba(7,15,34,0.90) 0%,
+      rgba(7,15,34,0.58) 12%,
+      rgba(7,15,34,0.20) 28%,
+      rgba(7,15,34,0.02) 46%,
+      transparent 62%);
+  }
+  .vignette { box-shadow: inset 0 0 160px 10px rgba(0,0,0,0.30); }
+  .grain { opacity: 0.028; }
+  /* Keep the title over the darker water side: shorter lines, tighter cap. */
+  .vhero__title { font-size: clamp(2.5rem, 6.4vw, 6rem); max-width: 17ch; }
+  /* Eyebrow sits over bright water — lift it with a soft shadow + a touch more contrast. */
+  .vhero__eyebrow { text-shadow: 0 1px 10px rgba(4,10,20,0.65), 0 0 2px rgba(4,10,20,0.5); }
+  .vhero__eyebrow::before { height: 2px; filter: drop-shadow(0 1px 5px rgba(4,10,20,0.9)) drop-shadow(0 0 3px rgba(4,10,20,0.7)); }
+
+  /* When standard structures do not apply — two restrained columns,
+     a single hairline between them rather than a busy grid. */
+  .si-contrast {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.4rem, 5vw, 5rem);
+    margin-top: clamp(3rem, 6vh, 4.6rem);
+    max-width: 60rem;
+    margin-inline: auto;
+  }
+  .si-contrast__col {
+    position: relative;
+    padding-top: 2.1rem;
+  }
+  .si-contrast__col::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), rgba(188,165,109,0));
+  }
+  .si-contrast__kicker {
+    font-family: var(--mono);
+    font-size: clamp(0.6rem, 0.78vw, 0.72rem);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin: 0 0 1.1rem;
+  }
+  .si-contrast__lead {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0 0 1rem;
+    text-wrap: pretty;
+  }
+  .si-contrast__desc {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 0.98rem;
+    line-height: 1.74;
+    color: var(--text-dim);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  @media (max-width: 768px) {
+    .si-contrast { grid-template-columns: 1fr; gap: 2.6rem; max-width: 34rem; }
+  }
+
+  /* How opportunities are evaluated — quiet, numbered lines of consideration. */
+  .si-eval {
+    list-style: none;
+    margin: clamp(3rem, 6vh, 4.6rem) auto 0;
+    padding: 0;
+    max-width: 50rem;
+  }
+  .si-eval__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.4rem, 3vw, 2.6rem);
+    align-items: baseline;
+    padding: clamp(1.5rem, 3vh, 2.1rem) 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .si-eval__item:last-child { border-bottom: 1px solid var(--line-soft); }
+  .si-eval__idx {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: var(--gold-soft);
+    padding-top: 0;
+  }
+  .si-eval__body { }
+  .si-eval__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0 0 0.55rem;
+  }
+  .si-eval__desc {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 0.98rem;
+    line-height: 1.74;
+    color: var(--text-dim);
+    margin: 0;
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  @media (max-width: 600px) {
+    .si-eval__item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .si-eval__idx { padding-top: 0; }
+  }
+
+  /* Selective access — three understated tenets, centred, tick above. */
+  .si-access {
+    list-style: none;
+    margin: clamp(3rem, 6vh, 4.6rem) auto 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(2.4rem, 4vw, 4rem);
+    max-width: 62rem;
+  }
+  .si-access__item {
+    text-align: center;
+    position: relative;
+    padding-top: 2.8rem;
+  }
+  .si-access__item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: clamp(1.4rem, 3vh, 2rem);
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .si-access__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    color: var(--vellum);
+    margin: 0;
+  }
+  .si-access__desc {
+    margin: 0.95rem auto 0;
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: var(--text-dim);
+    max-width: 28ch;
+    text-wrap: pretty;
+  }
+  @media (max-width: 768px) {
+    .si-access { grid-template-columns: 1fr; max-width: 28rem; }
+  }
+
+  /* Gold-gradient special underline on the access + ecosystem links */
+  #si-qualify .text-link::after,
+  #si-ecosystem .text-link::after {
+    background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+    box-shadow: 0 0 5px rgba(188, 165, 109, 0.45);
+  }
+
+  /* ===== GFD AWARD LAYER — sovereign capital, the patrimoine blue world ===== */
+
+  /* Patrimoine canvas: the division sits on sovereign navy-black. */
+  body.v-gfd {
+    --v-bg: #070F22;
+    --v-bg-raise: #0A1733;
+    --v-wash-from: #12233C;
+    --v-wash-mid:  #0B1730;
+    --v-wash-to:   #070F22;
+  }
+
+  /* ---- 1. Hero cinema: slow Ken Burns push-in on the aerial photograph ---- */
+  html.js .vhero__img {
+    animation: gfdKenBurns 16s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+    transform-origin: 50% 45%;
+    will-change: transform;
+  }
+  @keyframes gfdKenBurns {
+    from { transform: scale(1.03); }
+    to   { transform: scale(1.08); }
+  }
+  /* masked line-rise for the hero title (descender room for italics) */
+  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
+
+  /* ---- 2. Evaluation: gold thread drawing itself down the four
+          considerations (vertical twin of the division's model threads) ---- */
+  .si-eval { position: relative; }
+  .gfd-thread-v {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
+    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
+    transform: scaleY(var(--gfd-thread, 0));
+    transform-origin: top center;
+    pointer-events: none;
+    will-change: transform;
+  }
+  html:not(.js) .gfd-thread-v { display: none !important; }
+  @media (min-width: 681px) {
+    html.js .si-eval { padding-left: clamp(1.8rem, 3.5vw, 2.8rem); }
+    .gfd-thread-v { display: block; }
+  }
+  .si-eval__idx { transition: color 0.7s var(--ease-out), text-shadow 0.7s var(--ease-out); }
+  .si-eval__item.lit .si-eval__idx {
+    color: var(--gold);
+    text-shadow: 0 0 18px rgba(203, 183, 131, 0.55);
+  }
+
+  /* ---- Reduced motion: everything settles, nothing hides ---- */
+  @media (prefers-reduced-motion: reduce) {
+    html.js .vhero__img { animation: none !important; transform: none !important; }
+    .gfd-thread-v { transform: scaleY(1) !important; }
+  }
+</style>
+</head>
+<body class="v-gfd">
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0A1526"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">T</text></svg>
+</template>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation" style="--nav-panel-bg: #1A3C70">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="project-finance.html" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="sovereign-finance.html" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem" aria-current="page"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="vhero" data-screen-label="Strategic Investment Hero">
+    <div class="vhero__scene" aria-hidden="true">
+      <img class="vhero__img" src="assets/si-hero.jpg" alt="An aerial view of a global financial capital at the water's edge." decoding="async" fetchpriority="high" />
+    </div>
+    <div class="vhero__scrim" aria-hidden="true"></div>
+
+    <div class="vhero__inner">
+      <span class="v-eyebrow vhero__eyebrow reveal">Strategic Investment Programs</span>
+      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>Selective structures</span></span><span class="reveal-line" style="--d:240ms"><span>for distinct</span></span><span class="reveal-line" style="--d:360ms"><span>opportunities.</span></span></h1>
+      <p class="vhero__sub reveal" style="--d:480ms">An invitation-only framework for <span class="em">qualified partners</span> requiring tailored<br />structuring, executive discretion, and long-term strategic alignment.</p>
+    </div>
+
+  </section>
+
+  <!-- ===================== PROGRAM OVERVIEW ===================== -->
+  <section class="section v-section" id="si-overview" data-screen-label="The Program">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow v-chain__eyebrow reveal" style="justify-content:center;">The Program</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">A framework shaped around the engagement.</h2>
+        <p class="v-position__note reveal" style="--d:140ms; margin-top:1.6rem; max-width: 58ch;">Strategic Investment Programs are reserved for opportunities that fall outside Tayrona Capital's standard financing platform. Each engagement is evaluated individually and structured with discretion, discipline, and direct executive oversight.</p>
+        <p class="v-position__accent reveal" style="--d:240ms; margin-top: clamp(2rem, 4vh, 2.8rem);">Considered individually. <span class="gold">Structured deliberately.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== WHEN STANDARD STRUCTURES DO NOT APPLY ===================== -->
+  <section class="section v-section--accent" id="si-beyond" data-screen-label="When Standard Structures Do Not Apply">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow v-eyebrow--accent reveal" style="justify-content:center;">Beyond Standard Criteria</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">When standard structures do not apply.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.6rem; max-width: 54ch; text-wrap: balance;">Most engagements are well served by Tayrona's established programs. A few are not. Where an opportunity sits outside those defined paths, it calls for a structure built expressly around it.</p>
+      </div>
+      <div class="si-contrast">
+        <div class="si-contrast__col reveal">
+          <p class="si-contrast__kicker">The Standard Programs</p>
+          <p class="si-contrast__lead">Defined programs, defined criteria.</p>
+          <p class="si-contrast__desc">Project Finance, Sovereign Finance, Joint Venture, and Capital Enhancement address the majority of mandates within clear, disciplined frameworks. Where an opportunity fits, it belongs there.</p>
+        </div>
+        <div class="si-contrast__col reveal" style="--d:120ms">
+          <p class="si-contrast__kicker">A Strategic Engagement</p>
+          <p class="si-contrast__lead">A structure designed once, for one party.</p>
+          <p class="si-contrast__desc">When the scale, alignment, or character of an opportunity exceeds those criteria, Tayrona may design a tailored structure, governed directly at executive level and extended only by invitation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== HOW OPPORTUNITIES ARE EVALUATED ===================== -->
+  <section class="section v-section" id="si-evaluation" data-screen-label="How Opportunities Are Evaluated">
+    <div class="container">
+      <div class="v-chain__head">
+        <span class="v-eyebrow v-chain__eyebrow reveal">How Opportunities Are Evaluated</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms">A confidential, considered review.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.5rem;">Every engagement is assessed individually and in confidence. No two are alike, and none proceeds without direct executive conviction.</p>
+      </div>
+      <ul class="si-eval">
+        <li class="gfd-thread-v" aria-hidden="true" role="presentation"></li>
+        <li class="si-eval__item reveal">
+          <span class="si-eval__idx">01</span>
+          <div class="si-eval__body">
+            <h3 class="si-eval__name">Alignment</h3>
+            <p class="si-eval__desc">Whether the opportunity shares Tayrona's standards, intent, and long-term view, and whether the parties are suited to one another beyond the transaction itself.</p>
+          </div>
+        </li>
+        <li class="si-eval__item reveal" style="--d:80ms">
+          <span class="si-eval__idx">02</span>
+          <div class="si-eval__body">
+            <h3 class="si-eval__name">Mandate Fit</h3>
+            <p class="si-eval__desc">Whether the engagement complements Tayrona's broader platform and merits a structure of its own rather than placement within an existing program.</p>
+          </div>
+        </li>
+        <li class="si-eval__item reveal" style="--d:160ms">
+          <span class="si-eval__idx">03</span>
+          <div class="si-eval__body">
+            <h3 class="si-eval__name">Executive Review</h3>
+            <p class="si-eval__desc">Direct assessment at the most senior level, where the capital, governance, and execution approach are considered together rather than in isolation.</p>
+          </div>
+        </li>
+        <li class="si-eval__item reveal" style="--d:240ms">
+          <span class="si-eval__idx">04</span>
+          <div class="si-eval__body">
+            <h3 class="si-eval__name">Relationship Potential</h3>
+            <p class="si-eval__desc">Whether the engagement holds the foundation for a durable relationship, the consideration that ultimately distinguishes a strategic structure from a single arrangement.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== SELECTIVE ACCESS ===================== -->
+  <section class="section v-section" id="si-selective" data-screen-label="Selective Access">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow v-chain__eyebrow reveal" style="justify-content:center;">Selective Access</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">Extended by invitation alone.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.6rem; max-width: 52ch;">Access is never open. It is offered to a small number<br />of qualified partners whose opportunity, standing,<br />and intent merit a structure designed for them.</p>
+      </div>
+      <ul class="si-access">
+        <li class="si-access__item reveal">
+          <h3 class="si-access__name">Invitation Only</h3>
+          <p class="si-access__desc">Engagements are extended at Tayrona's discretion, never solicited and never offered openly.</p>
+        </li>
+        <li class="si-access__item reveal" style="--d:100ms">
+          <h3 class="si-access__name">Qualified Partners</h3>
+          <p class="si-access__desc">Reserved for partners and counterparties of demonstrated standing, intent, and alignment.</p>
+        </li>
+        <li class="si-access__item reveal" style="--d:200ms">
+          <h3 class="si-access__name">Executive Discretion</h3>
+          <p class="si-access__desc">Each engagement is held in confidence and governed directly at executive level.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== ECOSYSTEM ===================== -->
+  <section class="section v-section" id="si-ecosystem" data-screen-label="The Ecosystem">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 0 auto;">The final program of the division.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.6rem; max-width: 56ch;">Strategic Investment completes Global Finance &amp; Development. Where the division's other programs address opportunities of clear shape, Strategic Investment holds the latitude for those that require something of their own, governed by the same discipline throughout.</p>
+        <p class="reveal" style="--d:200ms; margin-top: clamp(2.2rem, 4vh, 3rem);">
+          <a class="text-link" href="global-finance-development.html">EXPLORE GLOBAL FINANCE &amp; DEVELOPMENT&nbsp; <span class="arrow">&rarr;</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== MATERIALS UPON QUALIFICATION ===================== -->
+  <section class="section v-foundation" id="si-qualify" data-screen-label="Materials Upon Qualification">
+    <image-slot class="v-foundation__bg" id="si-qualify-bg" shape="rect" fit="cover" placeholder="A quiet, landmark interior or completed work at golden hour: a private boardroom, an institution, a developed waterfront"></image-slot>
+    <div class="v-foundation__scrim" aria-hidden="true"></div>
+    <div class="v-foundation__inner">
+      <span class="v-eyebrow v-eyebrow--accent reveal" style="justify-content:center;">Access</span>
+      <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">Materials upon qualification.</h2>
+      <p class="v-position__note reveal" style="--d:160ms; margin-top: 1.8rem;">Strategic Investment Programs are introduced privately. Where an engagement is considered suitable, materials are prepared and shared with the qualified party directly. We welcome a confidential conversation as a first step.</p>
+      <p class="reveal" style="--d:240ms; margin-top: clamp(2.4rem, 4.5vh, 3.2rem); pointer-events: auto;">
+        <a class="text-link" href="enquire.html?interest=strategic-investment">ENQUIRE IN CONFIDENCE&nbsp; <span class="arrow">&rarr;</span></a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="project-finance.html">Project Finance</a></li>
+          <li><a href="sovereign-finance.html">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+<script src="ventures.js"></script>
+
+<!-- Replay the divider light-sweep each time a divider scrolls into view -->
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var dividers = Array.prototype.slice.call(document.querySelectorAll('.v-divider'));
+  if (!dividers.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var el = e.target;
+      if (e.isIntersecting) {
+        el.classList.remove('swept');
+        void el.offsetWidth;
+        el.classList.add('swept');
+      } else {
+        el.classList.remove('swept');
+      }
+    });
+  }, { threshold: 0.6 });
+  dividers.forEach(function (d) { io.observe(d); });
+})();
+</script>
+
+<script>
+/* Strategic Investment — page-local award layer: the vertical gold thread
+   drawing itself down the four considerations as the list enters view.
+   rAF-driven, guarded for reduced motion and missing elements. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var thread = document.querySelector('.gfd-thread-v');
+  var list = document.querySelector('.si-eval');
+  var steps = list ? Array.prototype.slice.call(list.querySelectorAll('.si-eval__item')) : [];
+  if (!thread || !list) return;
+
+  if (reduce) {
+    thread.style.setProperty('--gfd-thread', '1');
+    steps.forEach(function (st) { st.classList.add('lit'); });
+    return;
+  }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var r = list.getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / Math.min(r.height, vh * 0.8)));
+    thread.style.setProperty('--gfd-thread', p.toFixed(4));
+    var n = steps.length || 1;
+    steps.forEach(function (st, i) {
+      st.classList.toggle('lit', p >= (i + 0.55) / n);
+    });
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
+</script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

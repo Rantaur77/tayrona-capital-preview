@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona Capital. Privacy Policy</title>
+<meta name="description" content="Privacy Policy. How Tayrona Capital collects, uses, and protects your personal information." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<style>
+  :root { --vellum: #EDE7DA; }
+  .footer__col li a { color: #EDE7DA; }
+
+  /* ==========================================================================
+     LEGAL — a plain, left-justified reading document. One column, one left
+     edge for the header, the clauses, and the closing note. No decorative
+     bands; contract-style hanging numbers do the structural work.
+     ========================================================================== */
+  .legal {
+    padding-top: calc(88px + clamp(2.5rem, 7vh, 5rem));
+    padding-bottom: clamp(4rem, 10vh, 7rem);
+  }
+  .legal__col { max-width: 44rem; margin-inline: 0; }
+
+  /* ---- Header ---- */
+  .legal__label {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 1.3rem;
+  }
+  .legal__title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2rem, 3.4vw, 2.85rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--vellum);
+    margin: 0;
+  }
+  .legal__intro {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(1rem, 1.15vw, 1.12rem);
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin: 1.4rem 0 0;
+    max-width: 54ch;
+  }
+  .legal__rule {
+    height: 1px;
+    background: var(--line-gold);
+    border: 0;
+    margin: clamp(2.4rem, 5vh, 3.2rem) 0 0;
+  }
+
+  /* ---- Clauses (plain subheading + body, no numbers, no dividers) ---- */
+  .legal__clauses {
+    margin-top: clamp(2.4rem, 5vh, 3.2rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.4rem, 5vh, 3.4rem);
+  }
+  .clause__title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(1.02rem, 1.1vw, 1.16rem);
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--gold-soft);
+    margin: 0;
+  }
+  .clause__body {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(0.98rem, 1.08vw, 1.06rem);
+    line-height: 1.78;
+    color: var(--text);
+    margin: 0.85rem 0 0;
+    text-wrap: pretty;
+  }
+  .clause__body a {
+    color: var(--gold-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-gold);
+    transition: color 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+  }
+  .clause__body a:hover { color: var(--vellum); border-color: var(--gold); }
+
+  /* ---- Closing note, quietly set apart ---- */
+  .legal__closer {
+    margin-top: clamp(2.8rem, 6vh, 4rem);
+    padding-top: clamp(2.4rem, 5vh, 3.2rem);
+    border-top: 1px solid var(--line-gold);
+  }
+  .legal__closer-line {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--gold-soft);
+    margin: 0;
+    max-width: 58ch;
+    text-wrap: balance;
+  }
+  .legal__meta {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin: 1.8rem 0 0;
+  }
+
+  /* ---- Footer (full six-column sitemap, matching the Group pages) ---- */
+  .footer__top {
+    grid-template-columns: 1.45fr 0.95fr 1fr 1.35fr 1.05fr 0.85fr;
+    gap: clamp(1.4rem, 2.2vw, 2.6rem);
+  }
+  .footer__logo-link { display: inline-block; margin-bottom: 1.4rem; }
+  .footer__logo {
+    width: 196px;
+    height: auto;
+    min-height: 82px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+  }
+  .footer__brand .footer__tag { margin: 0 0 0 4px; max-width: 192px; }
+  @media (max-width: 1180px) {
+    .footer__top { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .footer__top { grid-template-columns: 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 460px) {
+    .footer__top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0b0907"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#BCA56D" text-anchor="middle">P</text></svg>
+</template>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" data-screen-label="Navigation">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <section class="legal" data-screen-label="Privacy Policy">
+    <div class="container">
+      <div class="legal__col">
+
+        <!-- Header -->
+        <h1 class="legal__title">Privacy Policy</h1>
+        <p class="legal__intro">We collect only what we need, and we protect what we hold.</p>
+        <hr class="legal__rule" />
+
+        <!-- Clauses -->
+        <div class="legal__clauses">
+
+          <section class="clause" data-screen-label="Who We Are">
+            <h2 class="clause__title">Who We Are</h2>
+            <p class="clause__body">This policy applies to this website, published by Tayrona Capital Group Corporation, 12B Brookers Lane, Toronto, ON M8V 0A4. It explains how we handle personal information under Canada&rsquo;s Personal Information Protection and Electronic Documents Act and other applicable law. Affiliated Maisons and divisions may operate their own sites under their own privacy policies.</p>
+          </section>
+
+          <section class="clause" data-screen-label="What We Collect">
+            <h2 class="clause__title">What We Collect</h2>
+            <p class="clause__body">We collect information you provide when you contact us or submit an enquiry, such as your name, email address, and the details of your message. We also collect technical information automatically when you visit, such as your IP address, browser type, and pages viewed, through cookies and similar technologies.</p>
+          </section>
+
+          <section class="clause" data-screen-label="How We Use It">
+            <h2 class="clause__title">How We Use It</h2>
+            <p class="clause__body">We use your information to respond to your enquiries, to operate and secure the site, to send communications you have requested, and to meet our legal and regulatory obligations.</p>
+          </section>
+
+          <section class="clause" data-screen-label="Consent">
+            <h2 class="clause__title">Consent</h2>
+            <p class="clause__body">We collect, use, and disclose your personal information with your consent, or as otherwise permitted or required by law. You may withdraw your consent at any time, subject to legal and contractual limits.</p>
+          </section>
+
+          <section class="clause" data-screen-label="Sharing">
+            <h2 class="clause__title">Sharing</h2>
+            <p class="clause__body">We do not sell your personal information. We share it only with service providers who process it on our behalf under appropriate safeguards, with affiliated entities where necessary to respond to you, where required by law or regulatory authority, and in connection with a business transaction such as a financing or reorganization.</p>
+          </section>
+
+          <section class="clause" data-screen-label="International Transfers">
+            <h2 class="clause__title">International Transfers</h2>
+            <p class="clause__body">Your information may be stored or processed outside Canada by us or our service providers. Where it is, it remains subject to safeguards consistent with this policy and applicable law.</p>
+          </section>
+
+          <section class="clause" data-screen-label="Retention">
+            <h2 class="clause__title">Retention</h2>
+            <p class="clause__body">We keep personal information only as long as needed for the purposes described here or as required by law, after which we securely delete or anonymize it.</p>
+          </section>
+
+          <section class="clause" data-screen-label="Security">
+            <h2 class="clause__title">Security</h2>
+            <p class="clause__body">We use reasonable technical and organizational measures to protect your information. No method of transmission or storage is completely secure, and we cannot guarantee absolute security.</p>
+          </section>
+
+          <section class="clause" data-screen-label="Your Rights">
+            <h2 class="clause__title">Your Rights</h2>
+            <p class="clause__body">You may request access to the personal information we hold about you, ask us to correct it, or withdraw your consent. To do so, contact our privacy contact below. You also have the right to make a complaint to the Office of the Privacy Commissioner of Canada.</p>
+          </section>
+
+          <section class="clause" data-screen-label="Cookies">
+            <h2 class="clause__title">Cookies</h2>
+            <p class="clause__body">We use cookies to operate the site and to understand how it is used. Essential cookies keep the site working. Other cookies stay off until you allow them. You can change your choice at any time through the Cookie Preferences link in the footer or through your browser settings.</p>
+          </section>
+
+          <section class="clause" data-screen-label="Children">
+            <h2 class="clause__title">Children</h2>
+            <p class="clause__body">This site is intended for adults. We do not knowingly collect personal information from children.</p>
+          </section>
+
+          <section class="clause" data-screen-label="Changes">
+            <h2 class="clause__title">Changes</h2>
+            <p class="clause__body">We may update this policy from time to time. We will post the updated version with a new effective date.</p>
+          </section>
+
+          <section class="clause" data-screen-label="Contact">
+            <h2 class="clause__title">Contact</h2>
+            <p class="clause__body">For any privacy question or request, contact <a href="mailto:clientsupport@tayronacapital.com">clientsupport@tayronacapital.com</a>.</p>
+          </section>
+
+        </div>
+
+        <!-- Closing note -->
+        <div class="legal__closer">
+          <p class="legal__closer-line">We do not trade in your information.<br />We protect it.</p>
+          <p class="legal__meta">Last updated June 29, 2026</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

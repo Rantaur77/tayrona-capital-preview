@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona MgO. Industrial Platform. Tayrona Ventures.</title>
+<meta name="description" content="Tayrona MgO. The industrial platform of Tayrona Ventures. A new generation of climate-resilient construction materials centred on Magnesium Oxide, independently certified and built to endure." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="ventures.css" />
+<style>
+  /* ===== Tayrona MgO — photographic hero, true-to-source (bright, no colour dimming) ===== */
+  .vhero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
+  /* The image is near-white on the left where the wordmark sits, so no darkening
+     scrim is used; the text is set in ink for legibility instead. */
+  .vhero__scrim { background: none; }
+  .vhero { background: #eef0f1; }
+  /* Keep the airy white intact: soften the global cinematic vignette + grain over this hero. */
+  .vignette { box-shadow: inset 0 0 200px 20px rgba(120,130,140,0.14); }
+  .grain { opacity: 0.02; }
+  /* Ink hero type for the light background. */
+  .vhero__title { color: #1b2530; }
+  .vhero__eyebrow { color: #3a4a5a; }
+  .vhero__eyebrow::before { background: linear-gradient(to right, #2A3E4F, transparent); }
+  .vhero__sub { color: #3a4a5a; }
+  .vhero__sub .em { color: #5E83A6; }
+  /* The hero top is near-white, so strengthen the nav's frost band a touch\n     to keep the light nav type legible over it. */
+  .nav:not(.scrolled) { --nav-frost-a1: 0.72; --nav-frost-a2: 0.42; --nav-frost-blur: 9px; }
+
+  /* ==========================================================================
+     MgO AWARD LAYER — engineered, structural, quietly monumental.
+     Steel-blue (#1e3a4a) washes on near-black; hairline grids; mono annotations.
+     Everything below is progressive enhancement over the shared scaffold.
+     ========================================================================== */
+
+  /* ---- 1 · Hero cinema: slow Ken Burns settle on the quarry photograph ---- */
+  html.js .vhero__img {
+    transform-origin: 62% 50%;
+    animation: mgoKenBurns 16s var(--ease-elegant) 0.2s both;
+  }
+  @keyframes mgoKenBurns {
+    from { transform: scale(1.03); }
+    to   { transform: scale(1.08); }
+  }
+
+  /* ---- 2 · Precision spec index: the five material properties as ruled rows,
+          mono labels, indexed counters, a gold light passing along each
+          hairline as it enters (vRuleSweep keyframes come from ventures.css) ---- */
+  .mgo-specs {
+    max-width: 44rem;
+    margin: clamp(2.6rem, 5vh, 3.6rem) auto 0;
+    counter-reset: mgospec;
+    text-align: left;
+  }
+  .mgo-spec {
+    position: relative;
+    overflow: hidden;
+    counter-increment: mgospec;
+    display: flex;
+    align-items: baseline;
+    gap: clamp(1.2rem, 2.4vw, 2.2rem);
+    padding: 1.05rem 0.15rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  .mgo-spec:last-child { border-bottom: 1px solid var(--line-soft); }
+  .mgo-spec::before {
+    content: counter(mgospec, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    color: var(--v-accent-soft);
+    flex: none;
+  }
+  .mgo-spec__name {
+    font-family: var(--mono);
+    font-size: clamp(0.62rem, 0.8vw, 0.74rem);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    transition: color 0.5s var(--ease-out);
+  }
+  .mgo-spec:hover .mgo-spec__name { color: var(--text); }
+  .mgo-spec::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 34%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  html.js .mgo-spec.in::after {
+    animation: vRuleSweep 1.9s var(--ease-out) var(--d, 0ms) forwards;
+  }
+
+  /* ---- 3 · Blueprint-grid backdrop behind the Vertical Integration chain:
+          1px lines at ~4% opacity over a faint steel wash, masked so the
+          grid dissolves toward the section edges ---- */
+  .v-chainsec { position: relative; overflow: hidden; }
+  .v-chainsec::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 46% at 50% 0%, rgba(30, 58, 74, 0.5), transparent 72%),
+      repeating-linear-gradient(to right, rgba(147, 180, 210, 0.045) 0 1px, transparent 1px 76px),
+      repeating-linear-gradient(to bottom, rgba(147, 180, 210, 0.045) 0 1px, transparent 1px 76px);
+    -webkit-mask-image: radial-gradient(130% 100% at 50% 24%, #000 32%, transparent 82%);
+    mask-image: radial-gradient(130% 100% at 50% 24%, #000 32%, transparent 82%);
+  }
+  .v-chainsec .container { position: relative; z-index: 1; }
+  .v-chainsec .v-step { transition: background-color 0.55s var(--ease-out); }
+  .v-chainsec .v-step:hover { background-color: rgba(246, 240, 228, 0.012); }
+
+  /* ---- 4 · Core Systems spec cards: the two systems as hairline panels with
+          mono index numerals and a cursor-tracked steel glow (spot element is
+          injected by JS; no-JS visitors see quiet static panels) ---- */
+  .mgo-sys {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+    background: rgba(11, 24, 32, 0.38);
+    padding: clamp(1.4rem, 2.2vw, 1.9rem) clamp(1.4rem, 2.4vw, 2rem);
+    transition: border-color 0.6s var(--ease-out);
+  }
+  .mgo-sys + .mgo-sys { margin-top: clamp(1rem, 1.8vh, 1.4rem); }
+  .mgo-sys:hover { border-color: var(--v-accent-line); }
+  .mgo-sys::before {
+    content: '01';
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.28em;
+    color: var(--v-accent-soft);
+    margin-bottom: 0.85rem;
+  }
+  .mgo-sys + .mgo-sys::before { content: '02'; }
+  .mgo-sys > p { margin: 0; position: relative; z-index: 1; }
+  .mgo-spot {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 40%),
+      rgba(94, 131, 166, 0.17), transparent 72%);
+    transition: opacity 0.6s var(--ease-out);
+  }
+  .has-spot:hover .mgo-spot { opacity: 1; }
+  .v-chainsec .v-step > :not(.mgo-spot) { position: relative; z-index: 1; }
+
+  /* ---- 5 · Ghost typography: an oversized stroke-only "MgO" behind
+          The Material plates, drifting a few px slower than the scroll ---- */
+  .v-platessec { position: relative; overflow: hidden; }
+  .mgo-ghost {
+    position: absolute;
+    top: clamp(1rem, 4vh, 3rem);
+    left: 50%;
+    transform: translate(-50%, 0);
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(11rem, 24vw, 22rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(147, 180, 210, 0.09);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+  .v-platessec .container { position: relative; z-index: 1; }
+
+  /* ---- 6 · Legacy close: masked line-rises with descender room ---- */
+  .v-legacy .reveal-line {
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+    --rev: 1800ms;
+  }
+
+  /* ---- Reduced motion: everything settles to its final, visible state ---- */
+  @media (prefers-reduced-motion: reduce) {
+    html.js .vhero__img { animation: none; transform: none; }
+    .mgo-spec::after { animation: none !important; opacity: 0 !important; }
+    .mgo-ghost { transform: translate(-50%, 0) !important; }
+    .mgo-spot { display: none; }
+  }
+</style>
+</head>
+<body class="v-mgo">
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0B1820"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#93B4D2" text-anchor="middle">M</text></svg>
+</template>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation" style="--nav-panel-bg: #131210">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="vhero" data-screen-label="Tayrona MgO Hero">
+    <div class="vhero__scene" aria-hidden="true">
+      <img class="vhero__img" src="assets/mgo-hero.jpg" alt="A quarry engineer overlooking a magnesium-oxide production site, double-exposed with the Andean range." decoding="async" fetchpriority="high" />
+    </div>
+    <div class="vhero__scrim" aria-hidden="true"></div>
+
+    <div class="vhero__inner">
+      <span class="v-eyebrow vhero__eyebrow reveal">Tayrona Ventures <span style="color:var(--gold-deep)">/</span> Industrial Platform</span>
+      <h1 class="vhero__title reveal" style="--d:120ms">Tayrona MgO</h1>
+      <p class="vhero__sub reveal" style="--d:260ms">Where resilience takes <span class="em">shape</span>.</p>
+    </div>
+
+  </section>
+
+  <!-- ===================== POSITIONING ===================== -->
+  <section class="section v-section v-position" data-screen-label="The Platform">
+    <div class="container v-position__inner">
+      <span class="v-eyebrow v-position__eyebrow reveal">The Platform</span>
+      <h2 class="v-position__title reveal" style="--d:80ms">We Build for What Comes</h2>
+      <p class="v-position__lede reveal" style="--d:160ms">Tayrona Ventures builds the platforms the Group stands on. Tayrona MgO carries them into the built world.</p>
+      <p class="v-position__note reveal" style="--d:220ms">It is the industrial platform behind the Group&rsquo;s presence in the built environment, advancing a new generation of construction materials centred on Magnesium Oxide (MgO). Engineered for real-world climate conditions and supported by independent certification, each system is held to a single standard from mineral to finished structure. This is not the finish. It is the structure beneath it, built to hold.</p>
+      <p class="v-position__accent reveal" style="--d:300ms">We do not build to last a season. <span class="gold">We build to endure.</span></p>
+
+      <div class="v-creedline reveal" style="--d:360ms">
+        <span>Non-combustible</span><span class="sep">&middot;</span>
+        <span>Water stable</span><span class="sep">&middot;</span>
+        <span>Mould proof</span>
+        <span class="v-creedline__break" aria-hidden="true" style="flex-basis:100%;height:0;"></span>
+        <span>Insect resistant</span><span class="sep">&middot;</span>
+        <span>Dimensionally consistent</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== WHY MAGNESIUM OXIDE ===================== -->
+  <section class="section v-section--accent v-origin" data-screen-label="Why Magnesium Oxide">
+    <div class="container">
+      <div class="v-split">
+        <figure class="v-figure v-split__media" data-magnetic data-screen-label="MgO panel">
+          <image-slot id="mgo-material" shape="rect" fit="cover" placeholder="Magnesium Oxide board edge-on under raking light, dense mineral surface"></image-slot>
+        </figure>
+        <div class="v-split__text">
+          <span class="v-eyebrow v-eyebrow--accent v-split__eyebrow reveal">Why Magnesium Oxide</span>
+          <h2 class="v-split__title reveal" style="--d:80ms"><span class="ln">A material engineered</span><span class="ln">to withstand.</span></h2>
+          <p class="v-split__lead reveal" style="--d:140ms">Proven where conventional materials reach their limits.</p>
+          <p class="v-split__body reveal" style="--d:200ms">Magnesium Oxide is non-combustible, water stable, mould proof, insect resistant, and dimensionally consistent. It performs reliably under heat, moisture, and impact, holding its strength through repeated wet-dry and freeze-thaw cycles. Independent research from building science institutes, universities, and certified laboratories has consistently confirmed its advantages over gypsum, OSB, plywood, and cement board.</p>
+          <p class="v-split__accent reveal" style="--d:280ms">We do not meet the standard. We set it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== VERTICAL INTEGRATION ===================== -->
+  <section class="section v-section v-chainsec" data-screen-label="Vertical Integration">
+    <div class="container">
+      <div class="v-chain__head">
+        <span class="v-eyebrow v-chain__eyebrow reveal">Vertical Integration</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms">A chain held from mineral to structure.</h2>
+      </div>
+      <div class="v-chain">
+        <div class="v-step reveal">
+          <span class="v-step__num">01</span>
+          <h3 class="v-step__name">Extraction</h3>
+          <p class="v-step__desc">Magnesium Oxide drawn from high-purity mineral feedstock.</p>
+        </div>
+        <div class="v-step reveal" style="--d:80ms">
+          <span class="v-step__num">02</span>
+          <h3 class="v-step__name">Refining</h3>
+          <p class="v-step__desc">Processed to consistent, high-grade material under controlled conditions.</p>
+        </div>
+        <div class="v-step reveal" style="--d:160ms">
+          <span class="v-step__num">03</span>
+          <h3 class="v-step__name">Manufacturing</h3>
+          <p class="v-step__desc">Engineered into ICC-certified MgO board from proven formulations.</p>
+        </div>
+        <div class="v-step reveal" style="--d:240ms">
+          <span class="v-step__num">04</span>
+          <h3 class="v-step__name">Panelization</h3>
+          <p class="v-step__desc">Integrated with galvanized steel framing into structural systems.</p>
+        </div>
+        <div class="v-step reveal" style="--d:320ms">
+          <span class="v-step__num">05</span>
+          <h3 class="v-step__name">Building</h3>
+          <p class="v-step__desc">Delivered as complete, code-recognized building solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== CORE SYSTEMS ===================== -->
+  <section class="section v-section--accent v-bridge" data-screen-label="Core Systems">
+    <div class="container v-bridge__inner">
+      <div class="v-bridge__text">
+        <span class="v-eyebrow v-eyebrow--accent v-bridge__eyebrow reveal">Core Systems</span>
+        <h2 class="v-bridge__title reveal" style="--d:80ms">Two systems, one standard.</h2>
+        <p class="v-split__body v-bridge__body reveal" style="--d:160ms">MgO Board is a magnesium oxide sheathing panel produced from high-purity feedstock. Our formula is sulphate based and chloride free, engineered to hold under hurricane-level wind, high heat, moisture cycling, and structural load without the corrosion and moisture failures that have undermined chloride-based panels. Its fire and structural ratings are confirmed through an ICC Evaluation Service Report.</p>
+        <p class="v-split__body v-bridge__body reveal" style="--d:200ms">The structural insulated panel system (SIPS) carries that board into a complete wall. It integrates MgO Board with galvanized steel framing and a high-performance insulated core, certified for fire resistance and Category 4 hurricane wind speeds. Built in the factory rather than on the lot, it reduces on-site construction timelines by up to 70 percent, and it is backed by the same ICC Evaluation Service Report.</p>
+        <p class="v-beyond__closer reveal" style="--d:240ms; text-align:left; margin-left:0;">Material becomes structure.<br />Structure becomes the built world.</p>
+        <p class="reveal" style="--d:320ms; margin-top:2.2rem;"><a class="text-link" href="enquire.html?interest=tayrona-mgo">Enquire about MgO Board and SIPS&nbsp; <span class="arrow">&rarr;</span></a></p>
+      </div>
+      <figure class="v-figure v-bridge__media" data-magnetic data-screen-label="System image" style="min-height:clamp(320px,46vh,460px)">
+        <image-slot id="mgo-bridge" shape="rect" fit="cover" placeholder="Superior SIPS panel cross-section: MgO sheathing, galvanized steel frame, insulated core"></image-slot>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== THE MATERIAL ===================== -->
+  <section class="section v-section v-platessec" data-screen-label="The Material">
+    <div class="container">
+      <div class="v-plates__head">
+        <span class="v-eyebrow v-plates__eyebrow reveal">The Material</span>
+        <h2 class="v-plates__title reveal" style="--d:80ms">From Mineral to Structure</h2>
+      </div>
+      <div class="v-plates">
+        <figure class="v-figure v-plate reveal" data-magnetic data-screen-label="Plate I">
+          <image-slot id="mgo-plate-1" shape="rect" fit="cover" placeholder="The board: ICC-certified MgO sheathing panel, surface and edge detail"></image-slot>
+        </figure>
+        <figure class="v-figure v-plate reveal" data-magnetic style="--d:100ms" data-screen-label="Plate II">
+          <image-slot id="mgo-plate-2" shape="rect" fit="cover" placeholder="The system: Superior SIPS panel on the factory line, steel frame visible"></image-slot>
+        </figure>
+        <figure class="v-figure v-plate reveal" data-magnetic style="--d:200ms" data-screen-label="Plate III">
+          <image-slot id="mgo-plate-3" shape="rect" fit="cover" placeholder="The structure: a completed climate-resilient building in a hurricane corridor"></image-slot>
+        </figure>
+      </div>
+      <p class="v-plates__foot reveal" style="--d:120ms">We do not promise resilience. We certify it.</p>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== BEYOND THE MATERIAL ===================== -->
+  <section class="section v-section--accent v-position v-beyond" data-screen-label="Beyond the Material">
+    <div class="container v-position__inner">
+      <span class="v-eyebrow v-position__eyebrow reveal">Beyond the Material</span>
+      <h2 class="v-position__title reveal" style="--d:80ms">The panel is the start. The impact runs deeper.</h2>
+      <p class="v-position__lede reveal" style="--d:160ms">One platform, deployed across the regions that need it most.</p>
+      <p class="v-position__note reveal" style="--d:220ms">Tayrona MgO advances through a multi-region strategy across the Americas, Africa, the Middle East, and Asia. The approach answers rising demand for resilient housing, infrastructure, and industrial development. Its non-combustible building systems serve the regions most at risk: wildfire zones, hurricane corridors, and floodplains. The model supports disaster-resilient housing and develops skills through regional training partnerships. It creates employment across mining, manufacturing, engineering, and construction.</p>
+
+      <div class="v-creedline reveal" style="--d:300ms">
+        <span class="is-accent">The Americas</span><span class="sep">&middot;</span>
+        <span>Africa</span><span class="sep">&middot;</span>
+        <span>The Middle East</span><span class="sep">&middot;</span>
+        <span>Asia</span>
+      </div>
+
+      <p class="v-beyond__closer reveal" style="--d:360ms">We do not react to the conditions. We are built for them.</p>
+    </div>
+  </section>
+
+  <!-- ===================== LEGACY CLOSE ===================== -->
+  <section class="section v-section--accent v-legacy" data-screen-label="The Legacy">
+    <div class="container">
+      <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">From mineral to structure.</span>
+      <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+      <p class="v-legacy__line reveal" style="--d:160ms">We own the origin.<br />We control the journey.<br />We create the extraordinary.</p>
+    </div>
+  </section>
+
+  <!-- ===================== INQUIRE ===================== -->
+  <section class="v-inquire" id="inquire" data-screen-label="Inquire">
+    <div class="container">
+      <div class="v-inquire__wordmark reveal">
+        <h2 class="v-inquire__title">Tayrona MgO</h2>
+        <span class="v-inquire__caption">The industrial platform of Tayrona Ventures</span>
+      </div>
+      <a class="text-link reveal" style="--d:160ms" href="enquire.html?interest=tayrona-mgo">ENQUIRE WITH TAYRONA MGO&nbsp; <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+<script src="ventures.js"></script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

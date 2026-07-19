@@ -1,0 +1,17 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+
+# Dependencies (none required — this is a static site)
+node_modules/
+
+# Vercel local
+.vercel
+
+# Internal working documents — not part of the public site
+Image Brief*
+*.docx
+*-print*.html
+index-longpage-print.html
+.claude/

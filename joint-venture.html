@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Joint Venture Program | Global Finance &amp; Development | Tayrona Capital</title>
+<meta name="description" content="Strategic partnership structures where Tayrona Capital provides full project financing and partners contribute assets, expertise, or project platforms within an aligned equity framework." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="ventures.css" />
+<style>
+  /* ===== Joint Venture — page-scoped blocks ===== */
+
+  /* Hero CTA — a restrained gold text-link beneath the subheadline */
+  .vhero__cta { margin-top: clamp(2rem, 4vh, 3rem); }
+
+  /* The four national standards — editorial ledger on the navy band */
+  .pf-tests {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(2rem, 4vh, 3.2rem) clamp(2.5rem, 5vw, 5rem);
+    max-width: 60rem;
+    margin: clamp(2.8rem, 5.5vh, 4.4rem) auto 0;
+    text-align: left;
+  }
+  .pf-test {
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(to right, var(--line-gold), transparent) 1;
+    padding-top: clamp(1.2rem, 2.5vh, 1.8rem);
+  }
+  .pf-test__num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    color: var(--v-accent-soft);
+    display: block;
+    margin-bottom: 0.9rem;
+  }
+  .pf-test__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.4rem, 2vw, 1.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0 0 0.7rem;
+  }
+  .pf-test__desc {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin: 0;
+    max-width: 34ch;
+    text-wrap: pretty;
+  }
+
+  /* The Role of Tayrona — four cards, gold nodes on the top rule */
+  .sf-role {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line-gold);
+    margin-top: clamp(2.8rem, 5.5vh, 4.4rem);
+  }
+  .sf-role__item {
+    position: relative;
+    padding: clamp(1.8rem, 2.6vw, 2.4rem) clamp(1.2rem, 1.8vw, 1.8rem) clamp(2rem, 3vh, 2.6rem);
+    border-right: 1px solid var(--line-soft);
+  }
+  .sf-role__item:last-child { border-right: 0; }
+  .sf-role__item::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: clamp(1.2rem, 1.8vw, 1.8rem);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 1px rgba(188, 165, 109, 0.6);
+  }
+  .sf-role__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0 0 0.8rem;
+  }
+  .sf-role__desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* Why this model works — six advantages, a 3x2 grid with gold nodes */
+  .pf-adv {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line-gold);
+    margin-top: clamp(2.8rem, 5.5vh, 4.4rem);
+  }
+  .pf-adv__item {
+    position: relative;
+    padding: clamp(1.8rem, 2.6vw, 2.4rem) clamp(1.2rem, 1.8vw, 1.8rem) clamp(2rem, 3vh, 2.6rem);
+    border-right: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .pf-adv__item:nth-child(3n) { border-right: 0; }
+  .pf-adv__item:nth-child(n+4) { border-bottom: 0; }
+  .pf-adv__item::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: clamp(1.2rem, 1.8vw, 1.8rem);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 1px rgba(188, 165, 109, 0.6);
+  }
+  .pf-adv__num {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.24em;
+    color: var(--v-accent-soft);
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .pf-adv__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0 0 0.8rem;
+  }
+  .pf-adv__desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* Gold-gradient "special line" on the Access link */
+  #access .text-link::after {
+    background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+    box-shadow: 0 0 5px rgba(188, 165, 109, 0.45);
+  }
+
+  /* Reserve two lines for every stage title so all body copy aligns to the same baseline */
+  #model .v-step__name { min-height: 2.24em; }
+
+  @media (max-width: 1024px) {
+    .pf-tests { grid-template-columns: 1fr; }
+    .sf-role { grid-template-columns: repeat(2, 1fr); }
+    .sf-role__item:nth-child(2n) { border-right: 0; }
+    .sf-role__item:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
+    .pf-adv { grid-template-columns: 1fr; }
+    .pf-adv__item { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+    .pf-adv__item:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 600px) {
+    .sf-role { grid-template-columns: 1fr; }
+    .sf-role__item { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+    .sf-role__item:last-child { border-bottom: 0; }
+  }
+
+  /* ===== GFD AWARD LAYER — sovereign capital, the patrimoine blue world ===== */
+
+  /* Patrimoine canvas: the division sits on sovereign navy-black. */
+  body.v-gfd {
+    --v-bg: #070F22;
+    --v-bg-raise: #0A1733;
+    --v-wash-from: #12233C;
+    --v-wash-mid:  #0B1730;
+    --v-wash-to:   #070F22;
+  }
+
+  /* ---- 1. Hero: staggered masked line-rise (descender room for italics) ---- */
+  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
+
+  /* ---- 2. The Model: gold thread drawing itself across the five stages ---- */
+  .v-chainsec .v-chain { position: relative; }
+  .gfd-thread {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
+    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
+    transform: scaleX(var(--gfd-thread, 0));
+    transform-origin: left center;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+  }
+  html:not(.js) .gfd-thread { display: none; }
+  .v-chainsec .v-step::before {
+    transition: background-color 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+  }
+  .v-chainsec .v-step.lit::before {
+    background: var(--gold-soft);
+    box-shadow: 0 0 14px 3px rgba(203, 183, 131, 0.72);
+  }
+  .v-chainsec .v-step__num { transition: color 0.7s var(--ease-out); }
+  .v-chainsec .v-step.lit .v-step__num { color: var(--gold-soft); }
+
+  /* ---- 3. Legacy close: masked line-rise, slow and deliberate ---- */
+  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
+
+  /* ---- Reduced motion: everything settles, nothing hides ---- */
+  @media (prefers-reduced-motion: reduce) {
+    .gfd-thread { transform: scaleX(1) !important; }
+  }
+</style>
+</head>
+<body class="v-gfd">
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0A1526"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">T</text></svg>
+</template>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation" style="--nav-panel-bg: #122B6E">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="project-finance.html" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="sovereign-finance.html" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem" aria-current="page"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="vhero" data-screen-label="Joint Venture Hero">
+    <div class="vhero__scene" aria-hidden="true">
+      <div class="vhero__rock"></div>
+      <div class="vhero__seam"></div>
+      <div class="vhero__floorglow"></div>
+    </div>
+    <div class="vhero__scrim" aria-hidden="true"></div>
+
+    <div class="vhero__inner">
+      <span class="v-eyebrow vhero__eyebrow reveal">Joint Venture Program</span>
+      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>Structured partnerships at scale.</span></span></h1>
+      <p class="vhero__sub reveal" style="--d:280ms">An equity-based joint venture structure where partners contribute <span class="em">strategic assets</span><br />and Tayrona Capital provides full project financing, aligned through shared ownership and disciplined execution.</p>
+    </div>
+
+  </section>
+
+  <!-- ===================== INTRODUCTION ===================== -->
+  <section class="section v-section v-position" data-screen-label="Introduction">
+    <div class="container v-position__inner">
+      <span class="v-eyebrow v-position__eyebrow reveal">The Program</span>
+      <p class="v-position__lede reveal" style="--d:80ms">The Joint Venture Program advances socio-economic development through structured partnerships, combining the partner&rsquo;s assets with Tayrona Capital&rsquo;s financing.</p>
+      <p class="v-position__note reveal" style="--d:160ms">Partners contribute essential elements such as land, partially developed assets, operational expertise, or project platforms, while Tayrona Capital provides 100% of the required financing. Each partnership is structured to align incentives, distribute risk, and deliver measurable long-term outcomes.</p>
+      <p class="v-position__accent reveal" style="--d:240ms">Capital and assets, combined. <span class="gold">Not financing alone.</span></p>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== PURPOSE ===================== -->
+  <section class="section v-section" id="purpose" data-screen-label="Purpose">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow v-chain__eyebrow reveal" style="justify-content:center;">Purpose</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">Partnership, not just capital.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.6rem; max-width: 58ch;">Projects of national and regional importance require more than financing. They require aligned partners. The Joint Venture Program brings together capital and capability, combining Tayrona Capital&rsquo;s financial structure with the partner&rsquo;s local assets, expertise, and execution platform.</p>
+        <p class="v-position__note reveal" style="--d:200ms; margin-top:1.1rem; max-width: 58ch;">This model ensures that projects are not only funded, but built, operated, and sustained with shared commitment and accountability.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== WHAT THE MODEL ENABLES ===================== -->
+  <section class="section v-section" id="enables" data-screen-label="What Joint Venture Enables">
+    <div class="container">
+      <div class="v-chain__head">
+        <span class="v-eyebrow v-chain__eyebrow reveal">What Joint Venture Enables</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms">Capital and capability, aligned.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.5rem;">The Joint Venture structure is designed for partners who already hold a strategic position within a project but require capital and institutional structure to execute at scale.</p>
+      </div>
+      <div class="v-trio">
+        <div class="v-trio__item reveal">
+          <h3 class="v-trio__name">Capital &amp; Assets</h3>
+          <p class="v-trio__desc">Partners contribute land, partially developed projects, infrastructure, or operating platforms, while Tayrona Capital provides full project financing.</p>
+        </div>
+        <div class="v-trio__item reveal" style="--d:100ms">
+          <h3 class="v-trio__name">Shared Ownership</h3>
+          <p class="v-trio__desc">Each project is structured through an agreed equity framework, ensuring both parties remain aligned in outcome, risk, and long-term value creation.</p>
+        </div>
+        <div class="v-trio__item reveal" style="--d:200ms">
+          <h3 class="v-trio__name">Execution at Scale</h3>
+          <p class="v-trio__desc">By combining local capability with institutional capital, projects are delivered with discipline, oversight, and the capacity to scale beyond initial scope.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== THE MODEL ===================== -->
+  <section class="section v-section v-chainsec" id="model" data-screen-label="The Model">
+    <div class="container">
+      <div class="v-chain__head">
+        <span class="v-eyebrow v-chain__eyebrow reveal">The Model</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms">A structured path from partnership to completed asset.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.5rem; text-wrap: balance;">Five stages carry a joint venture from aligned mandate to settled equity, each held to defined contributions, approvals, and oversight.</p>
+      </div>
+      <div class="v-chain">
+        <div class="gfd-thread" aria-hidden="true"></div>
+        <div class="v-step reveal" data-screen-label="Mandate">
+          <span class="v-step__num">01</span>
+          <h3 class="v-step__name">Mandate</h3>
+          <p class="v-step__desc">The joint venture begins with the alignment of objectives and a formal mandate between the partner and Tayrona Capital, defining contributions, structure, and shared outcomes.</p>
+        </div>
+        <div class="v-step reveal" style="--d:80ms" data-screen-label="Project Qualification">
+          <span class="v-step__num">02</span>
+          <h3 class="v-step__name">Project Qualification</h3>
+          <p class="v-step__desc">The partner submits a structured project package, including master plan, budget, timeline, and socio-economic impact criteria, for evaluation and approval.</p>
+        </div>
+        <div class="v-step reveal" style="--d:160ms" data-screen-label="Financing">
+          <span class="v-step__num">03</span>
+          <h3 class="v-step__name">Financing</h3>
+          <p class="v-step__desc">Tayrona Capital provides 100% of the required project financing through an equity-based structure, with capital deployed against approved milestones and governance controls.</p>
+        </div>
+        <div class="v-step reveal" style="--d:240ms" data-screen-label="Execution">
+          <span class="v-step__num">04</span>
+          <h3 class="v-step__name">Execution</h3>
+          <p class="v-step__desc">The partner leads execution of the master plan, while Tayrona Capital maintains financial oversight, reporting discipline, and alignment through ongoing monitoring and audits.</p>
+        </div>
+        <div class="v-step reveal" style="--d:320ms" data-screen-label="Settlement">
+          <span class="v-step__num">05</span>
+          <h3 class="v-step__name">Settlement</h3>
+          <p class="v-step__desc">Upon completion, equity shares and project returns are distributed according to the agreed structure, with potential for continued partnership across future projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== THE STANDARD ===================== -->
+  <section class="section v-section--accent" id="standard" data-screen-label="The Standard">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow v-eyebrow--accent reveal" style="justify-content:center;">The Standard</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">Every partnership meets a defined standard.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.6rem; max-width: 46ch; text-wrap: balance;">Joint Venture mandates are evaluated based on their ability to deliver meaningful socio-economic outcomes and sustain long-term value.</p>
+      </div>
+      <div class="pf-tests">
+        <div class="pf-test reveal">
+          <span class="pf-test__num">01</span>
+          <h3 class="pf-test__name">Tax Capacity</h3>
+          <p class="pf-test__desc">The partnership should strengthen public revenue and contribute to long-term fiscal resilience.</p>
+        </div>
+        <div class="pf-test reveal" style="--d:80ms">
+          <span class="pf-test__num">02</span>
+          <h3 class="pf-test__name">Employment</h3>
+          <p class="pf-test__desc">The partnership should create durable employment and expand skills across the local economy.</p>
+        </div>
+        <div class="pf-test reveal" style="--d:160ms">
+          <span class="pf-test__num">03</span>
+          <h3 class="pf-test__name">Industry Growth</h3>
+          <p class="pf-test__desc">The partnership should deepen national productive capacity and support sectors that remain valuable beyond the initial deployment.</p>
+        </div>
+        <div class="pf-test reveal" style="--d:240ms">
+          <span class="pf-test__num">04</span>
+          <h3 class="pf-test__name">Sustainability</h3>
+          <p class="pf-test__desc">The partnership should support responsible development, resource stewardship, and long-term economic continuity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== THE ROLE OF TAYRONA ===================== -->
+  <section class="section v-section" id="role" data-screen-label="The Role of Tayrona">
+    <div class="container">
+      <div class="v-chain__head">
+        <span class="v-eyebrow v-chain__eyebrow reveal">The Role of Tayrona</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms">Capital, structure, and oversight within a shared partnership.</h2>
+      </div>
+      <div class="pf-adv">
+        <div class="pf-adv__item reveal">
+          <h3 class="pf-adv__name">Aligned Capital</h3>
+          <p class="pf-adv__desc">Capital enters as equity, ensuring shared participation in outcomes and long-term alignment between partners.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:80ms">
+          <h3 class="pf-adv__name">Full Project Financing</h3>
+          <p class="pf-adv__desc">Tayrona Capital provides 100% of the required project capital through an equity-based structure, without immediate repayment placed on the partner.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:160ms">
+          <h3 class="pf-adv__name">Structured Governance</h3>
+          <p class="pf-adv__desc">Clear agreements define roles, responsibilities, financial controls, and oversight throughout the project lifecycle.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:240ms">
+          <h3 class="pf-adv__name">Disciplined Execution</h3>
+          <p class="pf-adv__desc">Capital deployment is controlled through milestone-based disbursement, reporting, and audit mechanisms.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:320ms">
+          <h3 class="pf-adv__name">Retained Control</h3>
+          <p class="pf-adv__desc">The partner continues to lead execution and retains control of the project throughout its lifecycle.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:400ms">
+          <h3 class="pf-adv__name">Long-Term Partnership</h3>
+          <p class="pf-adv__desc">Joint ventures are designed to extend beyond a single project, supporting continued collaboration and scaled development.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== ACCESS / GATING ===================== -->
+  <section class="section v-foundation" id="access" data-screen-label="Materials Upon Qualification">
+    <image-slot class="v-foundation__bg" id="jv-access-bg" shape="rect" fit="cover" placeholder="A completed joint-venture asset at golden hour: a developed district, a working industry"></image-slot>
+    <div class="v-foundation__scrim" aria-hidden="true"></div>
+    <div class="v-foundation__inner">
+      <span class="v-eyebrow v-eyebrow--accent reveal" style="justify-content:center;">Access</span>
+      <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">Materials upon qualification.</h2>
+      <p class="v-position__note reveal" style="--d:160ms; margin-top: 1.8rem;">Detailed program materials, transaction documentation, and joint venture structures are made available only upon qualification. Each mandate is evaluated on asset quality, partnership structure, capital alignment, and execution readiness.</p>
+      <p class="reveal" style="--d:240ms; margin-top: clamp(2.4rem, 4.5vh, 3.2rem); pointer-events: auto;">
+        <a class="text-link" href="enquire.html?interest=joint-venture">ENQUIRE&nbsp; <span class="arrow">&rarr;</span></a>
+      </p>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== CLOSE ===================== -->
+  <section class="section v-section--accent v-legacy" data-screen-label="The Close">
+    <div class="container">
+      <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">Partnership structured. Value shared. Legacy built.</span>
+      <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+      <p class="v-legacy__line reveal-line" style="--d:160ms"><span>We finance what nations are built on.</span></p>
+    </div>
+  </section>
+
+  <!-- ===================== INQUIRE ===================== -->
+  <section class="v-inquire" id="inquire" data-screen-label="Inquire">
+    <div class="container">
+      <div class="v-inquire__wordmark reveal">
+        <h2 class="v-inquire__title">Joint Venture</h2>
+        <span class="v-inquire__caption">A program of Global Finance &amp; Development</span>
+      </div>
+      <a class="text-link reveal" style="--d:160ms" href="enquire.html?interest=joint-venture">ENQUIRE ABOUT THE JOINT VENTURE PROGRAM&nbsp; <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="project-finance.html">Project Finance</a></li>
+          <li><a href="sovereign-finance.html">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+<script src="ventures.js"></script>
+
+<script>
+/* Joint Venture — page-local award layer: the gold model thread drawing
+   itself across the five stages (Mandate through Settlement) as the chain
+   enters view. rAF-driven, guarded. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var thread = document.querySelector('.gfd-thread');
+  var chain = document.querySelector('.v-chainsec .v-chain');
+  var steps = chain ? Array.prototype.slice.call(chain.querySelectorAll('.v-step')) : [];
+  if (!thread || !chain) return;
+
+  if (reduce) {
+    thread.style.setProperty('--gfd-thread', '1');
+    steps.forEach(function (st) { st.classList.add('lit'); });
+    return;
+  }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var r = chain.getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
+    thread.style.setProperty('--gfd-thread', p.toFixed(4));
+    var n = steps.length || 1;
+    steps.forEach(function (st, i) {
+      st.classList.toggle('lit', p >= (i + 0.55) / n);
+    });
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
+</script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

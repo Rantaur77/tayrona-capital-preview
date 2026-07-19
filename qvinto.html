@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Qvinto. High Jewellery Maison. Tayrona Capital.</title>
+<meta name="description" content="Qvinto. The High Jewellery Maison of Tayrona Capital. Colombian emeralds and the rarest stones beside them, owned from the mountain." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="Qvinto.css" />
+<style>
+  /* Show the hero photograph as true-to-source as possible: lighter, lower
+     text scrim so only the base darkens for legibility. */
+  .qhero__scrim {
+    background: linear-gradient(to top,
+      rgba(6,7,6,0.90) 0%,
+      rgba(6,7,6,0.58) 12%,
+      rgba(6,7,6,0.20) 28%,
+      rgba(6,7,6,0.02) 46%,
+      transparent 62%);
+  }
+  /* Soften the page-wide cinematic overlays over this photo-led hero. */
+  .vignette { box-shadow: inset 0 0 160px 10px rgba(0,0,0,0.30); }
+  .grain { opacity: 0.028; }
+
+  /* ===== Green marble ground under a dark emerald veil (reusable) =====
+     The texture carries the section; a deep translucent wash keeps the
+     cream and taupe type fully legible while the marble movement shows through. */
+  .q-marble {
+    position: relative;
+    background-image:
+      radial-gradient(125% 100% at 50% 45%, rgba(5,12,9,0.60) 0%, rgba(5,11,8,0.70) 55%, rgba(4,9,7,0.82) 100%),
+      url('assets/qvinto-maison-marble.jpg') !important;
+    background-size: cover, cover !important;
+    background-position: center, center !important;
+    background-repeat: no-repeat, no-repeat !important;
+    border-top: none !important;
+  }
+  .q-position.q-marble .q-position__note { color: #D8CFBE; }
+  .q-position.q-marble .q-position__accent { color: #7FE0B3; }
+  /* ===== "The Maison" scroll parallax: the stone drifts slower than the copy ===== */
+  .q-parallax { overflow: hidden; background: #06120d !important; background-image: none !important; }
+  .q-parallax .q-marble__bg {
+    position: absolute; inset: -55% 0; z-index: 0;
+    background-image: url('assets/qvinto-maison-marble.jpg');
+    background-size: cover; background-position: center;
+    will-change: transform; transform: translate3d(0,0,0);
+  }
+  .q-parallax .q-marble__veil {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(125% 100% at 50% 45%, rgba(5,12,9,0.60) 0%, rgba(5,11,8,0.70) 55%, rgba(4,9,7,0.82) 100%);
+  }
+  .q-parallax .q-position__inner { position: relative; z-index: 2; }
+  /* Lapidary & Craft: black marble variant, same parallax drift */
+  .q-craft-marble .q-marble__bg { background-image: url('assets/qvinto-craft-marble-black.jpg'); }
+  .q-craft-marble .q-marble__veil { background: radial-gradient(125% 100% at 50% 45%, rgba(6,7,8,0.60) 0%, rgba(5,6,7,0.72) 55%, rgba(3,4,5,0.85) 100%); }
+  .q-craft-marble .container { position: relative; z-index: 2; }
+  /* Legacy close: waterfall garden under a soft scrim, same parallax drift */
+  .q-legacy--waterfall .q-marble__bg { background-image: url('assets/qvinto-close-waterfall.png'); inset: -26% 0; background-size: cover; background-position: center 42%; }
+  .q-legacy--waterfall .q-marble__veil { background: linear-gradient(180deg, rgba(6,14,10,0.82) 0%, rgba(6,14,10,0.55) 42%, rgba(6,14,10,0.80) 100%); }
+  .q-legacy--waterfall .container { position: relative; z-index: 2; }
+  /* room for italic descenders inside the masked line-rise + a slower, more deliberate rise */
+  .q-position .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
+  @media (prefers-reduced-motion: reduce) { .q-parallax .q-marble__bg { transform: none !important; } }
+  /* Legacy close: show the upper veining so it differs from the first slab. */
+  .q-legacy.q-marble { background-position: center top, center top !important; }
+  /* Legacy close statement: homepage masked line-rise, matching The Maison settings */
+  .q-legacy .reveal-line { display: block; padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
+  /* ===== Faint Tayrona lattice, on Lapidary & Craft ===== */
+  .q-pattern-bg { position: relative; overflow: hidden; }
+  .q-pattern-bg .q-pattern-layer {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url('assets/pattern-lattice.png');
+    background-size: 360px auto; background-repeat: repeat;
+    opacity: 0.10;
+  }
+  .q-pattern-bg .container { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#07140F"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">Q</text></svg>
+</template>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation" style="--nav-panel-bg: #081F18; --nav-frost-rgb: 6, 12, 9; --nav-frost-a1: 0.56; --nav-frost-a2: 0.24; --nav-frost-blur: 9px">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="qhero" data-screen-label="Qvinto Hero">
+    <div class="qhero__scene" aria-hidden="true">
+      <img class="qhero__img" src="assets/qvinto-hero.jpg" alt="" aria-hidden="true">
+    </div>
+    <div class="qhero__scrim" aria-hidden="true"></div>
+
+    <div class="qhero__inner">
+      <span class="q-eyebrow qhero__eyebrow reveal">High Jewellery Maison</span>
+      <h1 class="qhero__title reveal" style="--d:120ms">Qvinto</h1>
+      <p class="qhero__sub reveal" style="--d:260ms">From Mine to Masterpiece</p>
+    </div>
+  </section>
+
+  <!-- ===================== POSITIONING ===================== -->
+  <section class="section q-section q-position q-marble q-parallax" data-screen-label="Positioning">
+    <div class="q-marble__bg" aria-hidden="true"></div>
+    <div class="q-marble__veil" aria-hidden="true"></div>
+    <div class="container q-position__inner">
+      <span class="q-eyebrow q-position__eyebrow reveal">The Maison</span>
+      <h2 class="q-position__title reveal" style="--d:120ms">Owned by Origin</h2>
+      <p class="q-position__lede reveal" style="--d:220ms">Each Maison begins with a rare material and the discipline to honour it.</p>
+      <p class="q-position__note reveal" style="--d:320ms">Qvinto is the Maison of high jewellery, built around the Colombian emerald and the rarest stones that stand beside it. Each is drawn from a source we own. Each is cut and set within our own workshops. And each is documented from the mountain to the hand that wears it. We do not buy the stone. We answer for it.</p>
+      <p class="q-position__accent reveal" style="--d:420ms">The emerald leads. <span class="gold">The rarest stones follow.</span></p>
+    </div>
+  </section>
+
+  <div class="q-divider" aria-hidden="true"></div>
+
+  <!-- ===================== ORIGIN & OWNERSHIP ===================== -->
+  <section class="section q-section--emerald q-origin" data-screen-label="Origin &amp; Ownership">
+    <div class="q-origin__bleed" aria-hidden="true"></div>
+    <div class="container">
+      <div class="q-split">
+        <figure class="q-figure q-split__media" data-magnetic data-screen-label="Origin image">
+          <div class="q-figure__bg" style="background-image:url('assets/qvinto-origin-vivid.jpg')"></div>
+        </figure>
+        <div class="q-split__text">
+          <span class="q-eyebrow q-split__eyebrow reveal">Origin &amp; Ownership</span>
+          <h2 class="q-split__title reveal" style="--d:80ms">Colombian Emeralds, 
+Owned From the Andes.</h2>
+          <p class="q-split__lead reveal" style="--d:140ms">Every stone is traceable to its source.</p>
+          <p class="q-split__body reveal" style="--d:200ms">The finest Colombian emeralds are not bought. They are held from the moment they leave the earth. Ours rise from the Gachala and Ubala concessions of the Eastern Andes, where Tayrona Emeralds works the source upstream of the Maison. Every stone is owned, controlled, and traced from rock to hand, with its provenance recorded at each step.</p>
+          <p class="q-split__accent reveal" style="--d:280ms">The origin is not a story we tell. It is a record we keep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="q-divider" aria-hidden="true"></div>
+
+  <!-- ===================== LAPIDARY & CRAFT ===================== -->
+  <section class="section q-section q-craft q-parallax q-craft-marble" data-screen-label="Lapidary &amp; Craft">
+    <div class="q-marble__bg" aria-hidden="true"></div>
+    <div class="q-marble__veil" aria-hidden="true"></div>
+    <div class="container">
+      <div class="q-split q-split--reverse">
+        <div class="q-reel q-split__media" data-screen-label="Lapidary reel">
+          <div class="q-reel__viewport">
+            <div class="q-reel__slide is-active" data-i="0">
+              <image-slot id="qv-ring-1" src="assets/qvinto-ring-1.jpg" shape="rect" fit="cover" placeholder="Qvinto emerald ring"></image-slot>
+            </div>
+            <div class="q-reel__slide" data-i="1">
+              <image-slot id="qv-ring-2" src="assets/qvinto-ring-2.jpg" shape="rect" fit="cover" placeholder="Qvinto emerald ring"></image-slot>
+            </div>
+            <div class="q-reel__slide" data-i="2">
+              <image-slot id="qv-ring-3" src="assets/qvinto-ring-3.jpg" shape="rect" fit="cover" placeholder="Qvinto emerald ring"></image-slot>
+            </div>
+            <button class="q-reel__arrow q-reel__arrow--prev" type="button" data-dir="-1" aria-label="Previous ring">&larr;</button>
+            <button class="q-reel__arrow q-reel__arrow--next" type="button" data-dir="1" aria-label="Next ring">&rarr;</button>
+          </div>
+        </div>
+        <div class="q-split__text">
+          <span class="q-eyebrow q-split__eyebrow reveal">Lapidary &amp; Craft</span>
+          <h2 class="q-split__title reveal" style="--d:80ms"><span class="ln">We Do Not Cut the Stone.</span><span class="ln">We Release What Is Inside It.</span></h2>
+          <p class="q-split__body reveal" style="--d:160ms">An emerald is the most demanding of stones to cut. It is brittle, veined, and unforgiving, and a single misjudged facet is a fortune lost. Our master cutters study each rough stone at length, planning the single cut that will set its light free. The same discipline governs every gemstone and precious metal the Maison draws from the Group&rsquo;s origin network. Nothing leaves the workshop until it is worthy of the name.</p>
+          <p class="q-split__accent reveal" style="--d:240ms">Craftsmanship uncompromised.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="q-divider" aria-hidden="true"></div>
+
+  <!-- ===================== THE COLLECTIONS ===================== -->
+  <section class="section q-section q-collections" data-screen-label="The Collections">
+    <div class="container">
+      <div class="q-collections__head">
+        <span class="q-eyebrow q-collections__eyebrow reveal">High Jewellery</span>
+        <h2 class="q-collections__title reveal" style="--d:80ms">The Collections</h2>
+      </div>
+      <div class="q-plates">
+        <figure class="q-figure q-plate reveal" data-magnetic data-screen-label="Collection plate I">
+          <image-slot id="qv-plate-1" src="assets/qvinto-gallery-1.jpg" shape="rect" fit="cover" placeholder="Emerald high jewellery — necklace, gem-lit on black"></image-slot>
+        </figure>
+        <figure class="q-figure q-plate reveal" data-magnetic style="--d:100ms" data-screen-label="Collection plate II">
+          <image-slot id="qv-plate-2" src="assets/qvinto-gallery-2.jpg" shape="rect" fit="cover" placeholder="Emerald high jewellery — ring, gem-lit on black"></image-slot>
+        </figure>
+        <figure class="q-figure q-plate reveal" data-magnetic style="--d:200ms" data-screen-label="Collection plate III">
+          <image-slot id="qv-plate-3" src="assets/qvinto-gallery-3.jpg" shape="rect" fit="cover" placeholder="Emerald high jewellery — earrings, gem-lit on black"></image-slot>
+        </figure>
+      </div>
+      <p class="q-collections__foot reveal" style="--d:120ms">Made to outlive the hands that made it.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BOUTIQUE ARCHITECTURE ===================== -->
+  <section class="q-boutique" data-screen-label="Boutique Architecture">
+    <div class="q-boutique__media">
+      <figure class="q-figure">
+        <image-slot id="qv-boutique" src="assets/qvinto-boutique.jpg" shape="rect" fit="cover" placeholder="Qvinto boutique — gem-lit interior, emerald and gold, deep shadow, sculptural architecture"></image-slot>
+      </figure>
+    </div>
+    <div class="q-boutique__grade" aria-hidden="true"></div>
+    <div class="q-boutique__inner">
+      <span class="q-eyebrow q-boutique__eyebrow reveal">Boutique Architecture</span>
+      <h2 class="q-boutique__title reveal" style="--d:80ms">The setting is part of the stone.</h2>
+      <p class="q-boutique__body q-split__body reveal" style="--d:140ms">Each Qvinto boutique is conceived as a setting in its own right. Light is placed with the same intent as a stone, drawn low and deep. The architecture does not display the work. It receives it.</p>
+    </div>
+  </section>
+
+  <!-- ===================== LEGACY CLOSE ===================== -->
+  <section class="section q-section--emerald q-legacy q-parallax q-legacy--waterfall" data-speed="20" data-screen-label="The Legacy">
+    <div class="q-marble__bg" aria-hidden="true"></div>
+    <div class="q-marble__veil" aria-hidden="true"></div>
+    <div class="container">
+      <span class="q-eyebrow q-eyebrow--plain q-legacy__eyebrow reveal" style="justify-content:center">From origin to eternity</span>
+      <img class="q-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital" />
+      <p class="q-legacy__line">
+        <span class="reveal-line" style="--d:160ms"><span>We secure the rare.</span></span>
+        <span class="reveal-line" style="--d:340ms"><span>We honour the making.</span></span>
+        <span class="reveal-line" style="--d:520ms"><span>We answer for it.</span></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== INQUIRE ===================== -->
+  <section class="q-inquire" id="inquire" data-screen-label="Inquire">
+    <div class="container">
+      <a class="q-inquire__wordmark reveal" href="qvinto.html">
+        <h2 class="q-inquire__title">Qvinto</h2>
+        <span class="q-inquire__caption">Enter the Qvinto Maison</span>
+      </a>
+      <a class="text-link reveal" style="--d:160ms" href="enquire.html?interest=qvinto">ENQUIRE WITH QVINTO&nbsp; <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+<script src="Qvinto.js"></script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items=[].map.call(document.querySelectorAll('.q-parallax'),function(s){return {s:s,bg:s.querySelector('.q-marble__bg'),sp:parseFloat(s.getAttribute('data-speed'))||42};}).filter(function(o){return o.bg;});
+  if(!items.length) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    items.forEach(function(o){
+      var r=o.s.getBoundingClientRect();
+      var p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+      o.bg.style.transform='translate3d(0,'+((p-0.5)*o.sp)+'%,0)';
+    });
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll,{passive:true});
+  update();
+})();
+</script>
+
+<script src="cookie-consent.js"></script>
+<script>
+/* Lapidary rings — auto-flipping carousel (5s), arrows on hover */
+(function () {
+  var reel = document.querySelector('.q-reel');
+  if (!reel) return;
+  var slides = Array.prototype.slice.call(reel.querySelectorAll('.q-reel__slide'));
+  var arrows = Array.prototype.slice.call(reel.querySelectorAll('.q-reel__arrow'));
+  var viewport = reel.querySelector('.q-reel__viewport');
+  var n = slides.length, cur = 0, DELAY = 5000, timer = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function place() {
+    slides.forEach(function (s, i) {
+      var active = i === cur;
+      s.classList.toggle('is-active', active);
+      if (!active) {
+        var before = i < cur;
+        s.style.setProperty('--reel-x', before ? '-6%' : '6%');
+        s.style.setProperty('--reel-r', before ? '8deg' : '-8deg');
+      }
+    });
+  }
+  function go(i) { cur = (i + n) % n; place(); }
+  function start() { if (reduce || timer) return; timer = setInterval(function () { go(cur + 1); }, DELAY); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function restart() { stop(); start(); }
+  arrows.forEach(function (a) {
+    a.addEventListener('click', function () { go(cur + parseInt(a.dataset.dir, 10)); restart(); });
+  });
+  viewport.addEventListener('mouseenter', stop);
+  viewport.addEventListener('mouseleave', start);
+  place();
+  start();
+})();
+</script>
+</body>
+</html>

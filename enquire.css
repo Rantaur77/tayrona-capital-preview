@@ -1,0 +1,784 @@
+/* ==========================================================================
+   TAYRONA CAPITAL — ENQUIRE
+   Discreet, qualified channels. Built on the v2 cinematic tokens
+   (homepage.css is loaded first, so all custom properties are available).
+   ========================================================================== */
+
+/* ---- Intro band ---------------------------------------------------------- */
+/* Mono eyebrow with leading tick, per the maison label spec */
+.q-eyebrow {
+  font-family: var(--mono);
+  font-size: clamp(0.6rem, 0.72vw, 0.72rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.q-eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+.enq-intro {
+  background: var(--bg-blue);
+  border-top: 1px solid var(--line-soft);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(9rem, 18vh, 13rem);
+  padding-bottom: clamp(5rem, 10vh, 8rem);
+}
+.enq-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(78% 60% at 50% 0%, rgba(188, 165, 109, 0.12), transparent 70%);
+  pointer-events: none;
+}
+.enq-intro__inner { position: relative; max-width: 60rem; margin-inline: auto; }
+.enq-intro__eyebrow { margin-bottom: 1.6rem; }
+.enq-intro__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--vellum);
+  margin: 0 0 1.6rem;
+}
+/* Masked line-rise: give the italic serif room for its descenders inside the mask */
+.enq-intro__title > span {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.enq-intro__sub {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  line-height: 1.3;
+  color: var(--gold-soft);
+  margin: 0 0 1.8rem;
+}
+.enq-intro__lede {
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--text-dim);
+  max-width: 46ch;
+  margin: 0 auto;
+  text-wrap: pretty;
+}
+
+/* ---- Layout -------------------------------------------------------------- */
+/* The hairline between intro and form is now the .enq-divider (light-sweep) */
+.enq {
+  background: var(--bg);
+}
+.enq__grid {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: start;
+}
+
+/* ---- Aside --------------------------------------------------------------- */
+.enq__aside { position: sticky; top: clamp(120px, 15vh, 150px); }
+.enq-context {
+  border-left: 2px solid var(--gold);
+  padding-left: 1.4rem;
+  margin-bottom: clamp(2.5rem, 5vh, 3.5rem);
+  min-height: 3.5rem;
+}
+.enq-context__kicker {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.55rem;
+}
+.enq-context__name {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  line-height: 1.18;
+  color: var(--vellum);
+}
+
+.enq-aside__title {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0 0 1.4rem;
+}
+.enq-process {
+  list-style: none;
+  margin: 0 0 clamp(2.5rem, 5vh, 3.5rem);
+  padding: 0;
+  counter-reset: step;
+}
+.enq-process li {
+  position: relative;
+  padding: 1.1rem 0 1.1rem 3rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+.enq-process li:last-child { border-bottom: 1px solid var(--line-soft); }
+.enq-process li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.enq-process strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: normal;
+  font-size: 1.15rem;
+  color: var(--vellum);
+  margin-bottom: 0.25rem;
+}
+.enq-assurance {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--gold-soft);
+}
+
+/* ---- Form: step scaffold ------------------------------------------------- */
+.enq-form { position: relative; }
+.enq-step { position: relative; margin-bottom: clamp(3.25rem, 7vh, 4.75rem); }
+.enq-step__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+.enq-step__num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+.enq-step__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.1;
+  color: var(--vellum);
+}
+.enq-step__opt {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  align-self: center;
+}
+
+/* ---- Selectable chips ---------------------------------------------------- */
+.enq-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.enq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.72rem 1.15rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 1.02rem;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  transition: border-color 0.45s var(--ease-out),
+              color 0.45s var(--ease-out),
+              background-color 0.45s var(--ease-out);
+}
+.enq-chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(188, 165, 109, 0.5);
+  background: transparent;
+  flex: 0 0 auto;
+  transition: background-color 0.45s var(--ease-out),
+              border-color 0.45s var(--ease-out),
+              transform 0.45s var(--ease-out);
+}
+.enq-chip:hover { border-color: var(--line-gold); color: var(--text); }
+.enq-chip:hover .enq-chip__dot { border-color: var(--gold); }
+.enq-chip[aria-pressed="true"] {
+  border-color: var(--line-gold);
+  background: var(--bg-raise);
+  color: var(--vellum);
+}
+.enq-chip[aria-pressed="true"] .enq-chip__dot {
+  background: var(--gold);
+  border-color: var(--gold);
+  transform: scale(1.1);
+}
+.enq-chip:focus-visible { outline: 1px solid var(--line-gold); outline-offset: 3px; }
+
+/* smaller register for the brand-specific row and the topic row */
+.enq-chip--sub { font-size: 0.94rem; padding: 0.62rem 1rem; }
+.enq-chip--sub .enq-chip__kicker {
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  opacity: 0.7;
+  margin-right: 0.5rem;
+}
+
+/* ---- Sub-options reveal -------------------------------------------------- */
+.enq-subs {
+  display: none;
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px dashed var(--line-soft);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.enq-subs.is-shown { display: block; }
+.enq-subs.is-in { opacity: 1; transform: none; }
+.enq-subs__label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: block;
+  margin-bottom: 1rem;
+}
+.enq-subs__label em { font-style: normal; color: var(--gold-soft); }
+
+/* ---- Dependent dropdowns (Area of Interest) ----------------------------- */
+.enq-selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.6rem, 3vw, 2.6rem);
+}
+.enq-select-shell { position: relative; }
+.enq-select-shell::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 42%;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+  transition: border-color 0.4s var(--ease-out);
+}
+.enq-select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--vellum);
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  padding: 0.6rem 1.8rem 0.6rem 0;
+  cursor: pointer;
+  background-image: linear-gradient(to right, var(--gold), var(--gold-soft) 55%, var(--gold));
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: border-color 0.45s var(--ease-out),
+              color 0.45s var(--ease-out),
+              background-size 0.8s var(--ease-elegant);
+}
+.enq-select:focus { outline: none; background-size: 100% 1px; }
+.enq-select:disabled { color: var(--text-faint); cursor: not-allowed; }
+.enq-select-shell:has(.enq-select:disabled)::after { border-color: var(--text-faint); }
+.enq-select option { background: #0A1733; color: var(--vellum); font-family: var(--sans); }
+.enq-select option:disabled { color: var(--text-faint); }
+.enq-select:has(option[value=""]:checked) { color: var(--text-faint); }
+
+/* ---- Other (free text under Nature of Enquiry) --------------------------- */
+.enq-other { margin-top: 1.5rem; }
+.enq-other[hidden] { display: none; }
+
+/* ---- Fields -------------------------------------------------------------- */
+.enq-fields { display: flex; flex-direction: column; gap: clamp(1.9rem, 4vh, 2.6rem); }
+.enq-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.6rem, 3vw, 2.6rem);
+}
+.enq-name-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 0.9rem;
+  align-items: end;
+}
+.enq-select-shell--title .enq-select:has(option[value=""]:checked) { color: var(--text-faint); }
+.enq-field { display: flex; flex-direction: column; }
+.enq-field__label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.7rem;
+  transition: color 0.45s var(--ease-out);
+}
+/* The label answers the focused field in gold */
+.enq-field:focus-within .enq-field__label { color: var(--gold-soft); }
+.enq-field__label .req { color: var(--gold); margin-left: 0.25rem; }
+.enq-field__labelrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+.enq-field__labelrow .enq-field__label { margin-bottom: 0; }
+.enq-field__hint {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+.enq-field__hint span { font-size: 0.95rem; color: var(--gold-soft); }
+.enq-input,
+.enq-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--vellum);
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 300;
+  line-height: 1.6;
+  padding: 0.55rem 0;
+  /* Gold underline draws from the left on focus, laid exactly over the hairline */
+  background-image: linear-gradient(to right, var(--gold), var(--gold-soft) 55%, var(--gold));
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: border-color 0.45s var(--ease-out),
+              background-size 0.8s var(--ease-elegant);
+}
+.enq-input::placeholder,
+.enq-textarea::placeholder { color: var(--text-faint); font-weight: 300; }
+.enq-input:focus,
+.enq-textarea:focus { outline: none; background-size: 100% 1px; }
+.enq-textarea { resize: vertical; min-height: 6rem; }
+.enq-textarea::-webkit-resizer { background: transparent; }
+.enq-textarea-wrap { position: relative; }
+/* Standard two-line resize grip, a touch larger than native; reused in the corner and inline in the hint */
+.enq-grip,
+.enq-textarea-wrap::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg stroke='%23CBB783' stroke-width='1.4' stroke-linecap='round'%3E%3Cline x1='15' y1='6' x2='6' y2='15'/%3E%3Cline x1='15' y1='11' x2='11' y2='15'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  background-size: contain;
+}
+.enq-textarea-wrap::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 8px;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+}
+.enq-field__hint .enq-grip {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  margin-left: 0.35rem;
+}
+.enq-other .enq-textarea { min-height: 4.5rem; }
+.enq-field.is-error .enq-input,
+.enq-field.is-error .enq-textarea { border-bottom-color: var(--oxblood); background-size: 0% 1px; }
+.enq-field.is-error .enq-field__label { color: #b06a5e; }
+
+/* ---- Telephone: country-code picker + area + number --------------------- */
+.enq-tel__row {
+  display: grid;
+  grid-template-columns: minmax(150px, auto) 110px 1fr;
+  gap: 0.9rem;
+  align-items: stretch;
+}
+.enq-cc { position: relative; }
+.enq-cc__btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--vellum);
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 300;
+  padding: 0.55rem 1.6rem 0.55rem 0;
+  cursor: pointer;
+  position: relative;
+  text-align: left;
+  white-space: nowrap;
+  background-image: linear-gradient(to right, var(--gold), var(--gold-soft) 55%, var(--gold));
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: border-color 0.45s var(--ease-out),
+              background-size 0.8s var(--ease-elegant);
+}
+.enq-cc__btn:hover { border-bottom-color: var(--line-gold); }
+.enq-cc__btn:focus-visible { outline: none; background-size: 100% 1px; }
+.enq-cc.is-open .enq-cc__btn { background-size: 100% 1px; }
+.enq-cc__flag { display: inline-flex; align-items: center; line-height: 1; }
+.enq-cc:not(.is-set) .enq-cc__code { color: var(--text-faint); }
+.enq-cc__caret {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  transform: translateY(-65%) rotate(45deg);
+  transition: transform 0.35s var(--ease-out);
+}
+.enq-cc.is-open .enq-cc__caret { transform: translateY(-35%) rotate(225deg); }
+.enq-cc__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  width: min(360px, 86vw);
+  background: #0A1733;
+  border: 1px solid var(--line-soft);
+  border-top: 1px solid var(--line-gold);
+  box-shadow: 0 28px 64px -22px rgba(0, 0, 0, 0.72);
+  padding: 0.8rem;
+}
+.enq-cc__panel[hidden] { display: none; }
+.enq-cc__search {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  color: var(--vellum);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  padding: 0.5rem 0;
+  margin-bottom: 0.6rem;
+}
+.enq-cc__search:focus { outline: none; border-bottom-color: var(--gold); }
+.enq-cc__search::placeholder { color: var(--text-faint); }
+.enq-cc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 264px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.enq-cc__opt {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease-out);
+}
+.enq-cc__opt:hover,
+.enq-cc__opt.is-active { background: var(--bg-raise); }
+.enq-cc__opt-flag { display: inline-flex; align-items: center; flex: 0 0 auto; }
+.enq-cc__flag .fi,
+.enq-cc__opt-flag .fi {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.08em;
+  border-radius: 1.5px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+.enq-cc__opt-name {
+  flex: 1;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 1rem;
+  color: var(--vellum);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.enq-cc__opt-dial {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  flex: 0 0 auto;
+}
+.enq-cc__opt--clear {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: 0.3rem;
+}
+.enq-cc__opt--clear:hover { color: var(--gold-soft); }
+.enq-cc__empty {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  text-align: center;
+  padding: 1rem 0 0.4rem;
+  margin: 0;
+}
+.enq-cc__empty[hidden] { display: none; }
+.enq-tel__preview { margin-top: 0.85rem; display: block; white-space: normal; }
+.enq-tel__preview:empty { display: none; }
+.enq-tel__preview b { color: var(--gold-soft); font-weight: 400; }
+
+/* Country picker variant (flag + name, no dial) */
+.enq-country .enq-cc__btn { white-space: normal; }
+.enq-country .enq-cc__code {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-weight: 300;
+}
+
+.enq-error {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b06a5e;
+  margin: 1rem 0 0;
+}
+.enq-error[hidden] { display: none; }
+
+/* ---- Submit -------------------------------------------------------------- */
+.enq-actions {
+  margin-top: clamp(2.5rem, 5vh, 3.5rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  flex-wrap: wrap;
+}
+/* Text-link register: mono uppercase + arrow, hairline underline, gold sweep on hover */
+.enq-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0 0 0.6rem;
+  border: none;
+  background: transparent;
+  color: var(--gold-soft);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.4s var(--ease-out);
+}
+.enq-submit::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line-gold);
+}
+.enq-submit::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+  box-shadow: 0 0 5px rgba(188, 165, 109, 0.45);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.5s var(--ease-out);
+}
+.enq-submit .arrow { transition: transform 0.4s var(--ease-out); }
+.enq-submit:hover { color: var(--vellum); }
+.enq-submit:hover::after { transform: scaleX(1); }
+.enq-submit:hover .arrow { transform: translateX(5px); }
+.enq-submit:focus-visible { outline: 1px solid var(--line-gold); outline-offset: 5px; }
+.enq-note {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  color: var(--text-faint);
+  max-width: 34ch;
+  text-transform: none;
+}
+
+/* ---- Thank-you state ----------------------------------------------------- */
+.enq-thankyou { display: none; padding-block: clamp(2rem, 5vh, 3rem); }
+.enq-thankyou.is-shown { display: block; }
+.enq-thankyou__mark {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1.4rem;
+}
+.enq-thankyou__title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.1;
+  color: var(--vellum);
+  margin: 0 0 1.4rem;
+}
+.enq-thankyou__body {
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--text-dim);
+  max-width: 46ch;
+  margin: 0 0 2rem;
+}
+
+/* ==========================================================================
+   AWARD LAYER — concierge-desk quiet
+   ========================================================================== */
+
+/* ---- Gold thread down the form's left margin ----------------------------- */
+.enq-form {
+  --enq-thread: clamp(2.2rem, 3.4vw, 3.1rem);
+  padding-left: var(--enq-thread);
+}
+.enq-form::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 1px;
+  background: linear-gradient(to bottom,
+    var(--gold) 0%,
+    rgba(188, 165, 109, 0.32) 38%,
+    rgba(188, 165, 109, 0.10) 78%,
+    transparent 100%);
+  pointer-events: none;
+}
+/* Step numerals sit on the thread like stations on a ledger line */
+.enq-step__num {
+  position: absolute;
+  left: calc(var(--enq-thread) * -1);
+  top: 0.3rem;
+  transform: translateX(-50%);
+  background: var(--bg);
+  padding: 0.4rem 0 0.5rem;
+  line-height: 1;
+}
+
+/* ---- Divider with a single sweep of gold light on enter ------------------- */
+.enq-divider {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.enq-divider::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 34%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: translateX(-110%);
+  opacity: 0;
+}
+.enq-divider.swept::after { animation: enqRuleSweep 1.9s var(--ease-out) forwards; }
+@keyframes enqRuleSweep {
+  0%   { transform: translateX(-110%); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateX(360%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enq-divider.swept::after { animation: none !important; opacity: 0 !important; }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .enq__grid { grid-template-columns: 1fr; gap: clamp(2.5rem, 6vh, 4rem); }
+  .enq__aside { position: static; }
+}
+@media (max-width: 680px) {
+  .enq-form { padding-left: 0; }
+  .enq-form::before { content: none; }
+  .enq-step__num {
+    position: static;
+    transform: none;
+    background: transparent;
+    padding: 0;
+    line-height: inherit;
+  }
+}
+@media (max-width: 560px) {
+  .enq-grid2 { grid-template-columns: 1fr; }
+  .enq-selects { grid-template-columns: 1fr; }
+  .enq-tel__row { grid-template-columns: 1fr 1fr; }
+  .enq-cc { grid-column: 1 / -1; }
+  .enq-step__opt { display: none; }
+  .enq-actions { flex-direction: column; align-items: flex-start; }
+}

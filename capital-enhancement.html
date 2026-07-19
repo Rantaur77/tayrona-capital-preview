@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Capital Enhancement Program | Global Finance &amp; Development | Tayrona Capital</title>
+<meta name="description" content="A structured capital framework that strengthens credit and liquidity within regulated institutional environments, enabling large-scale socio-economic development." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="ventures.css" />
+<style>
+  /* ===== Capital Enhancement — page-scoped blocks ===== */
+
+  /* How it creates value — three value pillars (uses .v-trio from ventures.css) */
+
+  /* The Approach — a quiet node flow standing in for the multi-stage framework */
+  /* The Approach — independent points with a gold tick above each (matches homepage principles) */
+  .ce-flow {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    margin: clamp(2.8rem, 5.5vh, 4.2rem) auto 0;
+    padding: 0;
+  }
+  .ce-flow__node {
+    font-family: var(--mono);
+    font-size: clamp(0.62rem, 0.8vw, 0.74rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--v-accent-soft);
+    text-align: center;
+    position: relative;
+    padding-top: 2.1rem;
+    white-space: nowrap;
+  }
+  .ce-flow__node::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: clamp(1.3rem, 3vh, 1.7rem);
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    box-shadow: 0 0 5px rgba(188, 165, 109, 0.4);
+  }
+
+  /* Funding & Security / Application — four cards, gold nodes on the top rule */
+  .sf-role {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line-gold);
+    margin-top: clamp(2.8rem, 5.5vh, 4.4rem);
+  }
+  .sf-role__item {
+    position: relative;
+    padding: clamp(1.8rem, 2.6vw, 2.4rem) clamp(1.2rem, 1.8vw, 1.8rem) clamp(2rem, 3vh, 2.6rem);
+    border-right: 1px solid var(--line-soft);
+  }
+  .sf-role__item:last-child { border-right: 0; }
+  .sf-role__item::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: clamp(1.2rem, 1.8vw, 1.8rem);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 1px rgba(188, 165, 109, 0.6);
+  }
+  .sf-role__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0 0 0.8rem;
+    min-height: 2.24em;
+  }
+  .sf-role__desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* Key Advantages — six advantages, a 3x2 grid with gold nodes */
+  .pf-adv {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line-gold);
+    margin-top: clamp(2.8rem, 5.5vh, 4.4rem);
+  }
+  .pf-adv__item {
+    position: relative;
+    padding: clamp(1.8rem, 2.6vw, 2.4rem) clamp(1.2rem, 1.8vw, 1.8rem) clamp(2rem, 3vh, 2.6rem);
+    border-right: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .pf-adv__item:nth-child(3n) { border-right: 0; }
+  .pf-adv__item:nth-child(n+4) { border-bottom: 0; }
+  .pf-adv__item::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: clamp(1.2rem, 1.8vw, 1.8rem);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 1px rgba(188, 165, 109, 0.6);
+  }
+  .pf-adv__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin: 0 0 0.8rem;
+    min-height: 2.24em;
+  }
+  .pf-adv__desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* Gold-gradient "special line" on the Ecosystem + Access links */
+  #ecosystem .text-link::after,
+  #access .text-link::after {
+    background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+    box-shadow: 0 0 5px rgba(188, 165, 109, 0.45);
+  }
+
+  /* ===== How It Creates Value — principles-style pillars (tick above, centered, no borders) ===== */
+  .ce-value {
+    list-style: none;
+    margin: clamp(3rem, 6vh, 4.6rem) auto 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(2.4rem, 4vw, 4rem);
+    max-width: 64rem;
+  }
+  .ce-value__item {
+    text-align: center;
+    position: relative;
+    padding-top: 3rem;
+  }
+  .ce-value__item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: clamp(1.5rem, 3.5vh, 2.2rem);
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .ce-value__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.4rem, 2vw, 1.85rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--vellum);
+    margin: 0;
+  }
+  .ce-value__desc {
+    margin: 1rem auto 0;
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--text-dim);
+    max-width: 30ch;
+    text-wrap: pretty;
+  }
+  @media (max-width: 768px) {
+    .ce-value { grid-template-columns: 1fr; max-width: 30rem; }
+  }
+
+  /* ===== Application — full-bleed showcase panels (after the Maisons pattern) ===== */
+  .fb-stack { width: 100%; }
+  .fb-app {
+    position: relative;
+    min-height: clamp(520px, 78vh, 820px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .fb-app + .fb-app { border-top: 1px solid rgba(188, 165, 109, 0.14); }
+  .fb-app__bg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    transform: scale(1.04);
+    transition: transform 6s var(--ease-out);
+  }
+  .fb-app[data-deck-active] .fb-app__bg,
+  .fb-app:hover .fb-app__bg { transform: scale(1.0); }
+  .fb-app__scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .fb-app:not(.fb-app--right) .fb-app__scrim {
+    background:
+      linear-gradient(90deg, rgba(11,9,7,0.95) 0%, rgba(11,9,7,0.82) 28%, rgba(11,9,7,0.32) 58%, rgba(11,9,7,0.04) 100%),
+      linear-gradient(180deg, rgba(11,9,7,0.30) 0%, transparent 28%, transparent 72%, rgba(11,9,7,0.42) 100%);
+  }
+  .fb-app--right .fb-app__scrim {
+    background:
+      linear-gradient(270deg, rgba(11,9,7,0.95) 0%, rgba(11,9,7,0.82) 28%, rgba(11,9,7,0.32) 58%, rgba(11,9,7,0.04) 100%),
+      linear-gradient(180deg, rgba(11,9,7,0.30) 0%, transparent 28%, transparent 72%, rgba(11,9,7,0.42) 100%);
+  }
+  .fb-app__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 clamp(1.6rem, 5vw, 5.5rem);
+  }
+  .fb-app__inner { max-width: 38rem; }
+  .fb-app--right .fb-app__inner { margin-left: auto; }
+  .fb-app__kicker {
+    font-family: var(--mono);
+    font-size: clamp(0.6rem, 0.78vw, 0.72rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+  .fb-app__inner .fb-tick {
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin: 0.95rem 0 0;
+    background: linear-gradient(to right, var(--gold), rgba(188,165,109,0));
+  }
+  .fb-app__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.4rem, 4.4vw, 4rem);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--vellum);
+    margin: 0.9rem 0 0;
+  }
+  .fb-app__body {
+    margin: clamp(1.3rem, 2.4vh, 1.9rem) 0 0;
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: clamp(1rem, 1.1vw, 1.16rem);
+    line-height: 1.75;
+    color: var(--text);
+    max-width: 32rem;
+    text-wrap: pretty;
+  }
+  @media (max-width: 768px) {
+    .fb-app { min-height: clamp(440px, 72vh, 640px); }
+    .fb-app__inner,
+    .fb-app--right .fb-app__inner { max-width: none; margin: 0; }
+    .fb-app:not(.fb-app--right) .fb-app__scrim,
+    .fb-app--right .fb-app__scrim {
+      background: linear-gradient(180deg, rgba(11,9,7,0.28) 0%, rgba(11,9,7,0.55) 52%, rgba(11,9,7,0.90) 100%);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .sf-role { grid-template-columns: repeat(2, 1fr); }
+    .sf-role__item:nth-child(2n) { border-right: 0; }
+    .sf-role__item:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
+    .pf-adv { grid-template-columns: 1fr; }
+    .pf-adv__item { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+    .pf-adv__item:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 600px) {
+    .sf-role { grid-template-columns: 1fr; }
+    .sf-role__item { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+    .sf-role__item:last-child { border-bottom: 0; }
+    .ce-flow { grid-template-columns: 1fr; gap: clamp(1.6rem, 5vw, 2.4rem); }
+  }
+
+  /* Comet test (Capital Enhancement only): slow the divider light-sweep slightly */
+  .v-divider.swept::after { animation-duration: 2.6s; }
+
+  /* ===== GFD AWARD LAYER — sovereign capital, the patrimoine blue world ===== */
+
+  /* Patrimoine canvas: the division sits on sovereign navy-black. */
+  body.v-gfd {
+    --v-bg: #070F22;
+    --v-bg-raise: #0A1733;
+    --v-wash-from: #12233C;
+    --v-wash-mid:  #0B1730;
+    --v-wash-to:   #070F22;
+  }
+
+  /* ---- 1. Hero: staggered masked line-rise (descender room for italics) ---- */
+  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
+
+  /* ---- 2. How It Creates Value: gold thread drawing itself across the
+          three-stage value chain (Participation, Deployment, Realization) ---- */
+  #value .ce-value {
+    position: relative;
+    border-top: 1px solid var(--line-gold);
+    padding-top: clamp(2.4rem, 4.5vh, 3.4rem);
+  }
+  .gfd-thread {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
+    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
+    transform: scaleX(var(--gfd-thread, 0));
+    transform-origin: left center;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+  }
+  html:not(.js) .gfd-thread { display: none; }
+  .ce-value__item::before {
+    transition: background 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+  }
+  .ce-value__item.lit::before {
+    background: linear-gradient(to bottom, var(--gold-soft), transparent);
+    box-shadow: 0 0 10px 1px rgba(203, 183, 131, 0.55);
+  }
+  .ce-value__name { transition: color 0.7s var(--ease-out); }
+  .ce-value__item.lit .ce-value__name { color: var(--gold-soft); }
+
+  /* ---- 3. Legacy close: masked line-rise, slow and deliberate ---- */
+  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
+
+  /* ---- Reduced motion: everything settles, nothing hides ---- */
+  @media (prefers-reduced-motion: reduce) {
+    .gfd-thread { transform: scaleX(1) !important; }
+  }
+</style>
+</head>
+<body class="v-gfd">
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0A1526"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">T</text></svg>
+</template>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation" style="--nav-panel-bg: #1E3E5A">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="project-finance.html" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="sovereign-finance.html" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem" aria-current="page"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="vhero" data-screen-label="Capital Enhancement Hero">
+    <div class="vhero__scene" aria-hidden="true">
+      <div class="vhero__rock"></div>
+      <div class="vhero__seam"></div>
+      <div class="vhero__floorglow"></div>
+    </div>
+    <div class="vhero__scrim" aria-hidden="true"></div>
+
+    <div class="vhero__inner">
+      <span class="v-eyebrow vhero__eyebrow reveal">Capital Enhancement Program</span>
+      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>Capital designed to multiply.</span></span></h1>
+      <p class="vhero__sub reveal" style="--d:280ms">A structured capital framework for <span class="em">qualified participants</span>, designed to deploy<br />significant capital into Tayrona-led initiatives and convert capacity into long-term value.</p>
+    </div>
+
+  </section>
+
+  <!-- ===================== PROGRAM OVERVIEW ===================== -->
+  <section class="section v-section" id="overview" data-screen-label="Program Overview">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow v-chain__eyebrow reveal" style="justify-content:center;">The Program</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">A pathway for significant capital participation.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.6rem; max-width: 58ch;">The Capital Enhancement Program is designed for qualified participants seeking to place significant capital into a structured framework, governed by disciplined oversight, controlled deployment, and long-term value creation.</p>
+        <p class="v-position__note reveal" style="--d:200ms; margin-top:1.1rem; max-width: 58ch;">Through Tayrona-led initiatives, the program is designed to convert financial capacity into project-backed growth, aligning participation with approved socio-economic development. Detailed materials are reserved for qualified participants, made available only upon qualification.</p>
+        <p class="v-position__accent reveal" style="--d:280ms; margin-top: clamp(2rem, 4vh, 2.8rem);">Capacity, deployed. <span class="gold">Value, realized.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== HOW IT CREATES VALUE ===================== -->
+  <section class="section v-section" id="value" data-screen-label="How It Creates Value">
+    <div class="container">
+      <div class="v-chain__head">
+        <span class="v-eyebrow v-chain__eyebrow reveal">How It Creates Value</span>
+
+        <h2 class="v-chain__title reveal" style="--d:80ms">From participation to realized value.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.5rem;">Capital moves through a disciplined, multi-stage framework, designed to convert financial participation into long-term value through controlled deployment across the Tayrona ecosystem.</p>
+      </div>
+      <ul class="ce-value">
+        <li class="gfd-thread" aria-hidden="true" role="presentation"></li>
+        <li class="ce-value__item reveal">
+          <h3 class="ce-value__name">Capital Participation</h3>
+          <p class="ce-value__desc">Qualified participants place significant capital into a controlled program framework designed for institutional oversight and disciplined execution.</p>
+        </li>
+        <li class="ce-value__item reveal" style="--d:100ms">
+          <h3 class="ce-value__name">Structured Deployment</h3>
+          <p class="ce-value__desc">Tayrona channels capital capacity into approved initiatives, aligning financial participation with project development, governance, and measurable economic purpose.</p>
+        </li>
+        <li class="ce-value__item reveal" style="--d:200ms">
+          <h3 class="ce-value__name">Value Realization</h3>
+          <p class="ce-value__desc">The program is designed to create long-term value through structured project deployment, disciplined capital management, and reinvestment across the Tayrona ecosystem.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== FUNDING & SECURITY ===================== -->
+  <section class="section v-section--accent" id="security" data-screen-label="Capital Integrity">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow v-eyebrow--accent reveal" style="justify-content:center;">Capital Integrity</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">Built within a controlled framework.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.6rem; max-width: 52ch; text-wrap: balance;">The program operates within a controlled capital framework, supported by regulated structures, institutional oversight, and defined governance protocols.</p>
+      </div>
+      <div class="sf-role">
+        <div class="sf-role__item reveal">
+          <h3 class="sf-role__name">Controlled Framework</h3>
+          <p class="sf-role__desc">Capital participation is held within a controlled framework designed to preserve its integrity throughout the program.</p>
+        </div>
+        <div class="sf-role__item reveal" style="--d:80ms">
+          <h3 class="sf-role__name">Institutional Oversight</h3>
+          <p class="sf-role__desc">Engagements operate under established institutional oversight and recognized governance standards.</p>
+        </div>
+        <div class="sf-role__item reveal" style="--d:160ms">
+          <h3 class="sf-role__name">Defined Governance</h3>
+          <p class="sf-role__desc">Defined governance protocols guide how capital capacity is established and applied, with discipline maintained throughout.</p>
+        </div>
+        <div class="sf-role__item reveal" style="--d:240ms">
+          <h3 class="sf-role__name">Disciplined Deployment</h3>
+          <p class="sf-role__desc">The framework is designed to preserve capital integrity while enabling disciplined deployment into approved initiatives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== APPLICATION ===================== -->
+  <section class="section v-section" id="application" data-screen-label="Application" style="padding-bottom: clamp(2.4rem, 5vh, 4rem);">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow v-chain__eyebrow reveal" style="justify-content:center;">Application</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">Where capital is deployed.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.6rem; max-width: 56ch;">Capital is directed toward Tayrona-led initiatives and approved socio-economic projects of scale, where disciplined deployment creates long-term value.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="fb-stack">
+
+    <section class="fb-app" data-screen-label="Infrastructure">
+      <image-slot class="fb-app__bg" id="ce-app-infrastructure" shape="rect" fit="cover" placeholder="Infrastructure of national significance: a bridge, port, rail line, or power network at scale"></image-slot>
+      <div class="fb-app__scrim" aria-hidden="true"></div>
+      <div class="fb-app__content">
+        <div class="fb-app__inner reveal">
+          <span class="fb-app__kicker">National Significance</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-app__name">Infrastructure</h2>
+          <p class="fb-app__body">Capital directed toward infrastructure of national significance and the systems that underpin long-term productivity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fb-app fb-app--right" data-screen-label="Hospitality">
+      <image-slot class="fb-app__bg" id="ce-app-hospitality" shape="rect" fit="cover" placeholder="A landmark hospitality or destination development at golden hour"></image-slot>
+      <div class="fb-app__scrim" aria-hidden="true"></div>
+      <div class="fb-app__content">
+        <div class="fb-app__inner reveal">
+          <span class="fb-app__kicker">Destination &amp; Investment</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-app__name">Hospitality</h2>
+          <p class="fb-app__body">Support for landmark hospitality and destination developments that anchor investment and economic activity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fb-app" data-screen-label="National Developments">
+      <image-slot class="fb-app__bg" id="ce-app-national" shape="rect" fit="cover" placeholder="A large-scale national or regional development: a skyline, district, or masterplan"></image-slot>
+      <div class="fb-app__scrim" aria-hidden="true"></div>
+      <div class="fb-app__content">
+        <div class="fb-app__inner reveal">
+          <span class="fb-app__kicker">Scale &amp; Stability</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-app__name">National Developments</h2>
+          <p class="fb-app__body">Large-scale national and regional programs requiring substantial, stable, and well-governed capital.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fb-app fb-app--right" data-screen-label="Enterprise Expansion">
+      <image-slot class="fb-app__bg" id="ce-app-enterprise" shape="rect" fit="cover" placeholder="An established enterprise in expansion: an industrial facility, headquarters, or production line"></image-slot>
+      <div class="fb-app__scrim" aria-hidden="true"></div>
+      <div class="fb-app__content">
+        <div class="fb-app__inner reveal">
+          <span class="fb-app__kicker">Industry &amp; Growth</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-app__name">Enterprise Expansion</h2>
+          <p class="fb-app__body">Strengthened capacity for established enterprises pursuing significant, disciplined expansion.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="section v-section" data-screen-label="Application Close" style="padding-top: clamp(2.8rem, 6vh, 4.4rem);">
+    <div class="container">
+      <p class="v-position__accent reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Revenue strengthened, employment created, industry deepened. <span class="gold">Growth sustained.</span></p>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== KEY ADVANTAGES ===================== -->
+  <section class="section v-section" id="advantages" data-screen-label="Key Advantages">
+    <div class="container">
+      <div class="v-chain__head">
+        <span class="v-eyebrow v-chain__eyebrow reveal">Key Advantages</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms">Why participants choose the program.</h2>
+      </div>
+      <div class="pf-adv">
+        <div class="pf-adv__item reveal">
+          <h3 class="pf-adv__name">The Role of Tayrona</h3>
+          <p class="pf-adv__desc">Tayrona structures, deploys, and oversees the capital within its own initiatives, keeping the program's interests aligned with those of its participants.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:80ms">
+          <h3 class="pf-adv__name">Access at Scale</h3>
+          <p class="pf-adv__desc">Entry to large-scale, Tayrona-led deployment opportunities ordinarily reserved for institutional participants.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:160ms">
+          <h3 class="pf-adv__name">Integrated Tayrona Ecosystem</h3>
+          <p class="pf-adv__desc">A direct connection to Tayrona's broader Global Finance &amp; Development platform across hospitality, infrastructure, and enterprise.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:240ms">
+          <h3 class="pf-adv__name">Compounding Reinvestment</h3>
+          <p class="pf-adv__desc">Value extends over time through disciplined reinvestment across Tayrona's development ecosystem.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:320ms">
+          <h3 class="pf-adv__name">Discretion by Design</h3>
+          <p class="pf-adv__desc">A confidential structure, with detailed materials reserved for qualified participants following appropriate review.</p>
+        </div>
+        <div class="pf-adv__item reveal" style="--d:400ms">
+          <h3 class="pf-adv__name">Development with Purpose</h3>
+          <p class="pf-adv__desc">Participation supports approved socio-economic projects of lasting national and regional significance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== ECOSYSTEM ===================== -->
+  <section class="section v-section" id="ecosystem" data-screen-label="The Ecosystem">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 0 auto;">Part of a complete capital ecosystem.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top:1.6rem; max-width: 56ch;">Capital Enhancement operates alongside the broader programs of Global Finance &amp; Development. Where appropriate, it strengthens the capacity that supports Project Finance, Sovereign Finance, and Joint Venture mandates, extending what each is able to achieve while preserving the discipline that defines them.</p>
+        <p class="reveal" style="--d:200ms; margin-top: clamp(2.2rem, 4vh, 3rem);">
+          <a class="text-link" href="global-finance-development.html">EXPLORE GLOBAL FINANCE &amp; DEVELOPMENT&nbsp; <span class="arrow">&rarr;</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== ACCESS / GATING ===================== -->
+  <section class="section v-foundation" id="access" data-screen-label="Materials Upon Qualification">
+    <image-slot class="v-foundation__bg" id="ce-access-bg" shape="rect" fit="cover" placeholder="A landmark completed work at golden hour: a financial district, a developed waterfront, an institution"></image-slot>
+    <div class="v-foundation__scrim" aria-hidden="true"></div>
+    <div class="v-foundation__inner">
+      <span class="v-eyebrow v-eyebrow--accent reveal" style="justify-content:center;">Access</span>
+      <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">Materials upon qualification.</h2>
+      <p class="v-position__note reveal" style="--d:160ms; margin-top: 1.8rem;">Detailed program materials and capital frameworks are made available only upon qualification. Each engagement is reviewed according to its institutional standing, capital requirement, governance readiness, and development purpose.</p>
+      <p class="reveal" style="--d:240ms; margin-top: clamp(2.4rem, 4.5vh, 3.2rem); pointer-events: auto;">
+        <a class="text-link" href="enquire.html?interest=capital-enhancement">ENQUIRE&nbsp; <span class="arrow">&rarr;</span></a>
+      </p>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== CLOSE ===================== -->
+  <section class="section v-section--accent v-legacy" data-screen-label="The Close">
+    <div class="container">
+      <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">Capital structured. Value multiplied. Progress sustained.</span>
+      <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+      <p class="v-legacy__line reveal-line" style="--d:160ms"><span>We finance what nations are built on.</span></p>
+    </div>
+  </section>
+
+  <!-- ===================== INQUIRE ===================== -->
+  <section class="v-inquire" id="inquire" data-screen-label="Inquire">
+    <div class="container">
+      <div class="v-inquire__wordmark reveal">
+        <h2 class="v-inquire__title">Capital Enhancement</h2>
+        <span class="v-inquire__caption">A program of Global Finance &amp; Development</span>
+      </div>
+      <a class="text-link reveal" style="--d:160ms" href="enquire.html?interest=capital-enhancement">ENQUIRE ABOUT THE CAPITAL ENHANCEMENT PROGRAM&nbsp; <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="project-finance.html">Project Finance</a></li>
+          <li><a href="sovereign-finance.html">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+<script src="ventures.js"></script>
+
+<!-- Comet test (Capital Enhancement only): replay the divider light-sweep every time a divider scrolls into view, up or down -->
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var dividers = Array.prototype.slice.call(document.querySelectorAll('.v-divider'));
+  if (!dividers.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var el = e.target;
+      if (e.isIntersecting) {
+        el.classList.remove('swept');
+        void el.offsetWidth; /* force reflow so the animation restarts */
+        el.classList.add('swept');
+      } else {
+        el.classList.remove('swept');
+      }
+    });
+  }, { threshold: 0.6 });
+  dividers.forEach(function (d) { io.observe(d); });
+})();
+</script>
+
+<script>
+/* Capital Enhancement — page-local award layer: the gold value thread
+   drawing itself across the three stages (Participation, Deployment,
+   Realization) as the chain enters view. rAF-driven, guarded. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var thread = document.querySelector('.gfd-thread');
+  var chain = document.querySelector('#value .ce-value');
+  var steps = chain ? Array.prototype.slice.call(chain.querySelectorAll('.ce-value__item')) : [];
+  if (!thread || !chain) return;
+
+  if (reduce) {
+    thread.style.setProperty('--gfd-thread', '1');
+    steps.forEach(function (st) { st.classList.add('lit'); });
+    return;
+  }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var r = chain.getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
+    thread.style.setProperty('--gfd-thread', p.toFixed(4));
+    var n = steps.length || 1;
+    steps.forEach(function (st, i) {
+      st.classList.toggle('lit', p >= (i + 0.55) / n);
+    });
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
+</script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

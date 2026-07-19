@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona Capital. Sitemap</title>
+<meta name="description" content="Sitemap. Every page of the Group, in one place." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<style>
+  :root { --vellum: #EDE7DA; }
+  .footer__col li a { color: #EDE7DA; }
+
+  /* ==========================================================================
+     SITEMAP — built on the Legal reading layout. One column, one left edge for
+     the header, the groups, and the closing note. Contract-quiet: gold group
+     labels and hairline-separated links do the structural work.
+     ========================================================================== */
+  .legal {
+    padding-top: calc(88px + clamp(2.5rem, 7vh, 5rem));
+    padding-bottom: clamp(4rem, 10vh, 7rem);
+  }
+  .legal__col { max-width: 62rem; margin-inline: 0; }
+
+  /* ---- Header ---- */
+  .legal__label {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 1.3rem;
+  }
+  .legal__title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2rem, 3.4vw, 2.85rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--vellum);
+    margin: 0;
+  }
+  .legal__intro {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(1rem, 1.15vw, 1.12rem);
+    line-height: 1.7;
+    color: var(--text-dim);
+    margin: 1.4rem 0 0;
+    max-width: 54ch;
+  }
+  .legal__rule {
+    height: 1px;
+    background: var(--line-gold);
+    border: 0;
+    margin: clamp(2.4rem, 5vh, 3.2rem) 0 0;
+  }
+
+  /* ---- Groups — two-column rows: label left, links right, divider between ---- */
+  .sitemap__groups {
+    margin-top: clamp(2.2rem, 4.5vh, 3rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .sm-group {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: start;
+    padding-block: clamp(2rem, 4.5vh, 3rem);
+    border-top: 1px solid var(--line-soft);
+  }
+  .sm-group:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .sm-group__label {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(1.05rem, 1.3vw, 1.34rem);
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    color: var(--gold-soft);
+    margin: 0;
+  }
+  .sm-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.85rem, 1.6vh, 1.2rem);
+  }
+  .sm-link {
+    display: inline-flex;
+    align-items: baseline;
+    width: fit-content;
+    text-decoration: none;
+  }
+  .sm-link__name {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(1rem, 1.05vw, 1.12rem);
+    line-height: 1.4;
+    color: var(--vellum);
+    transition: color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  }
+  .sm-link:hover .sm-link__name,
+  .sm-link:focus-visible .sm-link__name {
+    color: var(--gold-soft);
+    transform: translateX(5px);
+  }
+  @media (max-width: 720px) {
+    .sm-group { grid-template-columns: 1fr; gap: 1.1rem; }
+  }
+
+  /* ---- Closing note, quietly set apart ---- */
+  .legal__closer {
+    margin-top: clamp(2.8rem, 6vh, 4rem);
+    padding-top: clamp(2.4rem, 5vh, 3.2rem);
+    border-top: 1px solid var(--line-gold);
+  }
+  .legal__closer-line {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--gold-soft);
+    margin: 0 auto;
+    max-width: none;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* ---- Footer (full six-column sitemap, matching the Group pages) ---- */
+  .footer__top {
+    grid-template-columns: 1.45fr 0.95fr 1fr 1.35fr 1.05fr 0.85fr;
+    gap: clamp(1.4rem, 2.2vw, 2.6rem);
+  }
+  .footer__logo-link { display: inline-block; margin-bottom: 1.4rem; }
+  .footer__logo {
+    width: 196px;
+    height: auto;
+    min-height: 82px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+  }
+  .footer__brand .footer__tag { margin: 0 0 0 4px; max-width: 192px; }
+  @media (max-width: 1180px) {
+    .footer__top { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .footer__top { grid-template-columns: 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 460px) {
+    .footer__top { grid-template-columns: 1fr; }
+  }
+</style>
+<link id="gfont-Manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap">
+</head>
+<body>
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0b0907"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" fill="#BCA56D" text-anchor="middle">S</text></svg>
+</template>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" data-screen-label="Navigation">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <section class="legal" data-screen-label="Sitemap">
+    <div class="container">
+      <div class="legal__col">
+
+        <!-- Header -->
+        <h1 class="legal__title">Sitemap</h1>
+        <p class="legal__intro">Every page of the Group, in one place.</p>
+        <hr class="legal__rule" />
+
+        <!-- Groups -->
+        <div class="sitemap__groups">
+
+          <section class="sm-group" data-screen-label="The Group">
+            <h2 class="sm-group__label" style="font-family: Manrope">The Group</h2>
+            <ul class="sm-list">
+              <li><a class="sm-link" href="index.html"><span class="sm-link__name">Home</span></a></li>
+              <li><a class="sm-link" href="about.html"><span class="sm-link__name">About</span></a></li>
+              <li><a class="sm-link" href="history.html"><span class="sm-link__name">History</span></a></li>
+              <li><a class="sm-link" href="governance.html"><span class="sm-link__name">Governance</span></a></li>
+              <li><a class="sm-link" href="principles.html"><span class="sm-link__name">Principles</span></a></li>
+            </ul>
+          </section>
+
+          <section class="sm-group" data-screen-label="Tayrona Maisons">
+            <h2 class="sm-group__label">Tayrona Maisons</h2>
+            <ul class="sm-list">
+              <li><a class="sm-link" href="tayrona-maisons.html"><span class="sm-link__name">Tayrona Maisons</span></a></li>
+              <li><a class="sm-link" href="qvinto.html"><span class="sm-link__name">Qvinto</span></a></li>
+              <li><a class="sm-link" href="ameria-riva.html"><span class="sm-link__name">Ameria Riva</span></a></li>
+              <li><a class="sm-link" href="tayrona-cacao.html"><span class="sm-link__name">Tayrona Cacao</span></a></li>
+              <li><a class="sm-link" href="rudis-sylva.html"><span class="sm-link__name">Rudis Sylva</span></a></li>
+              <li><a class="sm-link" href="sagana.html"><span class="sm-link__name">Sagana</span></a></li>
+            </ul>
+          </section>
+
+          <section class="sm-group" data-screen-label="Global Finance and Development">
+            <h2 class="sm-group__label">Global Finance &amp; Development</h2>
+            <ul class="sm-list">
+              <li><a class="sm-link" href="global-finance-development.html"><span class="sm-link__name">Global Finance &amp; Development</span></a></li>
+              <li><a class="sm-link" href="project-finance.html"><span class="sm-link__name">Project Finance</span></a></li>
+              <li><a class="sm-link" href="sovereign-finance.html"><span class="sm-link__name">Sovereign Finance</span></a></li>
+              <li><a class="sm-link" href="joint-venture.html"><span class="sm-link__name">Joint Venture</span></a></li>
+              <li><a class="sm-link" href="capital-enhancement.html"><span class="sm-link__name">Capital Enhancement</span></a></li>
+              <li><a class="sm-link" href="strategic-investment.html"><span class="sm-link__name">Strategic Investment</span></a></li>
+            </ul>
+          </section>
+
+          <section class="sm-group" data-screen-label="Tayrona Ventures">
+            <h2 class="sm-group__label">Tayrona Ventures</h2>
+            <ul class="sm-list">
+              <li><a class="sm-link" href="tayrona-ventures.html"><span class="sm-link__name">Tayrona Ventures</span></a></li>
+              <li><a class="sm-link" href="tayrona-emeralds.html"><span class="sm-link__name">Tayrona Emeralds</span></a></li>
+              <li><a class="sm-link" href="tayrona-mgo.html"><span class="sm-link__name">Tayrona MgO</span></a></li>
+              <li><a class="sm-link" href="tayrona-entertainment-group.html"><span class="sm-link__name">Tayrona Entertainment Group</span></a></li>
+            </ul>
+          </section>
+
+          <section class="sm-group" data-screen-label="Legal">
+            <h2 class="sm-group__label">Legal</h2>
+            <ul class="sm-list">
+              <li><a class="sm-link" href="legal.html"><span class="sm-link__name">Legal</span></a></li>
+              <li><a class="sm-link" href="privacy.html"><span class="sm-link__name">Privacy</span></a></li>
+              <li><a class="sm-link" href="disclosures.html"><span class="sm-link__name">Disclosures</span></a></li>
+              <li><a class="sm-link" href="sitemap.html"><span class="sm-link__name">Sitemap</span></a></li>
+              <li><button class="sm-link" type="button" data-cookie-prefs aria-label="Open cookie preferences" style="background:none;border:0;padding:0;cursor:pointer"><span class="sm-link__name">Cookie Preferences</span></button></li>
+            </ul>
+          </section>
+
+        </div>
+
+        <!-- Closing note -->
+        <div class="legal__closer">
+          <p class="legal__closer-line">This is not the whole of the work.<br />It is the whole of the record.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

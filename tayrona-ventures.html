@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona Ventures. Tayrona Capital.</title>
+<meta name="description" content="Tayrona Ventures builds and operates the platforms that give the Group control over origin, movement, capability, and scale." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="ventures.css" />
+<style>
+  /* ===== Full-bleed platform panels (mirrors Tayrona Maisons) ===== */
+  .fb-stack { width: 100%; }
+  .fb-maison {
+    position: relative;
+    min-height: clamp(580px, 90vh, 940px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    /* no isolation: the spine thread (a sibling of these panels) must slot
+       between each panel's scrim (z1) and its content (z2) */
+  }
+  .fb-maison + .fb-maison { border-top: 1px solid rgba(188, 165, 109, 0.14); }
+  .fb-maison__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    transform: scale(1.04);
+    transition: transform 6s var(--ease-out);
+  }
+  .fb-maison[data-deck-active] .fb-maison__bg,
+  .fb-maison:hover .fb-maison__bg { transform: scale(1.0); }
+  .fb-maison__scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .fb-maison:not(.fb-maison--right) .fb-maison__scrim {
+    background:
+      linear-gradient(90deg, rgba(11,9,7,0.95) 0%, rgba(11,9,7,0.82) 28%, rgba(11,9,7,0.32) 58%, rgba(11,9,7,0.04) 100%),
+      linear-gradient(180deg, rgba(11,9,7,0.30) 0%, transparent 28%, transparent 72%, rgba(11,9,7,0.42) 100%);
+  }
+  .fb-maison--right .fb-maison__scrim {
+    background:
+      linear-gradient(270deg, rgba(11,9,7,0.95) 0%, rgba(11,9,7,0.82) 28%, rgba(11,9,7,0.32) 58%, rgba(11,9,7,0.04) 100%),
+      linear-gradient(180deg, rgba(11,9,7,0.30) 0%, transparent 28%, transparent 72%, rgba(11,9,7,0.42) 100%);
+  }
+  .fb-maison__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 clamp(1.6rem, 5vw, 5.5rem);
+    pointer-events: none;
+  }
+  .fb-maison__content a { pointer-events: auto; }
+  .fb-maison__inner { max-width: 40rem; }
+  .fb-maison--right .fb-maison__inner { margin-left: auto; }
+  .fb-maison__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(3rem, 6.4vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    color: var(--vellum);
+    margin: 1.1rem 0 0;
+  }
+  .fb-maison__body {
+    margin: clamp(1.4rem, 2.5vh, 2rem) 0 0;
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: clamp(1rem, 1.1vw, 1.16rem);
+    line-height: 1.75;
+    color: var(--text);
+    max-width: 34rem;
+    text-wrap: pretty;
+  }
+  .fb-maison .maison__descriptor { color: var(--gold-soft); }
+  .fb-maison__inner .fb-tick {
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin: 0.95rem 0 0;
+    background: linear-gradient(to right, var(--gold), rgba(188,165,109,0));
+  }
+  .fb-maison__inner .fb-tick + .fb-maison__name { margin-top: 0.9rem; }
+  .fb-maison__inner .text-link::after {
+    background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
+    box-shadow: 0 0 5px rgba(188, 165, 109, 0.45);
+  }
+  @media (max-width: 768px) {
+    .fb-maison { min-height: clamp(480px, 80vh, 720px); }
+    .fb-maison__inner,
+    .fb-maison--right .fb-maison__inner { max-width: none; margin: 0; }
+    .fb-maison:not(.fb-maison--right) .fb-maison__scrim,
+    .fb-maison--right .fb-maison__scrim {
+      background: linear-gradient(180deg, rgba(11,9,7,0.28) 0%, rgba(11,9,7,0.55) 52%, rgba(11,9,7,0.90) 100%);
+    }
+  }
+
+  /* ===== AWARD LAYER (page-local) — the industrial backbone of the group ===== */
+
+  /* ---- 1. Hero: masked line-rises with descender room for the italic g/y ---- */
+  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
+
+  /* ---- 2. Ghost stroke-type drifting behind sections ---- */
+  .tv-ghost-host { position: relative; overflow: hidden; }
+  .tv-ghost-host .container { position: relative; z-index: 1; }
+  .tv-ghost {
+    position: absolute;
+    left: 50%;
+    top: clamp(0.5rem, 4vh, 2.5rem);
+    transform: translateX(-50%) translateY(var(--tv-ghost-y, 0px));
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(7rem, 20vw, 17rem);
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(188, 165, 109, 0.09);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  /* ---- 3. The Platforms as editorial doors: per-platform radial washes
+          (Emeralds #14463a / MgO #1e3a4a / TEG #3a1614) intensifying on hover,
+          plus a cursor-tracked spotlight (the venture__spot pattern, local) ---- */
+  .tv-door { --tv-tint: 20, 70, 58; --tv-glow: rgba(88, 188, 149, 0.20); }
+  .tv-door--mgo { --tv-tint: 30, 58, 74; --tv-glow: rgba(147, 180, 210, 0.18); }
+  .tv-door--teg { --tv-tint: 58, 22, 20; --tv-glow: rgba(210, 135, 125, 0.18); }
+  .tv-door__wash {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(120% 110% at var(--tv-wash-x, 18%) 50%, rgba(var(--tv-tint), 0.42), transparent 70%);
+    opacity: 0.45;
+    transition: opacity 1.4s var(--ease-out);
+  }
+  .fb-maison--right .tv-door__wash { --tv-wash-x: 82%; }
+  .tv-door:hover .tv-door__wash { opacity: 0.95; }
+  .tv-door__spot {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(360px circle at var(--sx, 50%) var(--sy, 50%), var(--tv-glow), transparent 72%);
+    transition: opacity 0.6s var(--ease-out);
+  }
+  .tv-door:hover .tv-door__spot { opacity: 1; }
+
+  /* ---- 4. The Spine, rendered literally: a vertical gold thread drawing
+          itself down the platform stack, Origin -> Industrial -> Cultural.
+          Sits above each door's wash/scrim (z1), under its copy (z2). ---- */
+  .fb-stack { position: relative; }
+  .tv-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .tv-spine__track {
+    position: absolute;
+    inset: 0;
+    width: 1px;
+    background: rgba(246, 240, 228, 0.10);
+  }
+  .tv-spine__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
+    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
+    transform: scaleY(var(--tv-spine, 0));
+    transform-origin: top center;
+    will-change: transform;
+  }
+  .tv-spine__node {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -50%);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(246, 240, 228, 0.18);
+    transition: background-color 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+  }
+  .tv-spine__node.lit {
+    background: var(--gold-soft);
+    box-shadow: 0 0 14px 3px rgba(203, 183, 131, 0.72);
+  }
+  html:not(.js) .tv-spine { display: none; }
+  @media (max-width: 1024px) {
+    .tv-spine { display: none; }
+  }
+
+  /* ---- 5. Legacy close: masked line-rise, slow and deliberate ---- */
+  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
+
+  /* ---- Reduced motion: everything settles, nothing hides ---- */
+  @media (prefers-reduced-motion: reduce) {
+    .tv-spine__fill { transform: scaleY(1) !important; }
+    .tv-ghost { transform: translateX(-50%) !important; }
+    .tv-door__wash, .tv-door__spot { transition: none !important; }
+  }
+</style>
+</head>
+<body class="v-ventures">
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0A1428"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">T</text></svg>
+</template>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation" style="--nav-panel-bg: #18181A">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="vhero" data-screen-label="Tayrona Ventures Hero">
+    <div class="vhero__scene" aria-hidden="true">
+      <div class="vhero__rock"></div>
+      <div class="vhero__seam"></div>
+      <div class="vhero__floorglow"></div>
+    </div>
+    <div class="vhero__scrim" aria-hidden="true"></div>
+
+    <div class="vhero__inner">
+      <span class="v-eyebrow vhero__eyebrow reveal">Tayrona Ventures</span>
+      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>The engine behind everything else.</span></span></h1>
+    </div>
+
+  </section>
+
+  <!-- ===================== THE DIVISION ===================== -->
+  <section class="section v-section v-position tv-ghost-host" data-screen-label="The Division">
+    <span class="tv-ghost" aria-hidden="true">Ventures</span>
+    <div class="container v-position__inner">
+      <p class="v-position__lede reveal" style="--d:80ms">Where Global Finance &amp; Development structures the capital and partnerships, Tayrona Ventures converts ambition into operating capability.</p>
+      <p class="v-position__lede reveal" style="--d:120ms; margin-top: 1.15em;">A platform is a repeatable capability with defined partners, milestones, and controls, built to become a durable operating business. The Group is currently advancing three.</p>
+      <p class="v-position__note reveal" style="--d:160ms">It builds the platforms that own the source, control the journey, and strengthen what the Maisons bring to the world. We do not outsource the critical path. We build it, own it, and answer for it.</p>
+      <p class="v-position__accent reveal" style="--d:240ms">We do not buy capability. <span class="gold">We build it.</span></p>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== THE PLATFORMS ===================== -->
+  <section class="section v-section" id="platforms" data-screen-label="The Platforms" style="padding-bottom: clamp(2.4rem, 5vh, 4rem);">
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow reveal" style="justify-content:center;">The Platforms</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">The platforms that make control possible.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top: 1.6rem;">Three platforms, one operating spine. Tayrona structures its platforms along three categories of its own definition, <span style="color: var(--gold-soft);">Origin</span>, <span style="color: var(--gold-soft);">Cultural</span>, and <span style="color: var(--gold-soft);">Industrial</span>, each holding a different point in the Group&rsquo;s chain of value, from the source of supply to the capability that carries it to market. It is how Tayrona builds with precision, protects its standards, and moves value across borders without surrendering control.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="fb-stack">
+
+    <section class="fb-maison tv-door tv-door--em" data-screen-label="Tayrona Emeralds">
+      <div class="fb-maison__bg" style="background-image:url('assets/emerald-2020s.jpg')"></div>
+      <div class="fb-maison__scrim" aria-hidden="true"></div>
+      <div class="tv-door__wash" aria-hidden="true"></div>
+      <div class="tv-door__spot" aria-hidden="true"></div>
+      <div class="fb-maison__content">
+        <div class="fb-maison__inner reveal">
+          <span class="maison__descriptor">Origin</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-maison__name">Tayrona Emeralds</h2>
+          <p class="fb-maison__body">Colombian emeralds from the Gachala and Ubala concessions of the Eastern Andes. Owned, controlled, and traceable from the moment they leave the earth. The foundation of everything we craft.</p>
+          <a class="text-link" href="tayrona-emeralds.html" style="margin-top: 1.8rem; display: inline-flex;">EXPLORE TAYRONA EMERALDS&nbsp; <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fb-maison fb-maison--right tv-door tv-door--mgo" data-screen-label="Tayrona MgO">
+      <div class="fb-maison__bg" style="background-image:url('assets/singapore-2010s-web.jpg')"></div>
+      <div class="fb-maison__scrim" aria-hidden="true"></div>
+      <div class="tv-door__wash" aria-hidden="true"></div>
+      <div class="tv-door__spot" aria-hidden="true"></div>
+      <div class="fb-maison__content">
+        <div class="fb-maison__inner reveal">
+          <span class="maison__descriptor">Industrial</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-maison__name">Tayrona MgO</h2>
+          <p class="fb-maison__body">Magnesium-oxide board and structural insulated panels: fire-resistant, moisture-stable, and built to endure. In a world of accelerating natural disaster, this is the material foundation of sovereign housing and infrastructure designed to last, advancing a long-term Canadian supply base.</p>
+          <a class="text-link" href="tayrona-mgo.html" style="margin-top: 1.8rem; display: inline-flex;">EXPLORE TAYRONA MGO&nbsp; <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fb-maison tv-door tv-door--teg" data-screen-label="Tayrona Entertainment Group">
+      <div class="fb-maison__bg" style="background-image:url('assets/films/teg-film-1.webp')"></div>
+      <div class="fb-maison__scrim" aria-hidden="true"></div>
+      <div class="tv-door__wash" aria-hidden="true"></div>
+      <div class="tv-door__spot" aria-hidden="true"></div>
+      <div class="fb-maison__content">
+        <div class="fb-maison__inner reveal">
+          <span class="maison__descriptor">Cultural</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-maison__name">Tayrona Entertainment Group</h2>
+          <p class="fb-maison__body">Culture and storytelling, carried forward. A heritage in cinema and the arts, renewed for a new generation through film, music, and live performance, and the audiences who will carry it onward.</p>
+          <a class="text-link" href="tayrona-entertainment-group.html" style="margin-top: 1.8rem; display: inline-flex;">EXPLORE TAYRONA ENTERTAINMENT GROUP&nbsp; <span class="arrow">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="tv-spine" aria-hidden="true">
+      <span class="tv-spine__track"></span>
+      <span class="tv-spine__fill"></span>
+      <span class="tv-spine__node"></span>
+      <span class="tv-spine__node"></span>
+      <span class="tv-spine__node"></span>
+    </div>
+
+  </div>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== THE SPINE ===================== -->
+  <section class="section v-section--accent tv-ghost-host" id="spine" data-screen-label="The Spine">
+    <span class="tv-ghost" aria-hidden="true">Spine</span>
+    <div class="container">
+      <div class="v-position__inner" style="text-align:center;">
+        <span class="v-eyebrow reveal" style="justify-content:center;">The Spine</span>
+        <h2 class="v-chain__title reveal" style="--d:80ms; margin: 1.7rem auto 0;">We own the source. We control the journey.</h2>
+        <p class="v-position__note reveal" style="--d:160ms; margin-top: 1.6rem;">A Maison is only as strong as the system behind it. Tayrona Ventures gives that system form, securing the materials, routes, infrastructure, and operating discipline that allow the Group&rsquo;s work to move with confidence from source to world.</p>
+        <p class="v-position__accent reveal" style="--d:240ms; margin-top: 1.8rem;">We do not depend on the chain. <span class="gold">We are the chain.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-divider" aria-hidden="true"></div>
+
+  <!-- ===================== CLOSE ===================== -->
+  <section class="section v-section--accent v-legacy" data-screen-label="The Close">
+    <div class="container">
+      <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">From the source to the extraordinary.</span>
+      <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+      <p class="v-legacy__line">
+        <span class="reveal-line" style="--d:160ms"><span>We own the origin.</span></span>
+        <span class="reveal-line" style="--d:340ms"><span>We control the journey.</span></span>
+        <span class="reveal-line" style="--d:520ms"><span>We create the extraordinary.</span></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== INQUIRE ===================== -->
+  <section class="v-inquire" id="inquire" data-screen-label="Inquire">
+    <div class="container">
+      <div class="v-inquire__wordmark reveal">
+        <h2 class="v-inquire__title">Tayrona Ventures</h2>
+        <span class="v-inquire__caption">The platforms of Tayrona Capital</span>
+      </div>
+      <a class="text-link reveal" style="--d:160ms" href="enquire.html?interest=ventures">ENQUIRE WITH TAYRONA VENTURES&nbsp; <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+<script src="ventures.js"></script>
+
+<script>
+/* Tayrona Ventures — page-local award layer:
+   1) cursor-tracked spotlight on the three platform doors,
+   2) the literal Spine: a gold thread drawing itself down the platform stack,
+      lighting a node at each platform (Origin -> Industrial -> Cultural),
+   3) slow drift on the ghost stroke-type behind sections.
+   All rAF-driven, guarded for reduced motion and missing elements. */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+
+  /* ---- door spotlight (venture__spot pattern, replicated locally) ---- */
+  var doors = Array.prototype.slice.call(document.querySelectorAll('.tv-door'));
+  if (fine && !reduce) {
+    doors.forEach(function (door) {
+      door.addEventListener('mousemove', function (e) {
+        var r = door.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        door.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100).toFixed(2) + '%');
+        door.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100).toFixed(2) + '%');
+      });
+    });
+  }
+
+  /* ---- spine thread + ghost drift ---- */
+  var stack = document.querySelector('.fb-stack');
+  var spineEl = stack ? stack.querySelector('.tv-spine') : null;
+  var fill = spineEl ? spineEl.querySelector('.tv-spine__fill') : null;
+  var nodes = spineEl ? Array.prototype.slice.call(spineEl.querySelectorAll('.tv-spine__node')) : [];
+  var ghosts = Array.prototype.slice.call(document.querySelectorAll('.tv-ghost-host'))
+    .map(function (h) { return { h: h, g: h.querySelector('.tv-ghost') }; })
+    .filter(function (o) { return o.g; });
+
+  var nodeTops = [];
+  function layout() {
+    if (!stack || !spineEl) return;
+    nodeTops = [];
+    var panels = Array.prototype.slice.call(stack.querySelectorAll('.tv-door'));
+    panels.forEach(function (p, i) {
+      var t = p.offsetTop + p.offsetHeight / 2;
+      nodeTops.push(t);
+      if (nodes[i]) nodes[i].style.top = t + 'px';
+    });
+  }
+
+  if (reduce) {
+    /* settle everything: thread fully drawn, every platform node lit */
+    layout();
+    if (fill) fill.style.setProperty('--tv-spine', '1');
+    nodes.forEach(function (n) { n.classList.add('lit'); });
+    window.addEventListener('resize', layout, { passive: true });
+    return;
+  }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+
+    /* the spine draws as the platform stack scrolls through view */
+    if (stack && fill) {
+      var r = stack.getBoundingClientRect();
+      if (r.height > 0) {
+        var p = Math.max(0, Math.min(1, (vh * 0.78 - r.top) / r.height));
+        fill.style.setProperty('--tv-spine', p.toFixed(4));
+        var drawn = p * r.height;
+        nodes.forEach(function (n, i) {
+          if (nodeTops[i] != null) n.classList.toggle('lit', drawn >= nodeTops[i]);
+        });
+      }
+    }
+
+    /* ghost type drift */
+    ghosts.forEach(function (o) {
+      var gr = o.h.getBoundingClientRect();
+      var gp = Math.max(0, Math.min(1, (vh - gr.top) / (vh + gr.height)));
+      o.g.style.setProperty('--tv-ghost-y', ((gp - 0.5) * 52).toFixed(2) + 'px');
+    });
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+
+  if ((stack && fill) || ghosts.length) {
+    layout();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function () { layout(); onScroll(); }, { passive: true });
+    window.addEventListener('load', function () { layout(); onScroll(); }, { passive: true });
+    update();
+  }
+})();
+</script>
+
+<script src="cookie-consent.js"></script>
+</body>
+</html>

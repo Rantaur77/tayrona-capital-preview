@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona Capital. Principles</title>
+<meta name="description" content="Principles That Predate the Portfolio. The convictions every maison, investment, and partnership at Tayrona Capital is measured against." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<style>
+  :root { --vellum: #EDE7DA; }
+  .footer__col li a { color: #EDE7DA; }
+
+  /* ---- Hero ---- */
+  .prin-hero {
+    position: relative;
+    min-height: 100svh;
+    border-bottom: 1px solid var(--line-gold);
+  }
+  .prin-hero__slot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .prin-hero__slot::part(frame) { border-radius: 0; background: #0b0907; }
+  .prin-hero__slot::part(image) { filter: saturate(0.6) brightness(0.64) contrast(1.05); }
+  .prin-hero .hero__grade {
+    background:
+      linear-gradient(90deg, rgba(6,8,12,0.64) 0%, rgba(6,8,12,0.18) 38%, transparent 62%),
+      linear-gradient(180deg, rgba(6,6,8,0.32) 0%, transparent 30%, rgba(6,6,8,0.5) 82%, rgba(6,6,8,0.82) 100%);
+  }
+  .prin-hero .hero__inner { max-width: var(--maxw); }
+  .prin-hero__title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2.6rem, 5.6vw, 5.1rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--vellum);
+    max-width: 17ch;
+    margin: 1.4rem 0 0;
+  }
+  .prin-hero__lede {
+    margin: 1.8rem 0 0;
+    max-width: 52ch;
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: clamp(1.08rem, 1.45vw, 1.34rem);
+    line-height: 1.7;
+    color: rgba(237, 231, 218, 0.84);
+  }
+
+  /* ---- Philosophy bridge ---- */
+  .prin-philosophy {
+    padding-block: clamp(5rem, 13vh, 11rem);
+    text-align: center;
+  }
+  .prin-philosophy__statement {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(1.55rem, 2.7vw, 2.5rem);
+    line-height: 1.42;
+    letter-spacing: -0.012em;
+    color: var(--vellum);
+    margin: 0 auto;
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+  .prin-philosophy__statement em { font-style: italic; color: var(--gold-soft); }
+  .prin-philosophy__statement .ital { font-style: italic; color: inherit; }
+
+  /* ---- The four principles ---- */
+  .prin-list { position: relative; }
+  .principle {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.7fr);
+    gap: clamp(1.6rem, 6vw, 7rem);
+    padding-block: clamp(4.5rem, 10vh, 8.5rem);
+    border-top: 1px solid var(--line-gold);
+  }
+  .principle__rail {
+    position: relative;
+  }
+  .principle__eyebrow {
+    display: inline-block;
+    max-width: none;
+  }
+  .principle__title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.07;
+    letter-spacing: -0.02em;
+    color: var(--vellum);
+    margin: 0;
+    max-width: 16ch;
+  }
+  .principle__body {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(1.02rem, 1.2vw, 1.2rem);
+    line-height: 1.8;
+    color: var(--text);
+    max-width: 54ch;
+    margin: 1.7rem 0 0;
+    text-wrap: pretty;
+  }
+  .principle__closer {
+    position: relative;
+    margin: 2.2rem 0 0;
+    padding-top: 1.9rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.3rem, 1.85vw, 1.7rem);
+    line-height: 1.45;
+    color: var(--gold-soft);
+    max-width: none;
+  }
+  .principle__closer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: clamp(2.75rem, 4vw, 3.75rem);
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+
+  /* ---- Closing statement band ---- */
+  .prin-close {
+    text-align: center;
+    padding-block: clamp(6rem, 16vh, 13rem);
+    border-top: 1px solid var(--line-gold);
+    background: var(--bg-blue);
+  }
+  .prin-close__logo {
+    width: 208px;
+    height: auto;
+    min-height: 87px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto clamp(2.4rem, 4vh, 3.4rem);
+    opacity: 0.95;
+  }
+  .prin-close__line {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(2rem, 4.6vw, 4rem);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--gold-soft);
+    margin: 0 auto;
+    max-width: none;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 820px) {
+    .principle { grid-template-columns: 1fr; gap: clamp(1.2rem, 4vh, 2rem); }
+    .principle__title { max-width: none; }
+    .principle__rail { margin-bottom: 0.4rem; }
+  }
+
+  /* ==========================================================
+     AWARD LAYER — shared Group-page system (local to this page)
+     Masked line-rises, divider light-sweeps, roman indexes,
+     oversized ghost numerals. No JS, no layer.
+     ========================================================== */
+
+  /* descender-safe mask for line-rises */
+  .g-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+  /* hero: slow Ken Burns push on the photo slot */
+  .prin-hero__slot {
+    will-change: transform;
+    transform-origin: 50% 45%;
+    animation: gKenBurns 18s ease-in-out infinite alternate;
+  }
+  @keyframes gKenBurns {
+    from { transform: scale(1.03); }
+    to   { transform: scale(1.08); }
+  }
+
+  /* divider light-sweep: one pass of gold along the section's top hairline */
+  .g-sweep { position: relative; }
+  .g-sweep::after {
+    content: '';
+    position: absolute;
+    top: -1px; left: 0;
+    width: 34%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: translateX(-110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .g-sweep.swept::after { animation: gRuleSweep 1.9s var(--ease-out) forwards; }
+  @keyframes gRuleSweep {
+    0%   { transform: translateX(-110%); opacity: 0; }
+    12%  { opacity: 1; }
+    88%  { opacity: 1; }
+    100% { transform: translateX(360%); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .g-sweep.swept::after { animation: none !important; opacity: 0 !important; }
+  }
+
+  /* editorial index: roman numeral + hairline that lights on hover */
+  .g-index {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+  }
+  .g-index__num {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    color: var(--text-faint);
+    transition: color 0.6s var(--ease-out);
+  }
+  .g-index__line {
+    position: relative;
+    width: clamp(3rem, 4.5vw, 4.6rem);
+    height: 1px;
+    background: var(--line-soft);
+    overflow: hidden;
+  }
+  .g-index__line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: translateX(-110%);
+  }
+  .principle:hover .g-index__num { color: var(--gold); }
+  .principle:hover .g-index__line::after { animation: gIndexSweep 1.2s var(--ease-out) forwards; }
+  @keyframes gIndexSweep {
+    from { transform: translateX(-110%); }
+    to   { transform: translateX(110%); }
+  }
+
+  /* ghost typography: oversized stroke roman numeral behind each principle */
+  .principle { overflow: hidden; }
+  .principle__ghost {
+    position: absolute;
+    top: 50%;
+    right: clamp(0.5rem, 4vw, 4rem);
+    z-index: 0;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(12rem, 22vw, 26rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(246, 240, 228, 0.10);
+    transform: translateY(-50%) translateY(var(--gy, 0%));
+    will-change: transform;
+    pointer-events: none;
+    user-select: none;
+  }
+  .principle__rail, .principle__col { position: relative; z-index: 1; }
+  @media (max-width: 680px) {
+    .principle__ghost {
+      font-size: 8.5rem;
+      -webkit-text-stroke: 1px rgba(246, 240, 228, 0.07);
+    }
+  }
+
+  /* ---- Footer (full six-column sitemap, matching History) ---- */
+  .footer__top {
+    grid-template-columns: 1.45fr 0.95fr 1fr 1.35fr 1.05fr 0.85fr;
+    gap: clamp(1.4rem, 2.2vw, 2.6rem);
+  }
+  .footer__logo-link { display: inline-block; margin-bottom: 1.4rem; }
+  .footer__logo {
+    width: 196px;
+    height: auto;
+    min-height: 82px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+  }
+  .footer__brand .footer__tag { margin: 0 0 0 4px; max-width: 192px; }
+  @media (max-width: 1180px) {
+    .footer__top { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    .footer__top { grid-template-columns: 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 460px) {
+    .footer__top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0b0907"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">P</text></svg>
+</template>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" data-screen-label="Navigation">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero prin-hero" data-screen-label="Principles Hero">
+    <div class="hero__media" aria-hidden="true">
+      <image-slot class="prin-hero__slot" id="principles-hero" shape="rect" fit="cover" src="assets/hero.jpg" placeholder="Origin landscape, misty Sierra Nevada range at first light"></image-slot>
+      <div class="hero__grade"></div>
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <span class="eyebrow reveal-line g-mask"><span>Our Principles</span></span>
+      <h1 class="prin-hero__title reveal-line g-mask" style="--d:130ms"><span>Principles That Predate the Portfolio</span></h1>
+      <p class="prin-hero__lede reveal" style="--d:300ms">Tayrona&rsquo;s holdings change. The convictions beneath them do not. These are the standards every maison, every investment, and every partnership is measured against.</p>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY BRIDGE -->
+  <section class="prin-philosophy" data-screen-label="Philosophy Statement">
+    <div class="container container--narrow">
+      <p class="prin-philosophy__statement reveal">Most groups are assembled to capture value. Tayrona is built to <span class="ital">create it.</span> What follows is not a statement of aspiration. It is the set of conditions under which we agree to work, the tests every decision is measured against, and the reason the Group is shaped the way it is.</p>
+    </div>
+  </section>
+
+  <!-- THE FOUR PRINCIPLES -->
+  <div class="prin-list">
+
+    <!-- PRINCIPLE I -->
+    <section class="container principle g-sweep" data-screen-label="Principle I">
+      <span class="principle__ghost" aria-hidden="true" data-ghost>I</span>
+      <div class="principle__rail">
+        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">I</span><span class="g-index__line"></span></span>
+        <span class="eyebrow principle__eyebrow reveal-line g-mask" style="--d:60ms"><span>Vertical Integration at Origin</span></span>
+      </div>
+      <div class="principle__col">
+        <h2 class="principle__title reveal-line g-mask" style="--d:80ms"><span>We Begin at the Source</span></h2>
+        <p class="principle__body reveal" style="--d:140ms">Most luxury is assembled from chains it does not own. We work the other way. Tayrona begins where value begins, at the origin of the material, and carries it through every stage to the finished object. The land, the craft, and the standard remain inside the house. Nothing essential is left to a supplier&rsquo;s discretion, because nothing essential should be left to chance.</p>
+        <p class="principle__closer reveal-line g-mask" style="--d:220ms"><span>We do not source value. We hold it from the ground.</span></p>
+      </div>
+    </section>
+
+    <!-- PRINCIPLE II -->
+    <section class="container principle g-sweep" data-screen-label="Principle II">
+      <span class="principle__ghost" aria-hidden="true" data-ghost>II</span>
+      <div class="principle__rail">
+        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">II</span><span class="g-index__line"></span></span>
+        <span class="eyebrow principle__eyebrow reveal-line g-mask" style="--d:60ms"><span>Long-Horizon
+Value Creation</span></span>
+      </div>
+      <div class="principle__col">
+        <h2 class="principle__title reveal-line g-mask" style="--d:80ms"><span>We Measure in Generations</span></h2>
+        <p class="principle__body reveal" style="--d:140ms">Markets reward the quarter. We answer to the decade and the heir. Every holding is built to strengthen across generations, not to be sold at the peak of a cycle. We accept slower gains for deeper foundations, and we decline opportunities that would cost the next generation more than they pay us now. Patience is not passivity. It is the discipline of building something that does not need us to survive it.</p>
+        <p class="principle__closer reveal-line g-mask" style="--d:220ms"><span>We do not time the market. We outlast it.</span></p>
+      </div>
+    </section>
+
+    <!-- PRINCIPLE III -->
+    <section class="container principle g-sweep" data-screen-label="Principle III">
+      <span class="principle__ghost" aria-hidden="true" data-ghost>III</span>
+      <div class="principle__rail">
+        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">III</span><span class="g-index__line"></span></span>
+        <span class="eyebrow principle__eyebrow reveal-line g-mask" style="--d:60ms"><span>Cultural Preservation</span></span>
+      </div>
+      <div class="principle__col">
+        <h2 class="principle__title reveal-line g-mask" style="--d:80ms"><span>We Protect What We Touch</span></h2>
+        <p class="principle__body reveal" style="--d:140ms">Craft is inherited, not invented overnight, and it is easily lost. Where Tayrona operates, it works to keep the knowledge, the makers, and the place intact rather than draw them down. A maison is only as enduring as the culture that feeds it. We treat that culture as capital, the kind that cannot be repurchased once it is gone.</p>
+        <p class="principle__closer reveal-line g-mask" style="--d:220ms"><span>We do not consume heritage. We carry it forward.</span></p>
+      </div>
+    </section>
+
+    <!-- PRINCIPLE IV -->
+    <section class="container principle g-sweep" data-screen-label="Principle IV">
+      <span class="principle__ghost" aria-hidden="true" data-ghost>IV</span>
+      <div class="principle__rail">
+        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">IV</span><span class="g-index__line"></span></span>
+        <span class="eyebrow principle__eyebrow reveal-line g-mask" style="--d:60ms"><span>Sovereign Partnership</span></span>
+      </div>
+      <div class="principle__col">
+        <h2 class="principle__title reveal-line g-mask" style="--d:80ms"><span>We Build With Nations</span></h2>
+        <p class="principle__body reveal" style="--d:140ms">Through Global Finance &amp; Development, Tayrona stands beside governments on the work that outlasts administrations: infrastructure, hospitals, schools, and energy. We do not arrive to take a concession and leave. We commit to the long horizon a nation is held to, sharing its risk and its patience. A partner is judged by what remains after the financing closes.</p>
+        <p class="principle__closer reveal-line g-mask" style="--d:220ms"><span>We do not lend to a nation. We invest in it.</span></p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CLOSING STATEMENT -->
+  <section class="prin-close g-sweep" data-screen-label="Closing Statement">
+    <div class="container">
+      <span class="home-close__eyebrow reveal">Architects of Prosperity</span>
+      <img class="prin-close__logo reveal" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" style="--d:80ms" />
+      <p class="prin-close__line" style="font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.5; letter-spacing: 0; color: var(--gold-soft);"><span class="reveal-line g-mask" style="--d:160ms"><span>Building Nations.</span></span><span class="reveal-line g-mask" style="--d:300ms"><span>Creating Prosperity.</span></span><span class="reveal-line g-mask" style="--d:440ms"><span>Shaping Generations.</span></span></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp;<br>Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+      <div class="footer__follow">
+        <p class="footer__social-title">Follow Us</p>
+        <div class="footer__social" aria-label="Tayrona Capital on social media">
+          <a href="https://www.instagram.com/tayronacapitalfinancialgroup/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.35" cy="6.65" r="1.15" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://www.linkedin.com/company/tayronacapital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg></a>
+          <a href="https://www.facebook.com/TayronaCapitalFinancialGroup/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 20.9v-8.2h2.75l.41-3.19H13.6V7.47c0-.92.26-1.55 1.58-1.55h1.69V3.06c-.29-.04-1.3-.12-2.46-.12-2.44 0-4.11 1.49-4.11 4.22v2.35H7.54v3.19h2.76v8.2h3.3z"></path></svg></a>
+          <a href="https://www.youtube.com/channel/UCd4LK5zlcS7yXamMMq5q66g" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.28 5 12 5 12 5s-6.28 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.72 19 12 19 12 19s6.28 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.6 12 10 15.2z"></path></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+
+<script src="cookie-consent.js"></script>
+<script>
+/* Principles — award layer: divider light-sweeps + ghost numeral drift */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* one gold light pass along each section hairline on enter */
+  var sweeps = Array.prototype.slice.call(document.querySelectorAll('.g-sweep'));
+  if (sweeps.length && !reduce) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('swept'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      sweeps.forEach(function (s) { io.observe(s); });
+    } else {
+      sweeps.forEach(function (s) { s.classList.add('swept'); });
+    }
+  }
+
+  /* ghost numerals drift a few percent slower than the copy */
+  var ghosts = Array.prototype.slice.call(document.querySelectorAll('[data-ghost]'));
+  if (ghosts.length && !reduce) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      ghosts.forEach(function (g) {
+        var host = g.parentElement;
+        if (!host) return;
+        var r = host.getBoundingClientRect();
+        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+        g.style.setProperty('--gy', ((0.5 - p) * 16).toFixed(2) + '%');
+      });
+    };
+    var onScroll = function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+})();
+</script>
+</body>
+</html>
