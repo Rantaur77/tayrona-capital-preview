@@ -753,6 +753,19 @@
     });
   })();
 
+  /* ---- origin ghost bleed: drifts diagonally, bottom-left up to the right ---- */
+  (function originBleed() {
+    var bleed = document.querySelector('.q-origin__bleed');
+    if (!bleed) return;
+    gsap.fromTo(bleed,
+      { xPercent: -9, yPercent: 11 },
+      {
+        xPercent: 9, yPercent: -11, ease: 'none',
+        scrollTrigger: { trigger: '.q-origin', start: 'top bottom', end: 'bottom top', scrub: true }
+      }
+    );
+  })();
+
   /* ---- lapidary reel arrives like a plate ---- */
   (function reelEnter() {
     var vp = document.querySelector('.q-reel__viewport');

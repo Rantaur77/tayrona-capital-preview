@@ -402,14 +402,15 @@ body { background-color: var(--bg); color: var(--text); }
 .q-origin .q-split__media { height: auto; min-height: clamp(360px, 52vh, 560px); }
 .q-origin .q-split__text { max-width: 50ch; }
 /* Origin: faded crystal bleeding from the left of the emerald backing */
-.q-origin { position: relative; }
+.q-origin { position: relative; overflow: hidden; }
 .q-origin__bleed {
-  position: absolute; top: 0; left: 0; z-index: 0;
-  width: min(58%, 940px); height: 100%;
+  position: absolute; top: -12%; left: -8%; z-index: 0;
+  width: min(64%, 1040px); height: 124%;
   background: url('assets/qvinto-origin-bleed.png') left top / cover no-repeat;
   opacity: 0.5;
   mix-blend-mode: luminosity;
   pointer-events: none;
+  will-change: transform;
 }
 .q-origin .container { position: relative; z-index: 1; }
 .q-split__title .nowrap { white-space: nowrap; }
