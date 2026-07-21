@@ -93,9 +93,7 @@
   </section>
 
   <!-- ===================== THE MAISON (positioning) ===================== -->
-  <section class="section q-section q-position c-molten" data-screen-label="The Maison">
-    <div class="c-molten__bg" aria-hidden="true"></div>
-    <div class="c-molten__veil" aria-hidden="true"></div>
+  <section class="section q-section q-position" data-screen-label="The Maison">
     <div class="container q-position__inner">
       <span class="q-eyebrow q-position__eyebrow reveal">The Maison</span>
       <h2 class="q-position__title reveal" style="--d:80ms">Owned by Origin</h2>
@@ -154,7 +152,6 @@
       </div>
       <div class="q-rooms">
         <div class="q-room reveal" data-screen-label="Room I, Tasting Lounge">
-          <div class="q-room__spot" aria-hidden="true"></div>
           <figure class="q-figure q-room__media" data-magnetic>
             <image-slot id="cacao-lounge" shape="rect" fit="cover" placeholder="Tasting lounge, low amber light, dark wood, single-origin chocolate service"></image-slot>
           </figure>
@@ -164,7 +161,6 @@
           </div>
         </div>
         <div class="q-room reveal" style="--d:120ms" data-screen-label="Room II, The Workshop">
-          <div class="q-room__spot" aria-hidden="true"></div>
           <figure class="q-figure q-room__media" data-magnetic>
             <image-slot id="cacao-workshop" shape="rect" fit="cover" placeholder="Chocolate workshop, marble bench, hands working nibs into bars"></image-slot>
           </figure>
@@ -174,7 +170,6 @@
           </div>
         </div>
         <div class="q-room reveal" style="--d:240ms" data-screen-label="Room III, The Laboratory">
-          <div class="q-room__spot" aria-hidden="true"></div>
           <figure class="q-figure q-room__media" data-magnetic>
             <image-slot id="cacao-lab" shape="rect" fit="cover" placeholder="Flavour laboratory, roasting and grinding vessels, quiet precise room"></image-slot>
           </figure>
@@ -208,7 +203,6 @@ the pod.</h2>
 
   <!-- ===================== ROUTE OF CACAO ===================== -->
   <section class="section q-route" data-screen-label="Route of Cacao">
-    <div class="q-route__thread" aria-hidden="true"><span class="q-route__thread-fill"></span></div>
     <div class="container q-route__inner">
       <span class="q-eyebrow q-route__eyebrow reveal">Route of Cacao</span>
       <h2 class="q-route__title reveal" style="--d:80ms">Stay Where It Grows.</h2>
@@ -223,11 +217,7 @@ the pod.</h2>
     <div class="container">
       <span class="q-eyebrow q-eyebrow--plain q-legacy__eyebrow reveal">From soil to bar</span>
       <img class="q-legacy__logo reveal" src="assets/TC_VELLUM.png" alt="Tayrona Capital" style="--d:100ms" />
-      <p class="q-legacy__line">
-        <span class="reveal-line" style="--d:180ms"><span>We secure the rare.</span></span>
-        <span class="reveal-line" style="--d:360ms"><span>We honour the making.</span></span>
-        <span class="reveal-line" style="--d:540ms"><span>We answer for it.</span></span>
-      </p>
+      <p class="q-legacy__line reveal" style="--d:180ms">We secure the rare.<br />We honour the making.<br />We answer for it.</p>
     </div>
   </section>
 
@@ -324,57 +314,6 @@ the pod.</h2>
 <script src="image-slot.js"></script>
 <script src="homepage.js"></script>
 <script src="Qvinto.js"></script>
-<script>
-/* Tayrona Cacao — molten drift behind the Maison statement, cursor-tracked
-   room spotlights, and the Route of Cacao thread that draws on scroll. */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---- Room spotlight: soft pod-light that follows the cursor ---- */
-  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
-    var rooms = document.querySelectorAll('.q-room');
-    Array.prototype.forEach.call(rooms, function (room) {
-      room.addEventListener('mousemove', function (e) {
-        var r = room.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        room.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100).toFixed(2) + '%');
-        room.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100).toFixed(2) + '%');
-      });
-    });
-  }
-
-  if (reduce) return;
-
-  /* ---- Scroll-linked layers: molten drift + route thread ---- */
-  var molten = document.querySelector('.c-molten .c-molten__bg');
-  var route = document.querySelector('.q-route');
-  var thread = document.querySelector('.q-route__thread-fill');
-  if (!molten && !(route && thread)) return;
-  if (thread) thread.style.transform = 'scaleY(0)';
-
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    if (molten) {
-      var host = molten.parentElement;
-      var r = host.getBoundingClientRect();
-      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
-      molten.style.transform = 'translate3d(0,' + ((p - 0.5) * 26).toFixed(3) + '%,0)';
-    }
-    if (route && thread) {
-      var rr = route.getBoundingClientRect();
-      var pp = Math.max(0, Math.min(1, (vh * 0.86 - rr.top) / (vh * 0.5)));
-      thread.style.transform = 'scaleY(' + pp.toFixed(4) + ')';
-    }
-  }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
-})();
-</script>
 
 <script src="cookie-consent.js"></script>
 </body>

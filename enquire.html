@@ -81,12 +81,10 @@
   <section class="enq-intro" data-screen-label="Enquire Intro">
     <div class="container enq-intro__inner">
       <span class="q-eyebrow enq-intro__eyebrow reveal">Enquire</span>
-      <h1 class="enq-intro__title reveal-line" style="--d:90ms"><span>Discreet Contact</span></h1>
-      <p class="enq-intro__lede reveal" style="--d:260ms">Indicate the part of the Group you wish to reach and the nature of your enquiry. Each is routed to the team that answers for it. Additional materials may be shared upon qualification.</p>
+      <h1 class="enq-intro__title reveal" style="--d:80ms">Discreet Contact</h1>
+      <p class="enq-intro__lede reveal" style="--d:180ms">Indicate the part of the Group you wish to reach and the nature of your enquiry. Each is routed to the team that answers for it. Additional materials may be shared upon qualification.</p>
     </div>
   </section>
-
-  <div class="enq-divider" aria-hidden="true"></div>
 
   <!-- ===================== ENQUIRE ===================== -->
   <section class="section enq" data-screen-label="Enquiry Form">
@@ -113,7 +111,7 @@
       <form class="enq-form" id="enq-form" novalidate>
 
         <!-- STEP 01 — AREA OF INTEREST -->
-        <div class="enq-step reveal" style="--d:140ms">
+        <div class="enq-step">
           <div class="enq-step__head">
             <span class="enq-step__num">01</span>
             <h2 class="enq-step__title">Area of Interest</h2>
@@ -144,7 +142,7 @@
         </div>
 
         <!-- STEP 02 — NATURE OF ENQUIRY -->
-        <div class="enq-step reveal" style="--d:260ms">
+        <div class="enq-step">
           <div class="enq-step__head">
             <span class="enq-step__num">02</span>
             <h2 class="enq-step__title">Nature of Enquiry <span class="req">*</span></h2>
@@ -176,7 +174,7 @@
         </div>
 
         <!-- STEP 03 — YOUR DETAILS -->
-        <div class="enq-step reveal" style="--d:380ms">
+        <div class="enq-step">
           <div class="enq-step__head">
             <span class="enq-step__num">03</span>
             <h2 class="enq-step__title">Your Details</h2>
@@ -361,28 +359,5 @@
 <script src="enquire.js"></script>
 
 <script src="cookie-consent.js"></script>
-
-<script>
-/* Enquire award layer: divider light-sweep on enter (once). */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dividers = Array.prototype.slice.call(document.querySelectorAll('.enq-divider'));
-  if (!dividers.length || reduce) return;
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('swept');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.6 });
-    dividers.forEach(function (d) { io.observe(d); });
-  } else {
-    dividers.forEach(function (d) { d.classList.add('swept'); });
-  }
-})();
-</script>
 </body>
 </html>

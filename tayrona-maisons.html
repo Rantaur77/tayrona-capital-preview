@@ -95,203 +95,6 @@
       background: linear-gradient(180deg, rgba(11,9,7,0.28) 0%, rgba(11,9,7,0.55) 52%, rgba(11,9,7,0.90) 100%);
     }
   }
-
-  /* ===== Hero cinema — settle-in on the scene, tuned scrim, masked title ===== */
-  html.js .vhero__scene {
-    transform-origin: 50% 42%;
-    animation: mHeroSettle 7s var(--ease-out) both;
-  }
-  @keyframes mHeroSettle {
-    from { transform: scale(1.045); }
-    to   { transform: scale(1); }
-  }
-  .vhero__scrim {
-    background:
-      linear-gradient(to top,
-        rgba(6,7,6,0.97) 0%,
-        rgba(6,7,6,0.76) 14%,
-        rgba(6,7,6,0.28) 34%,
-        rgba(6,7,6,0.02) 54%,
-        transparent 72%),
-      linear-gradient(to bottom, rgba(6,7,6,0.42) 0%, transparent 16%);
-  }
-  .vhero__title .reveal-line {
-    padding-bottom: 0.12em;
-    margin-bottom: -0.12em;
-    --rev: 1900ms;
-  }
-
-  /* ===== House Index — the gallery of doors =====
-     Five maison names as large serif lines. On fine pointers, hovering a name
-     crossfades the section into that house's colour world and slides its
-     preview image into an offset gold-hairline frame. On touch / narrow
-     viewports it degrades to a clean typographic index. */
-  .m-index {
-    position: relative;
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    isolation: isolate;
-    background: var(--v-bg);
-    border-top: 1px solid var(--line-soft);
-    padding-block: clamp(5rem, 10vh, 8rem);
-  }
-  .m-index__washes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-  .m-index__wash {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 1.1s var(--ease-out);
-  }
-  .m-index__wash.is-active { opacity: 1; }
-  .m-index__wash--qvinto {
-    background:
-      radial-gradient(110% 90% at 24% 40%, rgba(29,97,73,0.44) 0%, rgba(29,97,73,0.10) 46%, transparent 72%),
-      radial-gradient(70% 60% at 82% 72%, rgba(29,97,73,0.20) 0%, transparent 68%);
-  }
-  .m-index__wash--ameria {
-    background:
-      radial-gradient(110% 90% at 24% 40%, rgba(138,113,80,0.42) 0%, rgba(138,113,80,0.10) 46%, transparent 72%),
-      radial-gradient(70% 60% at 82% 72%, rgba(138,113,80,0.18) 0%, transparent 68%);
-  }
-  .m-index__wash--cacao {
-    background:
-      radial-gradient(110% 90% at 24% 40%, rgba(111,71,39,0.46) 0%, rgba(111,71,39,0.11) 46%, transparent 72%),
-      radial-gradient(70% 60% at 82% 72%, rgba(111,71,39,0.20) 0%, transparent 68%);
-  }
-  .m-index__wash--rudis {
-    background:
-      radial-gradient(110% 90% at 24% 40%, rgba(84,95,108,0.46) 0%, rgba(84,95,108,0.11) 46%, transparent 72%),
-      radial-gradient(70% 60% at 82% 72%, rgba(84,95,108,0.20) 0%, transparent 68%);
-  }
-  .m-index__wash--sagana {
-    background:
-      radial-gradient(110% 90% at 24% 40%, rgba(13,110,81,0.42) 0%, rgba(13,110,81,0.10) 46%, transparent 72%),
-      radial-gradient(70% 60% at 82% 72%, rgba(13,110,81,0.18) 0%, transparent 68%);
-  }
-  .m-index__stage {
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    right: clamp(2rem, 8vw, 9rem);
-    transform: translateY(-50%);
-    width: clamp(280px, 26vw, 420px);
-    aspect-ratio: 3 / 4;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.9s var(--ease-out);
-  }
-  .m-index[data-active] .m-index__stage { opacity: 1; }
-  .m-index__stage::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    transform: translate(16px, 16px);
-    border: 1px solid rgba(188, 165, 109, 0.34);
-    pointer-events: none;
-  }
-  .m-index__plate {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    background: #0a0d0c;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.55);
-  }
-  .m-index__img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transform: translateY(4%) scale(1.06);
-    transition: opacity 0.85s var(--ease-out), transform 1.4s var(--ease-out);
-  }
-  .m-index__img.is-active { opacity: 1; transform: translateY(0) scale(1); }
-  .m-index__inner {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: var(--maxw);
-    margin-inline: auto;
-    padding-inline: var(--margin);
-  }
-  .m-index__list { list-style: none; margin: 0; padding: 0; }
-  .m-index__item + .m-index__item { border-top: 1px solid var(--line-soft); }
-  .m-index__link {
-    position: relative;
-    display: flex;
-    align-items: baseline;
-    gap: clamp(1.1rem, 2.4vw, 2.2rem);
-    padding: clamp(1.1rem, 2.6vh, 1.9rem) 0;
-    transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-out);
-  }
-  .m-index__num {
-    font-family: var(--mono);
-    font-size: clamp(0.6rem, 0.72vw, 0.72rem);
-    letter-spacing: 0.3em;
-    color: var(--gold);
-    min-width: 2.4em;
-  }
-  .m-index__name {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(2.4rem, 5.8vw, 5.4rem);
-    line-height: 1.02;
-    letter-spacing: -0.015em;
-    color: var(--vellum);
-  }
-  .m-index__desc {
-    margin-left: auto;
-    font-family: var(--mono);
-    font-size: clamp(0.56rem, 0.68vw, 0.68rem);
-    letter-spacing: 0.26em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    text-align: right;
-    max-width: 15ch;
-    transition: color 0.6s ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .m-index[data-active] .m-index__link { opacity: 0.26; }
-    .m-index[data-active] .m-index__link.is-active { opacity: 1; transform: translateX(0.6rem); }
-    .m-index__link.is-active .m-index__desc { color: var(--gold-soft); }
-  }
-  @media (min-width: 981px) {
-    .m-index__list { width: 56%; }
-  }
-  @media (max-width: 980px), (hover: none), (pointer: coarse) {
-    .m-index__stage { display: none; }
-  }
-  @media (max-width: 980px) {
-    .m-index { min-height: 0; }
-  }
-
-  /* ===== Ghost numeral behind The Standard — five houses, one V ===== */
-  .m-ghost {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -52%);
-    z-index: 0;
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(18rem, 38vw, 32rem);
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(246, 240, 228, 0.06);
-    pointer-events: none;
-    user-select: none;
-  }
-  #standard .container { position: relative; z-index: 1; }
-
-  /* ===== Masked line-rise close ===== */
-  .v-legacy__line .reveal-line {
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
-    --rev: 2100ms;
-  }
 </style>
 </head>
 <body class="v-maisons">
@@ -370,10 +173,7 @@
 
     <div class="vhero__inner">
       <span class="v-eyebrow vhero__eyebrow reveal">Tayrona Maisons</span>
-      <h1 class="vhero__title">
-        <span class="reveal-line" style="--d:140ms"><span>Where the rare</span></span>
-        <span class="reveal-line" style="--d:320ms"><span>meets the world.</span></span>
-      </h1>
+      <h1 class="vhero__title reveal" style="--d:120ms">Where the rare meets the world.</h1>
     </div>
 
   </section>
@@ -399,77 +199,18 @@
     </div>
   </section>
 
-  <!-- ===================== HOUSE INDEX (gallery of doors) ===================== -->
-  <section class="m-index" id="house-index" data-screen-label="House Index" aria-label="The five Maisons">
-    <div class="m-index__washes" aria-hidden="true">
-      <div class="m-index__wash m-index__wash--qvinto" data-house="qvinto"></div>
-      <div class="m-index__wash m-index__wash--ameria" data-house="ameria"></div>
-      <div class="m-index__wash m-index__wash--cacao" data-house="cacao"></div>
-      <div class="m-index__wash m-index__wash--rudis" data-house="rudis"></div>
-      <div class="m-index__wash m-index__wash--sagana" data-house="sagana"></div>
-    </div>
-    <div class="m-index__stage" aria-hidden="true">
-      <div class="m-index__plate">
-        <img class="m-index__img" data-house="qvinto" src="assets/qvinto-hero.jpg" alt="" loading="lazy" decoding="async" />
-        <img class="m-index__img" data-house="ameria" src="assets/ameria-hero-v2.jpg" alt="" loading="lazy" decoding="async" />
-        <img class="m-index__img" data-house="cacao" src="assets/cacao-hero.jpg" alt="" loading="lazy" decoding="async" />
-        <img class="m-index__img" data-house="rudis" src="assets/rudis-hero-v3.jpg" alt="" loading="lazy" decoding="async" />
-        <img class="m-index__img" data-house="sagana" src="assets/sagana-hero.jpg" alt="" loading="lazy" decoding="async" />
-      </div>
-    </div>
-    <div class="m-index__inner">
-      <ol class="m-index__list">
-        <li class="m-index__item reveal">
-          <a class="m-index__link" href="qvinto.html" data-house="qvinto">
-            <span class="m-index__num" aria-hidden="true">I</span>
-            <span class="m-index__name">Qvinto</span>
-            <span class="m-index__desc">High Jewellery Maison</span>
-          </a>
-        </li>
-        <li class="m-index__item reveal" style="--d:90ms">
-          <a class="m-index__link" href="ameria-riva.html" data-house="ameria">
-            <span class="m-index__num" aria-hidden="true">II</span>
-            <span class="m-index__name">Ameria Riva</span>
-            <span class="m-index__desc">Haute Textile Maison</span>
-          </a>
-        </li>
-        <li class="m-index__item reveal" style="--d:180ms">
-          <a class="m-index__link" href="tayrona-cacao.html" data-house="cacao">
-            <span class="m-index__num" aria-hidden="true">III</span>
-            <span class="m-index__name">Tayrona Cacao</span>
-            <span class="m-index__desc">Cacao Maison</span>
-          </a>
-        </li>
-        <li class="m-index__item reveal" style="--d:270ms">
-          <a class="m-index__link" href="rudis-sylva.html" data-house="rudis">
-            <span class="m-index__num" aria-hidden="true">IV</span>
-            <span class="m-index__name">Rudis Sylva</span>
-            <span class="m-index__desc">Haute Horlogerie Maison</span>
-          </a>
-        </li>
-        <li class="m-index__item reveal" style="--d:360ms">
-          <a class="m-index__link" href="sagana.html" data-house="sagana">
-            <span class="m-index__num" aria-hidden="true">V</span>
-            <span class="m-index__name">Sagana</span>
-            <span class="m-index__desc">Ultra-Luxury Hospitality Maison</span>
-          </a>
-        </li>
-      </ol>
-    </div>
-  </section>
-
   <div class="fb-stack">
 
     <section class="fb-maison" data-screen-label="Qvinto">
       <div class="fb-maison__bg" style="background-image:url('https://loremflickr.com/1920/1200/jewellery?lock=11')"></div>
       <div class="fb-maison__scrim" aria-hidden="true"></div>
       <div class="fb-maison__content">
-        <div class="fb-maison__inner">
-          <span class="maison__descriptor reveal">High Jewellery Maison</span>
-          <span class="fb-tick reveal" aria-hidden="true" style="--d:80ms"></span>
-          <h2 class="fb-maison__name reveal" style="--d:140ms">Qvinto</h2>
-          <p class="fb-maison__body reveal" style="--d:220ms">Colombian emeralds, secured at the mountain and carried through creation. Every stone traceable to the source it came from. The house also draws on responsibly sourced gemstones and precious metals from across the Group&rsquo;s origin network. Provenance documented. Craftsmanship uncompromised.</p>
-          <a class="text-link reveal" href="qvinto.html" style="--d:300ms; margin-top: 1.8rem; display: inline-flex;">EXPLORE QVINTO&nbsp; <span class="arrow">&rarr;</span></a>
+        <div class="fb-maison__inner reveal">
+          <span class="maison__descriptor">High Jewellery Maison</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-maison__name">Qvinto</h2>
+          <p class="fb-maison__body">Colombian emeralds, secured at the mountain and carried through creation. Every stone traceable to the source it came from. The house also draws on responsibly sourced gemstones and precious metals from across the Group&rsquo;s origin network. Provenance documented. Craftsmanship uncompromised.</p>
+          <a class="text-link" href="qvinto.html" style="margin-top: 1.8rem; display: inline-flex;">EXPLORE QVINTO&nbsp; <span class="arrow">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -478,12 +219,12 @@
       <div class="fb-maison__bg" style="background-image:url('https://loremflickr.com/1920/1200/knitwear?lock=29')"></div>
       <div class="fb-maison__scrim" aria-hidden="true"></div>
       <div class="fb-maison__content">
-        <div class="fb-maison__inner">
-          <span class="maison__descriptor reveal">Haute Textile Maison</span>
-          <span class="fb-tick reveal" aria-hidden="true" style="--d:80ms"></span>
-          <h2 class="fb-maison__name reveal" style="--d:140ms">Ameria Riva</h2>
-          <p class="fb-maison__body reveal" style="--d:220ms">The rarest fibres of the Peruvian Andes, vicu&ntilde;a, guanaco, alpaca, and llama, secured at the source through conservation-minded partnership and transformed into garments of exceptional refinement, complemented by fine Colombian leather. Heritage at the hand. A house in the lineage of the world&rsquo;s great couturiers.</p>
-          <a class="text-link reveal" href="ameria-riva.html" style="--d:300ms; margin-top: 1.8rem; display: inline-flex;">EXPLORE AMERIA RIVA&nbsp; <span class="arrow">&rarr;</span></a>
+        <div class="fb-maison__inner reveal">
+          <span class="maison__descriptor">Haute Textile Maison</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-maison__name">Ameria Riva</h2>
+          <p class="fb-maison__body">The rarest fibres of the Peruvian Andes, vicu&ntilde;a, guanaco, alpaca, and llama, secured at the source through conservation-minded partnership and transformed into garments of exceptional refinement, complemented by fine Colombian leather. Heritage at the hand. A house in the lineage of the world&rsquo;s great couturiers.</p>
+          <a class="text-link" href="ameria-riva.html" style="margin-top: 1.8rem; display: inline-flex;">EXPLORE AMERIA RIVA&nbsp; <span class="arrow">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -492,12 +233,12 @@
       <div class="fb-maison__bg" style="background-image:url('https://loremflickr.com/1920/1200/chocolate?lock=33')"></div>
       <div class="fb-maison__scrim" aria-hidden="true"></div>
       <div class="fb-maison__content">
-        <div class="fb-maison__inner">
-          <span class="maison__descriptor reveal">Cacao Maison</span>
-          <span class="fb-tick reveal" aria-hidden="true" style="--d:80ms"></span>
-          <h2 class="fb-maison__name reveal" style="--d:140ms">Tayrona Cacao</h2>
-          <p class="fb-maison__body reveal" style="--d:220ms">Single-origin Ecuadorian cacao, controlled from our own plantations with full traceability and recognised sustainability certification. Conceived as the world&rsquo;s first ultra-luxury cacao maison: a house built around the bean, transformed without compromise into an experience of rare distinction.</p>
-          <a class="text-link reveal" href="tayrona-cacao.html" style="--d:300ms; margin-top: 1.8rem; display: inline-flex;">EXPLORE TAYRONA CACAO&nbsp; <span class="arrow">&rarr;</span></a>
+        <div class="fb-maison__inner reveal">
+          <span class="maison__descriptor">Cacao Maison</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-maison__name">Tayrona Cacao</h2>
+          <p class="fb-maison__body">Single-origin Ecuadorian cacao, controlled from our own plantations with full traceability and recognised sustainability certification. Conceived as the world&rsquo;s first ultra-luxury cacao maison: a house built around the bean, transformed without compromise into an experience of rare distinction.</p>
+          <a class="text-link" href="tayrona-cacao.html" style="margin-top: 1.8rem; display: inline-flex;">EXPLORE TAYRONA CACAO&nbsp; <span class="arrow">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -506,12 +247,12 @@
       <div class="fb-maison__bg" style="background-image:url('https://loremflickr.com/1920/1200/wristwatch?lock=46')"></div>
       <div class="fb-maison__scrim" aria-hidden="true"></div>
       <div class="fb-maison__content">
-        <div class="fb-maison__inner">
-          <span class="maison__descriptor reveal">Haute Horlogerie Maison</span>
-          <span class="fb-tick reveal" aria-hidden="true" style="--d:80ms"></span>
-          <h2 class="fb-maison__name reveal" style="--d:140ms">Rudis Sylva</h2>
-          <p class="fb-maison__body reveal" style="--d:220ms">Swiss haute horlogerie in the independent watchmaking tradition, home to the Harmonious Oscillator, an architectural breakthrough in mechanical timekeeping. Its dual-balance system corrects the effect of gravity in real time, where a classic tourbillon needs a full minute to compensate. Precision engineered. Deliberately limited. Built to outlast the hand that winds it.</p>
-          <a class="text-link reveal" href="rudis-sylva.html" style="--d:300ms; margin-top: 1.8rem; display: inline-flex;">EXPLORE RUDIS SYLVA&nbsp; <span class="arrow">&rarr;</span></a>
+        <div class="fb-maison__inner reveal">
+          <span class="maison__descriptor">Haute Horlogerie Maison</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-maison__name">Rudis Sylva</h2>
+          <p class="fb-maison__body">Swiss haute horlogerie in the independent watchmaking tradition, home to the Harmonious Oscillator, an architectural breakthrough in mechanical timekeeping. Its dual-balance system corrects the effect of gravity in real time, where a classic tourbillon needs a full minute to compensate. Precision engineered. Deliberately limited. Built to outlast the hand that winds it.</p>
+          <a class="text-link" href="rudis-sylva.html" style="margin-top: 1.8rem; display: inline-flex;">EXPLORE RUDIS SYLVA&nbsp; <span class="arrow">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -520,12 +261,12 @@
       <div class="fb-maison__bg" style="background-image:url('https://loremflickr.com/1920/1200/resort?lock=58')"></div>
       <div class="fb-maison__scrim" aria-hidden="true"></div>
       <div class="fb-maison__content">
-        <div class="fb-maison__inner">
-          <span class="maison__descriptor reveal">Ultra-Luxury Hospitality Maison</span>
-          <span class="fb-tick reveal" aria-hidden="true" style="--d:80ms"></span>
-          <h2 class="fb-maison__name reveal" style="--d:140ms">Sagana</h2>
-          <p class="fb-maison__body reveal" style="--d:220ms">A forthcoming collection of destinations defined by landscape, culture, and the art of genuine welcome. The Sagana concierge extends a single standard of service, conceived for those who value privacy above all.</p>
-          <a class="text-link reveal" href="sagana.html" style="--d:300ms; margin-top: 1.8rem; display: inline-flex;">EXPLORE SAGANA&nbsp; <span class="arrow">&rarr;</span></a>
+        <div class="fb-maison__inner reveal">
+          <span class="maison__descriptor">Ultra-Luxury Hospitality Maison</span>
+          <span class="fb-tick" aria-hidden="true"></span>
+          <h2 class="fb-maison__name">Sagana</h2>
+          <p class="fb-maison__body">A forthcoming collection of destinations defined by landscape, culture, and the art of genuine welcome. The Sagana concierge extends a single standard of service, conceived for those who value privacy above all.</p>
+          <a class="text-link" href="sagana.html" style="margin-top: 1.8rem; display: inline-flex;">EXPLORE SAGANA&nbsp; <span class="arrow">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -535,7 +276,6 @@
 
   <!-- ===================== THE STANDARD ===================== -->
   <section class="section v-section--accent" id="standard" data-screen-label="The Standard">
-    <span class="m-ghost" aria-hidden="true">V</span>
     <div class="container">
       <div class="v-position__inner" style="text-align:center;">
         <span class="v-eyebrow reveal" style="justify-content:center;">The Standard</span>
@@ -553,11 +293,7 @@
     <div class="container">
       <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">From origin to the world.</span>
       <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
-      <p class="v-legacy__line">
-        <span class="reveal-line" style="--d:160ms"><span>We secure the rare.</span></span>
-        <span class="reveal-line" style="--d:340ms"><span>We honour the making.</span></span>
-        <span class="reveal-line" style="--d:520ms"><span>We answer for it.</span></span>
-      </p>
+      <p class="v-legacy__line reveal" style="--d:160ms">We secure the rare.<br />We honour the making.<br />We answer for it.</p>
     </div>
   </section>
 
@@ -656,33 +392,5 @@
 <script src="ventures.js"></script>
 
 <script src="cookie-consent.js"></script>
-<script>
-/* House Index — hover crossfade into each maison's colour world (fine pointers only) */
-(function () {
-  'use strict';
-  var idx = document.querySelector('.m-index');
-  if (!idx) return;
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var links = Array.prototype.slice.call(idx.querySelectorAll('.m-index__link[data-house]'));
-  if (!links.length) return;
-  var washes = Array.prototype.slice.call(idx.querySelectorAll('.m-index__wash[data-house]'));
-  var imgs = Array.prototype.slice.call(idx.querySelectorAll('.m-index__img[data-house]'));
-  function setHouse(house) {
-    if (house) { idx.setAttribute('data-active', house); }
-    else { idx.removeAttribute('data-active'); }
-    function mark(el) { el.classList.toggle('is-active', !!house && el.getAttribute('data-house') === house); }
-    links.forEach(mark);
-    washes.forEach(mark);
-    imgs.forEach(mark);
-  }
-  links.forEach(function (link) {
-    var enter = function () { setHouse(link.getAttribute('data-house')); };
-    link.addEventListener('mouseenter', enter);
-    link.addEventListener('focus', enter);
-    link.addEventListener('blur', function () { setHouse(null); });
-  });
-  idx.addEventListener('mouseleave', function () { setHouse(null); });
-})();
-</script>
 </body>
 </html>

@@ -192,9 +192,9 @@ body { background-color: var(--bg); color: var(--text); }
   z-index: 2;
   pointer-events: none;
   background: radial-gradient(78% 66% at 0% 100%,
-    rgba(2, 8, 6, 0.88) 0%,
-    rgba(2, 8, 6, 0.52) 26%,
-    rgba(2, 8, 6, 0.18) 44%,
+    rgba(2, 8, 6, 0.94) 0%,
+    rgba(2, 8, 6, 0.6) 26%,
+    rgba(2, 8, 6, 0.22) 44%,
     transparent 62%);
 }
 .qhero__inner {
@@ -544,7 +544,7 @@ body { background-color: var(--bg); color: var(--text); }
   background:
     radial-gradient(120% 80% at 50% -10%, rgba(255, 230, 180, 0.06), transparent 60%),
     var(--bg-raise);
-  /* the drawn horizon line above replaces the static border */
+  border-top: 1px solid var(--line-soft);
 }
 .sg-values__head {
   text-align: center;
@@ -620,7 +620,7 @@ body { background-color: var(--bg); color: var(--text); }
    ========================================================================== */
 .sg-collections {
   background: var(--bg);
-  /* the drawn horizon line above replaces the static border */
+  border-top: 1px solid var(--line-soft);
 }
 .sg-collections__head {
   text-align: center;
@@ -715,7 +715,7 @@ body { background-color: var(--bg); color: var(--text); }
    ========================================================================== */
 .sg-privilege {
   position: relative;
-  /* the drawn horizon line above replaces the static border */
+  border-top: 1px solid var(--line-soft);
   background:
     radial-gradient(100% 120% at 100% 0%, rgba(32, 169, 138, 0.16), transparent 58%),
     var(--bg-raise);
@@ -896,100 +896,4 @@ body { background-color: var(--bg); color: var(--text); }
 
 @media (prefers-reduced-motion: reduce) {
   .q-divider.swept::after { animation: none !important; opacity: 0 !important; }
-}
-
-/* ==========================================================================
-   AWARD LAYER — SAGANA
-   Masked line-rises, the four ghost S initials of the Standard, hairline
-   sweeps on the Values, cursor-tracked glow on the Collections index, and
-   the horizon-line motif: a thin sand line that draws itself wide on entry.
-   All progressive enhancement: no JS, everything is visible.
-   ========================================================================== */
-
-/* ---- Masked line-rise (descender + italic-overhang room) ---- */
-.sg-mask {
-  padding-bottom: 0.16em;
-  margin-bottom: -0.16em;
-  padding-inline: 0.08em;
-  margin-inline: -0.08em;
-}
-.sg-mask--slow { --rev: 1800ms; }
-
-/* ---- The four S's: ghost serif initials behind the Standard ---- */
-.sg-pillar__ghost {
-  position: absolute;
-  top: -2rem;
-  left: 0.4rem;
-  z-index: 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(5.6rem, 8vw, 8.4rem);
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 230, 180, 0.13);
-  pointer-events: none;
-  user-select: none;
-}
-.sg-pillar > :not(.sg-pillar__ghost) { position: relative; z-index: 1; }
-
-/* ---- Values: the hairline above each value draws itself on reveal ---- */
-html.js .sg-value .sg-value__name::before {
-  transform: translateX(-50%) scaleX(0);
-  transition: transform 1400ms var(--ease-elegant) calc(var(--d, 0ms) + 300ms);
-}
-html.js .sg-value.in .sg-value__name::before,
-html.js .sg-value.shown .sg-value__name::before {
-  transform: translateX(-50%) scaleX(1);
-}
-
-/* ---- Collections: cursor-tracked glow + index numerals ---- */
-.sg-row__spot {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0;
-  pointer-events: none;
-  background: radial-gradient(300px circle at var(--sx, 50%) var(--sy, 40%),
-    rgba(255, 230, 180, 0.11), transparent 72%);
-  transition: opacity 0.6s var(--ease-out);
-}
-.sg-row:hover .sg-row__spot { opacity: 0.9; }
-.sg-row > :not(.sg-row__spot) { position: relative; z-index: 1; }
-.sg-row::before { z-index: 2; }
-.sg-row__num {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
-  color: var(--text-faint);
-  margin-bottom: 0.85rem;
-  transition: color 0.5s var(--ease-out);
-}
-.sg-row:hover .sg-row__num { color: var(--gold); }
-
-/* ---- Horizon line: draws itself wide when it enters view ---- */
-.sg-horizon {
-  width: 100%;
-  max-width: var(--content);
-  height: 1px;
-  margin: 0 auto;
-  background: linear-gradient(90deg,
-    transparent, var(--terroir-line) 24%, var(--terroir-line) 76%, transparent);
-  transform-origin: 50% 50%;
-}
-html.js .sg-horizon {
-  transform: scaleX(0);
-  transition: transform 2000ms var(--ease-elegant);
-}
-html.js .sg-horizon.is-drawn { transform: scaleX(1); }
-
-@media (max-width: 1024px) {
-  .sg-pillar__ghost { top: -1rem; font-size: 5rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.js .sg-horizon { transform: none !important; transition: none !important; }
-  html.js .sg-value .sg-value__name::before { transform: translateX(-50%) scaleX(1) !important; transition: none !important; }
-  .sg-row__spot { display: none; }
 }

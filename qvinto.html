@@ -7,9 +7,23 @@
 <meta name="description" content="Qvinto. The High Jewellery Maison of Tayrona Capital. Colombian emeralds and the rarest stones beside them, owned from the mountain." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="homepage.css" />
 <link rel="stylesheet" href="Qvinto.css" />
+<link rel="stylesheet" href="qvinto-award.css" />
+<script>
+document.documentElement.classList.add('lzbg');
+/* Failsafe: whatever happens to the motion library, the entry curtain can
+   never hold the page. Normal exit removes the loader around 4.5s worst
+   case; if it still exists at 7s, tear it down and release the hero. */
+setTimeout(function () {
+  var l = document.querySelector('.q-loader');
+  if (l && l.parentNode) {
+    l.parentNode.removeChild(l);
+    try { document.dispatchEvent(new CustomEvent('q:enter')); } catch (e) {}
+  }
+}, 7000);
+</script>
 <style>
   /* Show the hero photograph as true-to-source as possible: lighter, lower
      text scrim so only the base darkens for legibility. */
@@ -57,9 +71,9 @@
   .q-craft-marble .q-marble__bg { background-image: url('assets/qvinto-craft-marble-black.jpg'); }
   .q-craft-marble .q-marble__veil { background: radial-gradient(125% 100% at 50% 45%, rgba(6,7,8,0.60) 0%, rgba(5,6,7,0.72) 55%, rgba(3,4,5,0.85) 100%); }
   .q-craft-marble .container { position: relative; z-index: 2; }
-  /* Legacy close: waterfall garden under a soft scrim, same parallax drift */
-  .q-legacy--waterfall .q-marble__bg { background-image: url('assets/qvinto-close-waterfall.png'); inset: -26% 0; background-size: cover; background-position: center 42%; }
-  .q-legacy--waterfall .q-marble__veil { background: linear-gradient(180deg, rgba(6,14,10,0.82) 0%, rgba(6,14,10,0.55) 42%, rgba(6,14,10,0.80) 100%); }
+  /* Legacy close: lapidary portrait, already near-black so the emerald stays bright; only feathered edge fades */
+  .q-legacy--waterfall .q-marble__bg { background-image: url('assets/qvinto-close-lapidary.jpg'); inset: -26% 0; background-size: cover; background-position: center 30%; }
+  .q-legacy--waterfall .q-marble__veil { background: linear-gradient(180deg, rgba(4,8,6,0.55) 0%, rgba(4,8,6,0) 22%, rgba(4,8,6,0) 78%, rgba(4,8,6,0.55) 100%); }
   .q-legacy--waterfall .container { position: relative; z-index: 2; }
   /* room for italic descenders inside the masked line-rise + a slower, more deliberate rise */
   .q-position .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
@@ -81,9 +95,14 @@
 </head>
 <body>
 
-<template id="__bundler_thumbnail">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#07140F"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">Q</text></svg>
-</template>
+<!-- Entry: the Maison opens (JS-gated; static visits never see it) -->
+<div class="q-loader" aria-hidden="true">
+  <div class="q-loader__inner">
+    <span class="q-loader__mark">Q</span>
+    <span class="q-loader__bar"><i></i></span>
+    <span class="q-loader__caption">High Jewellery Maison</span>
+  </div>
+</div>
 
 <!-- Cinematic overlays -->
 <div class="grain" aria-hidden="true"></div>
@@ -148,13 +167,28 @@
   <section class="qhero" data-screen-label="Qvinto Hero">
     <div class="qhero__scene" aria-hidden="true">
       <img class="qhero__img" src="assets/qvinto-hero.jpg" alt="" aria-hidden="true">
+      <canvas class="qhero__gl" aria-hidden="true"></canvas>
+      <video class="qhero__video" muted loop playsinline preload="metadata" poster="assets/qvinto-hero.jpg" aria-hidden="true">
+        <source src="assets/qvinto-hero-video.mp4" type="video/mp4" />
+      </video>
     </div>
     <div class="qhero__scrim" aria-hidden="true"></div>
 
+    <div class="qhero__media-ctrl" hidden>
+      <button type="button" class="qhero__btn" data-video-play aria-label="Pause video" aria-pressed="true">
+        <svg class="qhero__ic qhero__ic--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.4" height="12" rx="0.6"></rect><rect x="13.6" y="6" width="3.4" height="12" rx="0.6"></rect></svg>
+        <svg class="qhero__ic qhero__ic--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+      </button>
+      <button type="button" class="qhero__btn" data-video-mute aria-label="Unmute video" aria-pressed="false">
+        <svg class="qhero__ic qhero__ic--sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"></path><path d="M15.5 9c1.2 1.4 1.2 4.6 0 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path><path d="M18 6.5c2.4 2.6 2.4 8.4 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <svg class="qhero__ic qhero__ic--muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"></path><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+
     <div class="qhero__inner">
-      <span class="q-eyebrow qhero__eyebrow reveal">High Jewellery Maison</span>
-      <h1 class="qhero__title reveal" style="--d:120ms">Qvinto</h1>
-      <p class="qhero__sub reveal" style="--d:260ms">From Mine to Masterpiece</p>
+      <span class="q-eyebrow qhero__eyebrow">High Jewellery Maison</span>
+      <h1 class="qhero__title">Qvinto</h1>
+      <p class="qhero__sub">From Mine to Masterpiece</p>
     </div>
   </section>
 
@@ -227,6 +261,13 @@ Owned From the Andes.</h2>
   </section>
 
   <div class="q-divider" aria-hidden="true"></div>
+
+  <!-- ===================== INTERLUDE (kinetic reprise of the hero line) ===================== -->
+  <section class="q-kinetic" aria-hidden="true" data-screen-label="Interlude">
+    <div class="q-kinetic__track">
+      <span class="q-kinetic__item">From Mine to Masterpiece</span><span class="q-kinetic__dot">&middot;</span><span class="q-kinetic__item">From Mine to Masterpiece</span><span class="q-kinetic__dot">&middot;</span><span class="q-kinetic__item">From Mine to Masterpiece</span><span class="q-kinetic__dot">&middot;</span><span class="q-kinetic__item">From Mine to Masterpiece</span>
+    </div>
+  </section>
 
   <!-- ===================== THE COLLECTIONS ===================== -->
   <section class="section q-section q-collections" data-screen-label="The Collections">
@@ -370,65 +411,14 @@ Owned From the Andes.</h2>
   </div>
 </footer>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="image-slot.js"></script>
 <script src="homepage.js"></script>
 <script src="Qvinto.js"></script>
-<script>
-(function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var items=[].map.call(document.querySelectorAll('.q-parallax'),function(s){return {s:s,bg:s.querySelector('.q-marble__bg'),sp:parseFloat(s.getAttribute('data-speed'))||42};}).filter(function(o){return o.bg;});
-  if(!items.length) return;
-  var ticking=false;
-  function update(){
-    ticking=false;
-    var vh=window.innerHeight||document.documentElement.clientHeight;
-    items.forEach(function(o){
-      var r=o.s.getBoundingClientRect();
-      var p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
-      o.bg.style.transform='translate3d(0,'+((p-0.5)*o.sp)+'%,0)';
-    });
-  }
-  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll,{passive:true});
-  update();
-})();
-</script>
-
+<script src="qvinto-award.js"></script>
+<script src="qvinto-hero-gl.js"></script>
 <script src="cookie-consent.js"></script>
-<script>
-/* Lapidary rings — auto-flipping carousel (5s), arrows on hover */
-(function () {
-  var reel = document.querySelector('.q-reel');
-  if (!reel) return;
-  var slides = Array.prototype.slice.call(reel.querySelectorAll('.q-reel__slide'));
-  var arrows = Array.prototype.slice.call(reel.querySelectorAll('.q-reel__arrow'));
-  var viewport = reel.querySelector('.q-reel__viewport');
-  var n = slides.length, cur = 0, DELAY = 5000, timer = null;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function place() {
-    slides.forEach(function (s, i) {
-      var active = i === cur;
-      s.classList.toggle('is-active', active);
-      if (!active) {
-        var before = i < cur;
-        s.style.setProperty('--reel-x', before ? '-6%' : '6%');
-        s.style.setProperty('--reel-r', before ? '8deg' : '-8deg');
-      }
-    });
-  }
-  function go(i) { cur = (i + n) % n; place(); }
-  function start() { if (reduce || timer) return; timer = setInterval(function () { go(cur + 1); }, DELAY); }
-  function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  function restart() { stop(); start(); }
-  arrows.forEach(function (a) {
-    a.addEventListener('click', function () { go(cur + parseInt(a.dataset.dir, 10)); restart(); });
-  });
-  viewport.addEventListener('mouseenter', stop);
-  viewport.addEventListener('mouseleave', start);
-  place();
-  start();
-})();
-</script>
 </body>
 </html>

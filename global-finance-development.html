@@ -11,114 +11,21 @@
 <link rel="stylesheet" href="homepage.css" />
 <link rel="stylesheet" href="ventures.css" />
 <style>
-  /* ===== GFD AWARD LAYER — sovereign capital, the patrimoine blue world ===== */
-
-  /* Patrimoine canvas: the division sits on sovereign navy-black, not the
-     warm near-black of the Ventures default. Page-scoped body override. */
-  body.v-gfd {
-    --v-bg: #070F22;
-    --v-bg-raise: #0A1733;
-    --v-wash-from: #12233C;
-    --v-wash-mid:  #0B1730;
-    --v-wash-to:   #070F22;
-  }
-
-  /* ---- 1. Hero: staggered masked line-rise (descender room for italics) ---- */
-  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
-
-  /* ---- 2. Ghost stroke-type — "Sovereign" / "Capital" (hub only) ---- */
-  .gfd-ghost-host { position: relative; overflow: hidden; }
-  .gfd-ghost-host .v-position__inner,
-  .gfd-ghost-host .container { position: relative; z-index: 1; }
-  .gfd-ghost {
-    position: absolute;
-    left: 50%;
-    top: clamp(0.5rem, 4vh, 2.5rem);
-    transform: translateX(-50%) translateY(var(--gfd-ghost-y, 0px));
-    font-family: var(--serif);
-    font-weight: 300;
-    font-style: italic;
-    font-size: clamp(6rem, 20vw, 17rem);
-    line-height: 1;
-    white-space: nowrap;
-    letter-spacing: 0.02em;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(127, 166, 210, 0.10);
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-  }
-
-  /* ---- 3. The Programs — an editorial index of five rows ---- */
-  .gfd-index { border-bottom: 1px solid var(--line-soft); }
-  .gfd-row {
-    position: relative;
-    display: grid;
-    grid-template-columns: clamp(3.4rem, 6vw, 5.5rem) 1fr auto;
-    align-items: baseline;
-    gap: clamp(1.2rem, 3vw, 3rem);
-    padding: clamp(1.9rem, 3.6vh, 2.8rem) clamp(0.4rem, 1vw, 1rem);
+  /* The Programs — make each card a discreet link (whole-card target, hover-revealed cue) */
+  a.v-step {
+    display: block;
     text-decoration: none;
     color: inherit;
-    overflow: hidden;
-    transition: background 0.5s var(--ease-out);
+    transition: background 0.45s var(--ease-out);
   }
-  /* hairline above each row; a gold light passes once as it enters */
-  .gfd-row::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: var(--line-soft);
-  }
-  .gfd-row::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 34%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    transform: translateX(-110%);
-    opacity: 0;
-  }
-  .gfd-row.swept::after { animation: gfdRowSweep 2s var(--ease-out) forwards; }
-  @keyframes gfdRowSweep {
-    0%   { transform: translateX(-110%); opacity: 0; }
-    12%  { opacity: 1; }
-    88%  { opacity: 1; }
-    100% { transform: translateX(360%); opacity: 0; }
-  }
-  .gfd-row__num {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(1.3rem, 2vw, 1.8rem);
-    line-height: 1;
-    color: rgba(203, 183, 131, 0.55);
-    transition: color 0.45s ease;
-  }
-  .gfd-row__name {
-    font-family: var(--serif);
-    font-weight: 300;
-    font-size: clamp(1.6rem, 2.6vw, 2.4rem);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
-    color: var(--text);
-    margin: 0 0 0.55rem;
-    transition: color 0.45s ease, transform 0.6s var(--ease-out);
-  }
-  .gfd-row__desc {
-    font-size: 0.98rem;
-    line-height: 1.7;
-    color: var(--text-dim);
-    margin: 0;
-    max-width: 58ch;
-    text-wrap: pretty;
-  }
-  .gfd-row__more {
+  a.v-step:hover { background: rgba(188, 165, 109, 0.04); }
+  a.v-step .v-step__name { transition: color 0.4s ease; }
+  a.v-step:hover .v-step__name { color: var(--gold-soft); }
+  .v-step__more {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    margin-top: clamp(1.1rem, 2vh, 1.5rem);
     font-family: var(--mono);
     font-size: 0.62rem;
     letter-spacing: 0.26em;
@@ -127,31 +34,12 @@
     opacity: 0;
     transform: translateY(4px);
     transition: opacity 0.4s ease, transform 0.4s var(--ease-out);
-    white-space: nowrap;
   }
-  .gfd-row__more .arrow { transition: transform 0.4s var(--ease-out); }
-  .gfd-row:hover { background: rgba(188, 165, 109, 0.04); }
-  .gfd-row:hover .gfd-row__num { color: var(--gold-soft); }
-  .gfd-row:hover .gfd-row__name { color: var(--gold-soft); transform: translateX(6px); }
-  .gfd-row:hover .gfd-row__more,
-  .gfd-row:focus-visible .gfd-row__more { opacity: 1; transform: translateY(0); }
-  .gfd-row:hover .gfd-row__more .arrow { transform: translateX(3px); }
+  .v-step__more .arrow { transition: transform 0.4s var(--ease-out); }
+  a.v-step:hover .v-step__more { opacity: 1; transform: translateY(0); }
+  a.v-step:hover .v-step__more .arrow { transform: translateX(3px); }
   @media (hover: none) {
-    .gfd-row__more { opacity: 0.7; transform: none; }
-  }
-  @media (max-width: 680px) {
-    .gfd-row { grid-template-columns: 2.4rem 1fr; }
-    .gfd-row__more { grid-column: 2; justify-self: start; margin-top: 0.9rem; }
-  }
-
-  /* ---- 4. Legacy close: masked line-rise, slow and deliberate ---- */
-  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
-
-  /* ---- Reduced motion: everything settles, nothing hides ---- */
-  @media (prefers-reduced-motion: reduce) {
-    .gfd-ghost { transform: translateX(-50%) !important; }
-    .gfd-row.swept::after { animation: none !important; opacity: 0 !important; }
-    .gfd-row, .gfd-row__num, .gfd-row__name, .gfd-row__more { transition: none !important; }
+    .v-step__more { opacity: 0.7; transform: none; }
   }
 </style>
 </head>
@@ -231,14 +119,13 @@
 
     <div class="vhero__inner">
       <span class="v-eyebrow vhero__eyebrow reveal">Global Finance &amp; Development</span>
-      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>We help build the foundations nations depend on.</span></span></h1>
+      <h1 class="vhero__title reveal" style="--d:120ms">We help build the foundations nations depend on.</h1>
     </div>
 
   </section>
 
   <!-- ===================== THE DIVISION ===================== -->
-  <section class="section v-section v-position gfd-ghost-host" data-screen-label="The Division">
-    <span class="gfd-ghost" aria-hidden="true">Sovereign</span>
+  <section class="section v-section v-position" data-screen-label="The Division">
     <div class="container v-position__inner">
       <p class="v-position__lede reveal" style="--d:80ms">Global Finance &amp; Development is the foundation the Group is built on. It structures the capital and partnerships national ambition requires, and makes every other division possible.</p>
       <p class="v-position__note reveal" style="--d:160ms">Its work spans infrastructure, industry, and institutional development, guided by a long-term view of what a <br>country can sustain and become.</p>
@@ -310,53 +197,37 @@
   <div class="v-divider" aria-hidden="true"></div>
 
   <!-- ===================== THE PROGRAMS ===================== -->
-  <section class="section v-section v-chainsec gfd-ghost-host" id="programs" data-screen-label="The Programs">
-    <span class="gfd-ghost" aria-hidden="true">Capital</span>
+  <section class="section v-section v-chainsec" id="programs" data-screen-label="The Programs">
     <div class="container">
       <div class="v-chain__head">
         <span class="v-eyebrow v-chain__eyebrow reveal">The Programs</span>
         <h2 class="v-chain__title reveal" style="--d:80ms">Five programs carry the work.</h2>
       </div>
-      <div class="gfd-index">
-        <a class="gfd-row reveal" href="project-finance.html" data-screen-label="Project Finance">
-          <span class="gfd-row__num" aria-hidden="true">I</span>
-          <div class="gfd-row__main">
-            <h3 class="gfd-row__name">Project Finance</h3>
-            <p class="gfd-row__desc">We structure the capital that builds the physical assets a nation runs on. Roads, power, water, transport, the things that outlast the people who fund them.</p>
-          </div>
-          <span class="gfd-row__more">Explore <span class="arrow">&rarr;</span></span>
+      <div class="v-chain">
+        <a class="v-step reveal" href="project-finance.html" data-screen-label="Project Finance">
+          <h3 class="v-step__name">Project<br>Finance</h3>
+          <p class="v-step__desc">We structure the capital that builds the physical assets a nation runs on. Roads, power, water, transport, the things that outlast the people who fund them.</p>
+          <span class="v-step__more">Explore <span class="arrow">&rarr;</span></span>
         </a>
-        <a class="gfd-row reveal" href="sovereign-finance.html" style="--d:80ms" data-screen-label="Sovereign Finance">
-          <span class="gfd-row__num" aria-hidden="true">II</span>
-          <div class="gfd-row__main">
-            <h3 class="gfd-row__name">Sovereign Finance</h3>
-            <p class="gfd-row__desc">We partner with governments directly, on terms built for the long horizon. Not a transaction with a state. A commitment to one.</p>
-          </div>
-          <span class="gfd-row__more">Explore <span class="arrow">&rarr;</span></span>
+        <a class="v-step reveal" href="sovereign-finance.html" style="--d:80ms" data-screen-label="Sovereign Finance">
+          <h3 class="v-step__name">Sovereign Finance</h3>
+          <p class="v-step__desc">We partner with governments directly, on terms built for the long horizon. Not a transaction with a state. A commitment to one.</p>
+          <span class="v-step__more">Explore <span class="arrow">&rarr;</span></span>
         </a>
-        <a class="gfd-row reveal" href="joint-venture.html" style="--d:160ms" data-screen-label="Joint Ventures">
-          <span class="gfd-row__num" aria-hidden="true">III</span>
-          <div class="gfd-row__main">
-            <h3 class="gfd-row__name">Joint Ventures</h3>
-            <p class="gfd-row__desc">We build alongside operators who know the ground. We bring capital and discipline. They bring the craft. The project carries both.</p>
-          </div>
-          <span class="gfd-row__more">Explore <span class="arrow">&rarr;</span></span>
+        <a class="v-step reveal" href="joint-venture.html" style="--d:160ms" data-screen-label="Joint Ventures">
+          <h3 class="v-step__name">Joint<br>Ventures</h3>
+          <p class="v-step__desc">We build alongside operators who know the ground. We bring capital and discipline. They bring the craft. The project carries both.</p>
+          <span class="v-step__more">Explore <span class="arrow">&rarr;</span></span>
         </a>
-        <a class="gfd-row reveal" href="capital-enhancement.html" style="--d:240ms" data-screen-label="Capital Enhancement">
-          <span class="gfd-row__num" aria-hidden="true">IV</span>
-          <div class="gfd-row__main">
-            <h3 class="gfd-row__name">Capital Enhancement</h3>
-            <p class="gfd-row__desc">We strengthen what already works. We take a sound operation and give it the resources to reach the scale its country needs.</p>
-          </div>
-          <span class="gfd-row__more">Explore <span class="arrow">&rarr;</span></span>
+        <a class="v-step reveal" href="capital-enhancement.html" style="--d:240ms" data-screen-label="Capital Enhancement">
+          <h3 class="v-step__name">Capital Enhancement</h3>
+          <p class="v-step__desc">We strengthen what already works. We take a sound operation and give it the resources to reach the scale its country needs.</p>
+          <span class="v-step__more">Explore <span class="arrow">&rarr;</span></span>
         </a>
-        <a class="gfd-row reveal" href="strategic-investment.html" style="--d:320ms" data-screen-label="Strategic Investment">
-          <span class="gfd-row__num" aria-hidden="true">V</span>
-          <div class="gfd-row__main">
-            <h3 class="gfd-row__name">Strategic Investment</h3>
-            <p class="gfd-row__desc">We hold positions that matter beyond their return. Some assets are worth owning because of what they make possible, not only what they yield.</p>
-          </div>
-          <span class="gfd-row__more">Explore <span class="arrow">&rarr;</span></span>
+        <a class="v-step reveal" href="strategic-investment.html" style="--d:320ms" data-screen-label="Strategic Investment">
+          <h3 class="v-step__name">Strategic Investment</h3>
+          <p class="v-step__desc">We hold positions that matter beyond their return. Some assets are worth owning because of what they make possible, not only what they yield.</p>
+          <span class="v-step__more">Explore <span class="arrow">&rarr;</span></span>
         </a>
       </div>
     </div>
@@ -384,7 +255,7 @@
     <div class="container">
       <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">Right project. Right purpose. Right legacy.</span>
       <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
-      <p class="v-legacy__line reveal-line" style="--d:160ms"><span>We finance what nations are built on.</span></p>
+      <p class="v-legacy__line reveal" style="--d:160ms">We finance what nations are built on.</p>
     </div>
   </section>
 
@@ -481,54 +352,6 @@
 <script src="image-slot.js"></script>
 <script src="homepage.js"></script>
 <script src="ventures.js"></script>
-
-<script>
-/* GFD hub — page-local award layer:
-   1) gold hairline sweep across each Program row as it enters,
-   2) slow drift on the ghost "Sovereign" / "Capital" stroke-type.
-   All guarded for reduced motion and missing elements. */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Program index rows: light sweep once on enter */
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.gfd-row'));
-  if (rows.length && !reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('swept');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    rows.forEach(function (r) { io.observe(r); });
-  }
-
-  /* Ghost stroke-type drift */
-  var ghosts = Array.prototype.slice.call(document.querySelectorAll('.gfd-ghost'))
-    .map(function (g) { return { g: g, host: g.closest ? g.closest('.gfd-ghost-host') : null }; })
-    .filter(function (o) { return o.host; });
-  if (!ghosts.length || reduce) return;
-
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    ghosts.forEach(function (o) {
-      var r = o.host.getBoundingClientRect();
-      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
-      o.g.style.setProperty('--gfd-ghost-y', ((p - 0.5) * 52).toFixed(2) + 'px');
-    });
-  }
-  function onScroll() {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
-})();
-</script>
 
 <script src="cookie-consent.js"></script>
 </body>

@@ -16,14 +16,13 @@
   /* Hero photograph — full-bleed background, centred focal point */
   .vhero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
   /* Show the photograph as true-to-source as possible: lighter, lower text scrim
-     so only the base darkens for legibility; the rest of the image stays clean.
-     Tinted to the division's patrimoine navy rather than warm black. */
+     so only the base darkens for legibility; the rest of the image stays clean. */
   .vhero__scrim {
     background: linear-gradient(to top,
-      rgba(7,15,34,0.90) 0%,
-      rgba(7,15,34,0.58) 12%,
-      rgba(7,15,34,0.20) 28%,
-      rgba(7,15,34,0.02) 46%,
+      rgba(6,7,6,0.90) 0%,
+      rgba(6,7,6,0.58) 12%,
+      rgba(6,7,6,0.20) 28%,
+      rgba(6,7,6,0.02) 46%,
       transparent 62%);
   }
   /* Soften the page-wide cinematic overlays over this photo-led hero. */
@@ -240,66 +239,6 @@
       background: linear-gradient(180deg, rgba(8,12,20,0.30) 0%, rgba(8,12,20,0.58) 52%, rgba(8,12,20,0.92) 100%);
     }
   }
-
-  /* ===== GFD AWARD LAYER — sovereign capital, the patrimoine blue world ===== */
-
-  /* Patrimoine canvas: the division sits on sovereign navy-black. */
-  body.v-gfd {
-    --v-bg: #070F22;
-    --v-bg-raise: #0A1733;
-    --v-wash-from: #12233C;
-    --v-wash-mid:  #0B1730;
-    --v-wash-to:   #070F22;
-  }
-
-  /* ---- 1. Hero cinema: slow Ken Burns push-in on the boardroom photograph ---- */
-  html.js .vhero__img {
-    animation: gfdKenBurns 16s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
-    transform-origin: 50% 45%;
-    will-change: transform;
-  }
-  @keyframes gfdKenBurns {
-    from { transform: scale(1.03); }
-    to   { transform: scale(1.08); }
-  }
-  /* masked line-rise for the hero title (descender room for italics) */
-  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
-
-  /* ---- 2. The Model: gold thread drawing itself across the four stages ---- */
-  .v-chainsec .v-chain { position: relative; }
-  .gfd-thread {
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
-    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
-    transform: scaleX(var(--gfd-thread, 0));
-    transform-origin: left center;
-    pointer-events: none;
-    z-index: 1;
-    will-change: transform;
-  }
-  html:not(.js) .gfd-thread { display: none; }
-  .v-chainsec .v-step::before {
-    transition: background-color 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
-  }
-  .v-chainsec .v-step.lit::before {
-    background: var(--gold-soft);
-    box-shadow: 0 0 14px 3px rgba(203, 183, 131, 0.72);
-  }
-  .v-chainsec .v-step__num { transition: color 0.7s var(--ease-out); }
-  .v-chainsec .v-step.lit .v-step__num { color: var(--gold-soft); }
-
-  /* ---- 3. Legacy close: masked line-rise, slow and deliberate ---- */
-  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
-
-  /* ---- Reduced motion: everything settles, nothing hides ---- */
-  @media (prefers-reduced-motion: reduce) {
-    html.js .vhero__img { animation: none !important; transform: none !important; }
-    .gfd-thread { transform: scaleX(1) !important; }
-  }
 </style>
 </head>
 <body class="v-gfd">
@@ -376,8 +315,8 @@
 
     <div class="vhero__inner">
       <span class="v-eyebrow vhero__eyebrow reveal">Sovereign Finance Program</span>
-      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>Capital aligned with sovereign priorities.</span></span></h1>
-      <p class="vhero__sub reveal" style="--d:280ms">A sovereign-grade financing structure for <span class="em">national development</span>,<br />built on disciplined execution, controlled capital use, and long-horizon partnership.</p>
+      <h1 class="vhero__title reveal" style="--d:120ms">Capital aligned with sovereign priorities.</h1>
+      <p class="vhero__sub reveal" style="--d:200ms">A sovereign-grade financing structure for <span class="em">national development</span>,<br />built on disciplined execution, controlled capital use, and long-horizon partnership.</p>
     </div>
 
   </section>
@@ -479,7 +418,6 @@
         <p class="v-position__note reveal" style="--d:160ms; margin-top:1.5rem;">Four stages carry an approved national priority from framework to controlled deployment, each held to the required approvals and review.</p>
       </div>
       <div class="v-chain v-chain--four">
-        <div class="gfd-thread" aria-hidden="true"></div>
         <div class="v-step reveal" data-screen-label="Mandate">
           <span class="v-step__num">01</span>
           <h3 class="v-step__name">Mandate</h3>
@@ -607,7 +545,7 @@
     <div class="container">
       <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">Sovereign capital. National purpose. Lasting legacy.</span>
       <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
-      <p class="v-legacy__line reveal-line" style="--d:160ms"><span>We finance what nations are built on.</span></p>
+      <p class="v-legacy__line reveal" style="--d:160ms">We finance what nations are built on.</p>
     </div>
   </section>
 
@@ -704,45 +642,6 @@
 <script src="image-slot.js"></script>
 <script src="homepage.js"></script>
 <script src="ventures.js"></script>
-
-<script>
-/* Sovereign Finance — page-local award layer: the gold model thread drawing
-   itself across the four stages (Mandate, Instrument, Monetization,
-   Deployment) as the chain enters view. rAF-driven, guarded. */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var thread = document.querySelector('.gfd-thread');
-  var chain = document.querySelector('.v-chainsec .v-chain');
-  var steps = chain ? Array.prototype.slice.call(chain.querySelectorAll('.v-step')) : [];
-  if (!thread || !chain) return;
-
-  if (reduce) {
-    thread.style.setProperty('--gfd-thread', '1');
-    steps.forEach(function (st) { st.classList.add('lit'); });
-    return;
-  }
-
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var r = chain.getBoundingClientRect();
-    var p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
-    thread.style.setProperty('--gfd-thread', p.toFixed(4));
-    var n = steps.length || 1;
-    steps.forEach(function (st, i) {
-      st.classList.toggle('lit', p >= (i + 0.55) / n);
-    });
-  }
-  function onScroll() {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
-})();
-</script>
 
 <script src="cookie-consent.js"></script>
 </body>

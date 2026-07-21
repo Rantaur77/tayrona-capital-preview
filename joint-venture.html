@@ -171,55 +171,6 @@
     .sf-role__item { border-right: 0; border-bottom: 1px solid var(--line-soft); }
     .sf-role__item:last-child { border-bottom: 0; }
   }
-
-  /* ===== GFD AWARD LAYER — sovereign capital, the patrimoine blue world ===== */
-
-  /* Patrimoine canvas: the division sits on sovereign navy-black. */
-  body.v-gfd {
-    --v-bg: #070F22;
-    --v-bg-raise: #0A1733;
-    --v-wash-from: #12233C;
-    --v-wash-mid:  #0B1730;
-    --v-wash-to:   #070F22;
-  }
-
-  /* ---- 1. Hero: staggered masked line-rise (descender room for italics) ---- */
-  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
-
-  /* ---- 2. The Model: gold thread drawing itself across the five stages ---- */
-  .v-chainsec .v-chain { position: relative; }
-  .gfd-thread {
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
-    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
-    transform: scaleX(var(--gfd-thread, 0));
-    transform-origin: left center;
-    pointer-events: none;
-    z-index: 1;
-    will-change: transform;
-  }
-  html:not(.js) .gfd-thread { display: none; }
-  .v-chainsec .v-step::before {
-    transition: background-color 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
-  }
-  .v-chainsec .v-step.lit::before {
-    background: var(--gold-soft);
-    box-shadow: 0 0 14px 3px rgba(203, 183, 131, 0.72);
-  }
-  .v-chainsec .v-step__num { transition: color 0.7s var(--ease-out); }
-  .v-chainsec .v-step.lit .v-step__num { color: var(--gold-soft); }
-
-  /* ---- 3. Legacy close: masked line-rise, slow and deliberate ---- */
-  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
-
-  /* ---- Reduced motion: everything settles, nothing hides ---- */
-  @media (prefers-reduced-motion: reduce) {
-    .gfd-thread { transform: scaleX(1) !important; }
-  }
 </style>
 </head>
 <body class="v-gfd">
@@ -298,8 +249,8 @@
 
     <div class="vhero__inner">
       <span class="v-eyebrow vhero__eyebrow reveal">Joint Venture Program</span>
-      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>Structured partnerships at scale.</span></span></h1>
-      <p class="vhero__sub reveal" style="--d:280ms">An equity-based joint venture structure where partners contribute <span class="em">strategic assets</span><br />and Tayrona Capital provides full project financing, aligned through shared ownership and disciplined execution.</p>
+      <h1 class="vhero__title reveal" style="--d:120ms">Structured partnerships at scale.</h1>
+      <p class="vhero__sub reveal" style="--d:200ms">An equity-based joint venture structure where partners contribute <span class="em">strategic assets</span><br />and Tayrona Capital provides full project financing, aligned through shared ownership and disciplined execution.</p>
     </div>
 
   </section>
@@ -366,7 +317,6 @@
         <p class="v-position__note reveal" style="--d:160ms; margin-top:1.5rem; text-wrap: balance;">Five stages carry a joint venture from aligned mandate to settled equity, each held to defined contributions, approvals, and oversight.</p>
       </div>
       <div class="v-chain">
-        <div class="gfd-thread" aria-hidden="true"></div>
         <div class="v-step reveal" data-screen-label="Mandate">
           <span class="v-step__num">01</span>
           <h3 class="v-step__name">Mandate</h3>
@@ -492,7 +442,7 @@
     <div class="container">
       <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">Partnership structured. Value shared. Legacy built.</span>
       <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
-      <p class="v-legacy__line reveal-line" style="--d:160ms"><span>We finance what nations are built on.</span></p>
+      <p class="v-legacy__line reveal" style="--d:160ms">We finance what nations are built on.</p>
     </div>
   </section>
 
@@ -589,45 +539,6 @@
 <script src="image-slot.js"></script>
 <script src="homepage.js"></script>
 <script src="ventures.js"></script>
-
-<script>
-/* Joint Venture — page-local award layer: the gold model thread drawing
-   itself across the five stages (Mandate through Settlement) as the chain
-   enters view. rAF-driven, guarded. */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var thread = document.querySelector('.gfd-thread');
-  var chain = document.querySelector('.v-chainsec .v-chain');
-  var steps = chain ? Array.prototype.slice.call(chain.querySelectorAll('.v-step')) : [];
-  if (!thread || !chain) return;
-
-  if (reduce) {
-    thread.style.setProperty('--gfd-thread', '1');
-    steps.forEach(function (st) { st.classList.add('lit'); });
-    return;
-  }
-
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var r = chain.getBoundingClientRect();
-    var p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
-    thread.style.setProperty('--gfd-thread', p.toFixed(4));
-    var n = steps.length || 1;
-    steps.forEach(function (st, i) {
-      st.classList.toggle('lit', p >= (i + 0.55) / n);
-    });
-  }
-  function onScroll() {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
-})();
-</script>
 
 <script src="cookie-consent.js"></script>
 </body>

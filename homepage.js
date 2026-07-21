@@ -64,14 +64,6 @@
     window.addEventListener('load', () =>
       requestAnimationFrame(() => requestAnimationFrame(checkReveal))
     );
-    // IntersectionObserver backstop: fires even in embedders where native
-    // scroll events are swallowed (observed in some webview hosts).
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        if (entries.some((e) => e.isIntersecting)) checkReveal();
-      }, { rootMargin: '0px 0px -8% 0px' });
-      revealEls.forEach((el) => io.observe(el));
-    }
     // Extra safety passes for late layout / font-swap shifts
     setTimeout(checkReveal, 400);
     setTimeout(checkReveal, 1000);
@@ -224,7 +216,8 @@
         easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
         smoothWheel: true
       });
-      lenis.on('scroll', ScrollTrigger.update);
+      window.__lenis = lenis; /* award build: viewer pauses smooth scroll */
+  lenis.on('scroll', ScrollTrigger.update);
       gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
       gsap.ticker.lagSmoothing(0);
       ScrollTrigger.addEventListener('refresh', function () { lenis.resize(); });
@@ -299,146 +292,5 @@
     onNavSolid();
     window.addEventListener('scroll', onNavSolid, { passive: true });
     window.addEventListener('resize', onNavSolid, { passive: true });
-  }
-
-  /* ==========================================================================
-     AWARD LAYER — sitewide signature interactions
-     ========================================================================== */
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
-
-  /* ---- Gold scroll spine on every page ---- */
-  if (!document.querySelector('.spine')) {
-    const spineEl = document.createElement('div');
-    spineEl.className = 'spine';
-    spineEl.setAttribute('aria-hidden', 'true');
-    spineEl.innerHTML = '<div class="spine__fill"></div>';
-    document.body.appendChild(spineEl);
-  }
-  {
-    // rAF-polled (not scroll-event) so it works even where scroll events
-    // are swallowed by the embedder; writes only when the value changes.
-    const fill = document.querySelector('.spine__fill');
-    if (fill) {
-      let last = -1;
-      const drive = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const p = Math.round((max > 0 ? window.scrollY / max : 0) * 1000);
-        if (p !== last) { last = p; fill.style.height = (p / 10).toFixed(1) + '%'; }
-        requestAnimationFrame(drive);
-      };
-      requestAnimationFrame(drive);
-    }
-  }
-
-  /* ---- Cursor halo: soft gold ring trailing the pointer ---- */
-  if (finePointer && !reduceMotion) {
-    const halo = document.createElement('div');
-    halo.className = 'cursor-halo';
-    halo.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(halo);
-    let hx = -100, hy = -100, cx = -100, cy = -100, live = false, raf = null;
-    const loop = () => {
-      cx += (hx - cx) * 0.16;
-      cy += (hy - cy) * 0.16;
-      halo.style.translate = cx.toFixed(1) + 'px ' + cy.toFixed(1) + 'px';
-      raf = requestAnimationFrame(loop);
-    };
-    window.addEventListener('mousemove', (e) => {
-      hx = e.clientX; hy = e.clientY;
-      if (!live) { live = true; cx = hx; cy = hy; halo.classList.add('is-live'); }
-      if (raf == null) raf = requestAnimationFrame(loop);
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => { halo.classList.remove('is-live'); live = false; });
-    document.addEventListener('mouseenter', () => { if (hx > -50) { halo.classList.add('is-live'); live = true; } });
-    const HOT = 'a, button, [role="button"], input, select, textarea, label, summary, image-slot';
-    document.addEventListener('mouseover', (e) => {
-      halo.classList.toggle('is-link', !!(e.target.closest && e.target.closest(HOT)));
-    }, { passive: true });
-    document.addEventListener('mousedown', () => halo.classList.add('is-down'));
-    document.addEventListener('mouseup', () => halo.classList.remove('is-down'));
-  }
-
-  /* ---- Page-fade veil: crossfade between internal pages ---- */
-  {
-    const veil = document.createElement('div');
-    veil.className = 'page-veil';
-    veil.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(veil);
-    // Arriving: if a previous page covered the veil, uncover on this one.
-    window.addEventListener('pageshow', () => veil.classList.remove('is-cover'));
-    document.addEventListener('click', (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = e.target.closest && e.target.closest('a[href]');
-      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
-      const href = a.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-      let url;
-      try { url = new URL(href, location.href); } catch (err) { return; }
-      if (url.origin !== location.origin) return;
-      // same-page anchor: let smooth scroll handle it
-      if (url.pathname === location.pathname && url.hash) return;
-      e.preventDefault();
-      veil.classList.add('is-cover');
-      setTimeout(() => { location.href = url.href; }, reduceMotion ? 0 : 430);
-    });
-  }
-
-  /* ---- Venture spotlight: glow follows the cursor over each card ---- */
-  if (finePointer) {
-    document.querySelectorAll('.venture').forEach((card) => {
-      if (!card.querySelector('.venture__spot')) {
-        const spot = document.createElement('div');
-        spot.className = 'venture__spot';
-        spot.setAttribute('aria-hidden', 'true');
-        card.prepend(spot);
-      }
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--sx', (((e.clientX - r.left) / r.width) * 100).toFixed(1) + '%');
-        card.style.setProperty('--sy', (((e.clientY - r.top) / r.height) * 100).toFixed(1) + '%');
-      }, { passive: true });
-    });
-  }
-
-  /* ---- Homepage extras that need GSAP ---- */
-  if (hasGsap && !reduceMotion) {
-    /* Scroll cue fades as the hero dims */
-    const cue = document.querySelector('.hero--home .hero__cue');
-    if (cue) {
-      gsap.to(cue, {
-        opacity: 0,
-        scrollTrigger: { trigger: '.hero--home', start: 'top top', end: '18% top', scrub: 0.4 }
-      });
-    }
-    /* Model statement: masked lines rise on scrub */
-    const mRises = gsap.utils.toArray('.model__statement .m-rise');
-    if (mRises.length) {
-      gsap.set(mRises, { yPercent: 112 });
-      gsap.timeline({
-        scrollTrigger: { trigger: '.model', start: 'top 78%', end: 'top 24%', scrub: 0.6 }
-      }).to(mRises, { yPercent: 0, stagger: 0.16, ease: 'power2.out' });
-    }
-  }
-
-  /* ---- Entry veil (homepage, once per session) ---- */
-  {
-    const entry = document.querySelector('.entry');
-    if (entry) {
-      let seen = false;
-      try { seen = !!sessionStorage.getItem('tc-entered'); } catch (err) {}
-      if (seen || reduceMotion) {
-        document.documentElement.classList.add('tc-entered');
-      } else {
-        const finish = () => {
-          if (entry.classList.contains('is-done')) return;
-          entry.classList.add('is-done');
-          try { sessionStorage.setItem('tc-entered', '1'); } catch (err) {}
-          setTimeout(() => entry.remove(), 1400);
-        };
-        setTimeout(finish, 2100);           // the beat: mark, word, line, part
-        window.addEventListener('load', () => setTimeout(finish, 1600));
-        entry.addEventListener('click', finish); // impatient hands welcome
-      }
-    }
   }
 })();

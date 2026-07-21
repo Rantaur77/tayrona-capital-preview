@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0.5in; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tayrona Capital, Image Brief, Todo el Sitio (ES)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  doc-page:not(:defined){visibility:hidden}
+  :root{--gold:#BCA56D;--blue:#082E6B;--ink:#14110E;--stone:#6b6459;--line:#e3dccb;--card:#faf6ec}
+  *{box-sizing:border-box}
+  doc-page{background:#fff;color:var(--ink);font-family:"Manrope",sans-serif;font-weight:400;line-height:1.6}
+  h1,h2,h3,.serif{font-family:"Newsreader",Georgia,serif;font-weight:300}
+  .doc-head{border-bottom:1px solid var(--line);padding-bottom:1.4rem;margin-bottom:2rem}
+  .kicker{font-family:"Spline Sans Mono",monospace;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  h1{font-size:36px;line-height:1.08;margin:.5rem 0 .4rem}
+  h1 em{font-style:italic;color:var(--blue)}
+  .lede{font-size:14px;color:var(--stone);max-width:66ch;margin:0}
+  .howto{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:1.3rem 1.5rem;margin:1.8rem 0 1.6rem}
+  .howto h2{font-size:15px;letter-spacing:.02em;margin:0 0 .7rem;color:var(--blue)}
+  .howto ul{margin:0;padding-left:1.1rem}
+  .howto li{font-size:12.5px;margin:.32rem 0;color:#4a453d}
+  .howto b{color:var(--ink);font-weight:600}
+  .settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+  .setting{border:1px solid var(--line);border-radius:2px;padding:.55rem .7rem;background:#fff}
+  .setting .s-k{font-family:"Spline Sans Mono",monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .setting .s-v{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:.15rem}
+  .pagesec{break-before:page}
+  .pagesec:first-of-type{break-before:auto}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-bottom:2px solid var(--blue);padding-bottom:.5rem;margin:0 0 1.1rem}
+  .sec-head h2{font-size:21px;color:var(--blue);margin:0}
+  .sec-head .cnt{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+  .sec-note{font-size:12px;color:var(--stone);font-style:italic;margin:-.5rem 0 1.1rem;max-width:74ch}
+  .shot{border:1px solid var(--line);border-radius:3px;margin:0 0 1rem;overflow:hidden;break-inside:avoid}
+  .shot__bar{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;background:var(--blue);color:#fff;padding:.55rem 1.1rem}
+  .shot__loc{font-family:"Spline Sans Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .shot__no{font-family:"Spline Sans Mono",monospace;font-size:9.5px;letter-spacing:.14em;color:rgba(255,255,255,.5)}
+  .shot__body{padding:.95rem 1.2rem 1.15rem}
+  .shot__title{font-family:"Newsreader",serif;font-size:20px;font-weight:400;margin:0 0 .1rem}
+  .shot__where{font-size:11.5px;color:var(--stone);margin:0 0 .8rem}
+  .specs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
+  .spec{font-family:"Spline Sans Mono",monospace;font-size:10px;letter-spacing:.02em;border:1px solid var(--line);background:var(--card);border-radius:2px;padding:.26rem .5rem;color:#4a453d}
+  .spec b{color:var(--blue);font-weight:600}
+  .plabel{font-family:"Spline Sans Mono",monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 .35rem}
+  .prompt{font-family:"Spline Sans Mono",monospace;font-size:11px;line-height:1.6;color:#2c2822;background:#fbfaf6;border:1px solid var(--line);border-left:2px solid var(--gold);border-radius:2px;padding:.8rem .95rem;white-space:pre-wrap}
+  .shot--shared .shot__bar,.shot--real .shot__bar{background:#2c2822}
+  .flag{font-size:11.5px;color:#7a5a12;background:#fbf3dd;border:1px solid #e7d9ad;border-radius:2px;padding:.6rem .85rem;margin:0}
+  .flag b{color:#5f4708}
+  .footnote{font-size:11px;color:var(--stone);border-top:1px solid var(--line);padding-top:1rem;margin-top:1.6rem;break-inside:avoid}
+</style>
+</head>
+<body>
+<doc-page size="a4" margin="0.6in">
+  <div class="doc-head">
+    <span class="kicker">Tayrona Capital · Brief Fotográfico</span>
+    <h1>Imágenes de Todo el Sitio <em>para GPT Image 2</em></h1>
+    <p class="lede">Cada imagen del sitio web, página por página. Todas deben leerse como fotografía genuina de ultra lujo. Nada puede parecer renderizado, ilustrado ni generado por IA. Los ajustes del modelo son constantes; solo cambia la relación de aspecto en cada toma.</p>
+  </div>
+  <div class="howto">
+    <h2>Cómo usar esta hoja. Ajustes de Higgsfield</h2>
+    <ul><li>En Higgsfield, selecciona el modelo <b>GPT Image 2</b> y aplica los cuatro controles fijos de abajo en cada imagen.</li><li>Pega el <b>prompt</b> exactamente y luego ajusta la <b>relación de aspecto</b> indicada en esa toma concreta.</li><li>Guarda cada archivo con el <b>nombre exacto</b> indicado. No lo renombres. Ese es el espacio donde entra en el sitio.</li><li>Mantén el lote en <b>1 imagen</b> por generación para ahorrar créditos; repite solo si un resultado falla. Las reglas de realismo al final de cada prompt son las que evitan que las imágenes parezcan sintéticas, consérvalas.</li></ul>
+    <div class="settings-grid"><div class="setting"><div class="s-k">Modelo</div><div class="s-v">GPT Image 2</div></div><div class="setting"><div class="s-k">Calidad</div><div class="s-v">Alta</div></div><div class="setting"><div class="s-k">Resolución</div><div class="s-v">4K</div></div><div class="setting"><div class="s-k">Relación de aspecto</div><div class="s-v">por toma</div></div><div class="setting"><div class="s-k">Tamaño de lote</div><div class="s-v">1 imagen</div></div><div class="setting"><div class="s-k">Formato</div><div class="s-v">PNG</div></div></div>
+  </div>
+  <section class="pagesec"><div class="sec-head"><h2 class="serif">Compartida en todo el sitio</h2><span class="cnt">1 imágenes</span></div><p class="sec-note">Una sola imagen sirve para todos los héroes interiores. Genérala una vez.</p><div class="shot"><div class="shot__bar"><span class="shot__loc">Compartida en todo el sitio · Héroe del sitio</span><span class="shot__no">01</span></div><div class="shot__body"><h3 class="shot__title">Héroe del sitio</h3><p class="shot__where">Fondo a pantalla completa en Inicio, Nosotros, Principios y Gobernanza.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/hero.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Paisaje amplio y cinematográfico al primer amanecer sobre la Sierra Nevada de Santa Marta, norte de Colombia: cadenas de montañas en capas envueltas en una bruma matinal baja, sombra azul fría del amanecer en los valles que da paso a la primera luz dorada cálida sobre las cimas más altas, un atisbo lejano de la costa del Caribe. Vasto, sereno, soberano. Bruma atmosférica profunda entre las cumbres, sutil destello de sol bajo, sin personas, sin edificios. Fotografía aérea editorial, lente de 50mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Inicio · Fila de Maisons</h2><span class="cnt">5 imágenes</span></div><p class="sec-note">Cinco naturalezas muertas en fila. Familia de iluminación tenue y consistente en las cinco.</p><div class="shot"><div class="shot__bar"><span class="shot__loc">Inicio · Fila de Maisons · Qvinto, esmeralda colombiana</span><span class="shot__no">02</span></div><div class="shot__body"><h3 class="shot__title">Qvinto, esmeralda colombiana</h3><p class="shot__where">Miniatura de la Maison de Alta Joyería.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/maison-qvinto.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una esmeralda colombiana natural de máxima calidad, ultrarrealista, talla esmeralda, apoyada sobre pizarra oscura pulida. Verde bosque intenso, profundo y saturado, con claridad excepcional y un brillo luminoso desde el interior, piedra de calidad de inversión. Solo el más leve indicio de finas inclusiones naturales en lo profundo, sutiles y apenas visibles, sin grietas en la superficie, sin fracturas, facetas limpias y pulidas. Luz direccional suave rozando la faceta superior, revelando profundidad y brillo. Un tenue polvo de finas escamas de oro esparcidas sobre la pizarra oscura alrededor de la base, no sobre la gema. Fondo casi negro, elegante espacio negativo arriba a la derecha, facetas nítidas, fotografía de joyería de museo tenue y cinematográfica, naturaleza muerta en formato medio, editorial de ultra lujo contenido. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Inicio · Fila de Maisons · Ameria Riva, textil de vicuña</span><span class="shot__no">03</span></div><div class="shot__body"><h3 class="shot__title">Ameria Riva, textil de vicuña</h3><p class="shot__where">Miniatura de la Maison de Alta Textil.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/maison-ameria.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Naturaleza muerta macro de paño de vicuña sin teñir, la fibra natural más rara del mundo, en cálidos tonos caramelo y beige marfil suave. Un solo pliegue cae sobre el encuadre, revelando el tejido extremadamente fino y denso y el suave vello que atrapa la luz. Sin estampado, sin logotipo. Luz de estudio cálida y rasante desde la izquierda, sombra suave y profunda en los pliegues, fondo marrón cálido oscuro, amplio espacio negativo. Lente macro de 100mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Inicio · Fila de Maisons · Tayrona Cacao, el grano</span><span class="shot__no">04</span></div><div class="shot__body"><h3 class="shot__title">Tayrona Cacao, el grano</h3><p class="shot__where">Miniatura de la Maison de Cacao.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/maison-cacao.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Naturaleza muerta macro de una mazorca de cacao ecuatoriano fresca partida por la mitad, revelando hileras de semillas pálidas en pulpa blanca traslúcida y brillante dentro de una cáscara marrón rojiza intensa. Precisión botánica, pulpa interior húmeda, cáscara profunda y texturizada, apoyada sobre piedra oscura. Luz tenue de fuente única desde arriba a la izquierda, sombra profunda, fondo marrón cálido casi negro, amplio espacio negativo. Lente macro de 100mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Inicio · Fila de Maisons · Rudis Sylva, el movimiento</span><span class="shot__no">05</span></div><div class="shot__body"><h3 class="shot__title">Rudis Sylva, el movimiento</h3><p class="shot__where">Miniatura de la Maison de Alta Relojería.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/maison-rudis.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Naturaleza muerta macro de un movimiento de alta relojería suiza acabado a mano: puentes con finas estrías de Ginebra y biseles pulidos a espejo, rubíes en chatones de oro, tornillos de acero pavonado, dobles volantes expuestos. Tonos fríos de platino y acero con acentos cálidos de oro, precisión de instrumento. Luz tenue rasante desde arriba a la izquierda que capta los biseles y las estrías, sombra profunda, fondo frío casi negro, amplio espacio negativo. Lente macro de 100mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Inicio · Fila de Maisons · Sagana, el refugio</span><span class="shot__no">06</span></div><div class="shot__body"><h3 class="shot__title">Sagana, el refugio</h3><p class="shot__where">Miniatura de la Maison de Hospitalidad de Ultra Lujo.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/maison-sagana.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Interior arquitectónico de una suite privada de lodge de ultra lujo que se abre a un horizonte despejado. Una habitación serena y despejada en madera natural, piedra, lino y textiles neutros, con una pared de vidrio que enmarca montañas que se encuentran con un bosque verde profundo al anochecer. Sin personas. Acentos verdes intensos tipo gema. Luz cálida y baja del atardecer dorado, sombra interior suave, amplio espacio negativo. Lente tilt-shift de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Nosotros</h2><span class="cnt">1 imágenes</span></div><div class="shot shot--shared"><div class="shot__bar"><span class="shot__loc">Nosotros · Héroe</span><span class="shot__no">07</span></div><div class="shot__body"><h3 class="shot__title">Héroe</h3><p class="flag"><b>Sin imagen aparte.</b> Usa el Héroe del sitio compartido (assets/hero.jpg).</p></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Principios</h2><span class="cnt">1 imágenes</span></div><div class="shot shot--shared"><div class="shot__bar"><span class="shot__loc">Principios · Héroe</span><span class="shot__no">08</span></div><div class="shot__body"><h3 class="shot__title">Héroe</h3><p class="flag"><b>Sin imagen aparte.</b> Usa el Héroe del sitio compartido (assets/hero.jpg).</p></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Gobernanza</h2><span class="cnt">1 imágenes</span></div><div class="shot shot--shared"><div class="shot__bar"><span class="shot__loc">Gobernanza · Héroe</span><span class="shot__no">09</span></div><div class="shot__body"><h3 class="shot__title">Héroe</h3><p class="flag"><b>Sin imagen aparte.</b> Usa el Héroe del sitio compartido (assets/hero.jpg). Opcionalmente su propia imagen arquitectónica.</p></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Qvinto</h2><span class="cnt">5 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Qvinto · El taller lapidario</span><span class="shot__no">10</span></div><div class="shot__body"><h3 class="shot__title">El taller lapidario</h3><p class="shot__where">Figura dividida, el corte y el taller.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/qv-lapidary.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un taller lapidario bajo luz tenue: las manos de un maestro lapidario y herramientas de precisión trabajando una esmeralda colombiana en bruto sobre un banco, una esmeralda liberada captando un haz de luz sobre un fondo casi negro. Oficio concentrado, polvo fino, instrumentos de latón desgastados, resplandor verde esmeralda. Luz dramática y tenue, sombra profunda. Lente de 50mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Qvinto · Lámina I, collar</span><span class="shot__no">11</span></div><div class="shot__body"><h3 class="shot__title">Lámina I, collar</h3><p class="shot__where">Lámina de colección.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 3:4</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/qv-plate-1.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una sola pieza de alta joyería de esmeralda, un collar fino con esmeraldas colombianas verde intenso y diamantes en oro pulido, presentado sobre una superficie negra e iluminado desde arriba. Esmeralda rica y saturada, facetas brillantes, reflejos elegantes. Fotografía de joyería de museo tenue, sombra profunda, espacio negativo. Lente macro de 100mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Qvinto · Lámina II, anillo</span><span class="shot__no">12</span></div><div class="shot__body"><h3 class="shot__title">Lámina II, anillo</h3><p class="shot__where">Lámina de colección.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 3:4</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/qv-plate-2.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una sola pieza de alta joyería de esmeralda, un anillo fino con una esmeralda colombiana verde intenso central y diamantes en oro pulido, presentado sobre una superficie negra e iluminado desde arriba. Esmeralda rica y saturada, facetas brillantes, reflejos elegantes. Fotografía de joyería de museo tenue, sombra profunda, espacio negativo. Lente macro de 100mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Qvinto · Lámina III, pendientes</span><span class="shot__no">13</span></div><div class="shot__body"><h3 class="shot__title">Lámina III, pendientes</h3><p class="shot__where">Lámina de colección.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 3:4</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/qv-plate-3.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un par de pendientes de alta joyería de esmeralda con esmeraldas colombianas verde intenso y diamantes en oro pulido, presentados sobre una superficie negra e iluminados desde arriba. Esmeralda rica y saturada, facetas brillantes, reflejos elegantes. Fotografía de joyería de museo tenue, sombra profunda, espacio negativo. Lente macro de 100mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Qvinto · La boutique</span><span class="shot__no">14</span></div><div class="shot__body"><h3 class="shot__title">La boutique</h3><p class="shot__where">Interior a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/qv-boutique.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Interior de una boutique de alta joyería Qvinto de ultra lujo: arquitectura escultórica, paleta de verde esmeralda intenso y oro champán, vitrinas iluminadas que brillan contra la sombra profunda, piedra pulida y metal cepillado, sin personas. Luz ambiental tenue, profundidad cinematográfica. Lente arquitectónica de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Ameria Riva</h2><span class="cnt">3 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Ameria Riva · El vellón de origen</span><span class="shot__no">15</span></div><div class="shot__body"><h3 class="shot__title">El vellón de origen</h3><p class="shot__where">Figura dividida de origen.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/ar-origin.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Vellón de vicuña sin teñir en cálidos tonos caramelo naturales, crudo y sin tratar, textura suave y aterciopelada llenando el encuadre, algunas fibras sueltas captando la luz cálida rasante sobre un fondo marrón cálido oscuro. Estudio de material de lujo silencioso. Lente macro de 100mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Ameria Riva · El telar</span><span class="shot__no">16</span></div><div class="shot__body"><h3 class="shot__title">El telar</h3><p class="shot__where">Figura dividida de tejido.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/ar-loom.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un telar andino bajo luz cálida y tenue: hilo crudo sin teñir tensado, un textil tejido a mano en proceso en tonos marfil y caramelo naturales, madera envejecida, oficio humano sin rostros. Luz direccional cálida, sombra profunda. Lente de 50mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Ameria Riva · La boutique</span><span class="shot__no">17</span></div><div class="shot__body"><h3 class="shot__title">La boutique</h3><p class="shot__where">Interior a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/ar-boutique.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Interior de una boutique de alta textil Ameria Riva: arquitectura minimalista y cálida, paredes de textiles naturales plegados en marfil, camello y marrón vicuña, luz suave y difusa, formas escultóricas, sin personas. Editorial de lujo silencioso. Lente arquitectónica de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Tayrona Cacao</h2><span class="cnt">6 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Cacao · El cultivo</span><span class="shot__no">18</span></div><div class="shot__body"><h3 class="shot__title">El cultivo</h3><p class="shot__where">Origen.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/cacao-origin.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un cultivo de cacao al amanecer en Manabí, Ecuador: mazorcas de cacao maduras creciendo directamente sobre los troncos, hojas verdes intensas, bruma suave y luz cálida del amanecer filtrándose entre el dosel. Sin personas. Exuberante, húmedo, vivo. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Cacao · Fermentación</span><span class="shot__no">19</span></div><div class="shot__body"><h3 class="shot__title">Fermentación</h3><p class="shot__where">Proceso.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/cacao-ferment.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una casa de fermentación de cacao bajo luz cálida y tenue: cajas de fermentación de cedro llenas de granos de cacao, una pala de madera a medio girar, vapor y luz ámbar cálida, precisión artesanal, sin rostros. Lente de 50mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Cacao · Salón de cata</span><span class="shot__no">20</span></div><div class="shot__body"><h3 class="shot__title">Salón de cata</h3><p class="shot__where">Experiencia.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/cacao-lounge.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un salón de cata de chocolate de origen único de ultra lujo: luz ámbar tenue, madera oscura pulida, un refinado servicio de chocolate emplatado sobre piedra, íntimo y silencioso, sin personas. Luz cálida y tenue, sombra profunda. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Cacao · El taller</span><span class="shot__no">21</span></div><div class="shot__body"><h3 class="shot__title">El taller</h3><p class="shot__where">Oficio.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/cacao-workshop.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un taller de chocolate: un banco de mármol blanco, las manos de un artesano sin rostro trabajando chocolate atemperado brillante y nibs de cacao en finas barras, brillo intenso, luz cálida y concentrada. Lente macro de 50mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Cacao · El laboratorio</span><span class="shot__no">22</span></div><div class="shot__body"><h3 class="shot__title">El laboratorio</h3><p class="shot__where">Precisión.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/cacao-lab.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un laboratorio de sabor de chocolate silencioso y preciso: recipientes de tueste y molienda de pequeño lote en acero cepillado y vidrio, granos de cacao y pasta molida, luz limpia y concentrada, atmósfera científica y serena, sin personas. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Cacao · Buque insignia en la selva</span><span class="shot__no">23</span></div><div class="shot__body"><h3 class="shot__title">Buque insignia en la selva</h3><p class="shot__where">Interior a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/cacao-boutique.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Interior de una boutique buque insignia de Tayrona Cacao en la selva: arquitectura escultórica de madera, luz de linternas y velas, paleta de marrón cacao intenso y oro antiguo, una vitrina resplandeciente de chocolate fino, vegetación densa tras el vidrio, sin personas. Luz baja cinematográfica. Lente arquitectónica de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Rudis Sylva</h2><span class="cnt">2 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Rudis Sylva · La cadena en una sola casa</span><span class="shot__no">24</span></div><div class="shot__body"><h3 class="shot__title">La cadena en una sola casa</h3><p class="shot__where">Integración.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/rudis-integration.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una naturaleza muerta que muestra toda la cadena de la relojería dentro de una sola casa: material metálico en bruto, un componente parcialmente mecanizado y un movimiento acabado decorado a mano dispuestos juntos sobre un banco oscuro bajo luz fría de acero, herramientas de precisión cerca. Nivel de instrumento, sombra profunda. Lente macro de 60mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Rudis Sylva · El taller</span><span class="shot__no">25</span></div><div class="shot__body"><h3 class="shot__title">El taller</h3><p class="shot__where">Interior a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/rudis-boutique.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Interior de una boutique-taller de alta relojería Rudis Sylva: luz fría y baja azul acero, arquitectura oscura y precisa, un único movimiento acabado expuesto bajo vidrio y suavemente iluminado, metal cepillado y madera oscura, sin personas. Cinematográfico, nivel de instrumento. Lente arquitectónica de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Sagana</h2><span class="cnt">4 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Sagana · Héroe</span><span class="shot__no">26</span></div><div class="shot__body"><h3 class="shot__title">Héroe</h3><p class="shot__where">Héroe a pantalla completa (también póster del video).</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/sagana-hero.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Paisaje amplio y cinematográfico al primer amanecer: un vasto y sereno paisaje natural, dosel de selva o montañas encontrándose con el agua, con una única y discreta propiedad de ultra lujo integrada en él, horizonte despejado, cálidos tonos tierra y bruma suave. Sin personas. Lente de 35mm, luz natural del amanecer. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Sagana · La bienvenida</span><span class="shot__no">27</span></div><div class="shot__body"><h3 class="shot__title">La bienvenida</h3><p class="shot__where">Figura dividida de servicio.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/sagana-service.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un interior de ultra lujo silencioso a la llegada: materiales naturales, una mesa elegantemente dispuesta para un huésped, luz cálida y tenue, detalle local fresco, contención refinada, sin personas. Lente de 50mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Sagana · Terruño vivo</span><span class="shot__no">28</span></div><div class="shot__body"><h3 class="shot__title">Terruño vivo</h3><p class="shot__where">Figura dividida de terruño.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/sagana-terroir.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un paisaje de terruño vivo: dosel de selva encontrándose con agua en calma, piedra volcánica, verdes profundos y cálidos tonos tierra, luz suave, intacto y sin personas. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Sagana · El destino al anochecer</span><span class="shot__no">29</span></div><div class="shot__body"><h3 class="shot__title">El destino al anochecer</h3><p class="shot__where">Declaración a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/sagana-statement.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un destino de ultra lujo al anochecer, iluminado cálidamente desde el interior, integrado en un vasto y sereno paisaje bajo un cielo azul profundo del atardecer, montañas o bosque al fondo, sin personas. Cinematográfico, sereno. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Finanzas y Desarrollo Global</h2><span class="cnt">5 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Finanzas y Desarrollo Global · Empleo</span><span class="shot__no">30</span></div><div class="shot__body"><h3 class="shot__title">Empleo</h3><p class="shot__where">Imagen de pilar.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/pillar-stk-1.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una fuerza laboral de construcción en una gran obra de infraestructura a la hora dorada: grúas y estructura de acero elevándose, trabajadores a media distancia, luz cálida entre el polvo, escala y progreso. Editorial documental. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Finanzas y Desarrollo Global · Construcción de naciones</span><span class="shot__no">31</span></div><div class="shot__body"><h3 class="shot__title">Construcción de naciones</h3><p class="shot__where">Imagen de pilar.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/pillar-stk-2.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Infraestructura nacional y arquitectura institucional al amanecer: un edificio cívico o institucional monumental, líneas limpias y fuertes, luz fría de la mañana que se templa en los bordes, autoridad serena, sin multitudes. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Finanzas y Desarrollo Global · Impuestos e ingresos</span><span class="shot__no">32</span></div><div class="shot__body"><h3 class="shot__title">Impuestos e ingresos</h3><p class="shot__where">Imagen de pilar.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/pillar-stk-3.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una imagen de fortaleza y crecimiento de capital en tonos cálidos: un amplio distrito financiero moderno a la hora dorada, profundidad y permanencia, cálida luz dorada, sin texto ni gráficos. Lente de 50mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Finanzas y Desarrollo Global · Sostenibilidad</span><span class="shot__no">33</span></div><div class="shot__body"><h3 class="shot__title">Sostenibilidad</h3><p class="shot__where">Imagen de pilar.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/pillar-stk-4.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Energía renovable en la naturaleza: un parque solar o turbinas eólicas dentro de un paisaje verde a la hora dorada, limpio y armonioso, luz cálida, sin personas. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Finanzas y Desarrollo Global · Fundamento</span><span class="shot__no">34</span></div><div class="shot__body"><h3 class="shot__title">Fundamento</h3><p class="shot__where">Fondo a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/foundation-bg.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Infraestructura nacional terminada a la hora dorada: un hospital moderno, un puerto o una red eléctrica, monumental y en funcionamiento, luz cálida y baja, escala serena, sin multitudes. Amplio y cinematográfico. Lente de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Financiación de Proyectos</h2><span class="cnt">5 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Financiación de Proyectos · Hospitalidad y destinos</span><span class="shot__no">35</span></div><div class="shot__body"><h3 class="shot__title">Hospitalidad y destinos</h3><p class="shot__where">Fondo de banda sectorial.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/pf-sector-hospitality.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un hotel de ultra lujo y destino integrado a la hora dorada: arquitectura contemporánea refinada en el paisaje, luz cálida y baja, piscinas y terrazas, sin multitudes. Amplio y cinematográfico. Lente de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Financiación de Proyectos · Transporte y movilidad</span><span class="shot__no">36</span></div><div class="shot__body"><h3 class="shot__title">Transporte y movilidad</h3><p class="shot__where">Fondo de banda sectorial.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/pf-sector-transport.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un metro o línea ferroviaria moderna en una ciudad: un tren eléctrico elegante y arquitectura limpia de estación, movilidad urbana a la hora dorada, movimiento y orden, pocas personas. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Financiación de Proyectos · Industria y recursos</span><span class="shot__no">37</span></div><div class="shot__body"><h3 class="shot__title">Industria y recursos</h3><p class="shot__where">Fondo de banda sectorial.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/pf-sector-industry.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Industria, energía y recursos a escala a la hora dorada: una instalación industrial moderna y limpia o una extensión agrícola, luz cálida, capacidad monumental, sin multitudes. Amplio y cinematográfico. Lente de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Financiación de Proyectos · Lo que construye</span><span class="shot__no">38</span></div><div class="shot__body"><h3 class="shot__title">Lo que construye</h3><p class="shot__where">Fondo a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/pf-foundation-bg.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un proyecto emblemático terminado a la hora dorada: un hotel, una línea ferroviaria o una industria en funcionamiento, luz cálida y baja, escala serena, sin multitudes. Amplio y cinematográfico. Lente de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Financiación de Proyectos · Acceso / Calificación</span><span class="shot__no">39</span></div><div class="shot__body"><h3 class="shot__title">Acceso / Calificación</h3><p class="shot__where">Fondo a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/pf-access-bg.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un proyecto terminado a la hora dorada: un puerto, una red eléctrica o una industria en funcionamiento, monumental y operativo, luz cálida y baja, sin multitudes. Amplio y cinematográfico. Lente de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Financiación Soberana</h2><span class="cnt">4 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Financiación Soberana · Infraestructura</span><span class="shot__no">40</span></div><div class="shot__body"><h3 class="shot__title">Infraestructura</h3><p class="shot__where">Sector de apoyo.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/sf-support-infrastructure.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Infraestructura nacional a escala: autopistas, transporte y sistemas cívicos vistos desde arriba a la hora dorada, orden y conexión, luz cálida, sin multitudes. Aéreo cinematográfico. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Financiación Soberana · Industria</span><span class="shot__no">41</span></div><div class="shot__body"><h3 class="shot__title">Industria</h3><p class="shot__where">Sector de apoyo.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/sf-support-industry.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Industria, agricultura y capacidad de recursos a escala nacional: tierra productiva extensa o un complejo industrial limpio a la hora dorada, luz cálida, monumental, sin multitudes. Amplio y cinematográfico. Lente de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Financiación Soberana · Desarrollo social</span><span class="shot__no">42</span></div><div class="shot__body"><h3 class="shot__title">Desarrollo social</h3><p class="shot__where">Sector de apoyo.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/sf-support-social.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Salud, medio ambiente y desarrollo comunitario a la hora dorada: un hospital moderno o un espacio cívico dentro de un paisaje cuidado, luz cálida, dignidad y calma, pocas personas. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Financiación Soberana · Acceso / Calificación</span><span class="shot__no">43</span></div><div class="shot__body"><h3 class="shot__title">Acceso / Calificación</h3><p class="shot__where">Fondo a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/sf-access-bg.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una obra terminada a escala soberana a la hora dorada: un puerto, una red nacional o un distrito capital, monumental y operativo, luz cálida y baja, autoridad serena, sin multitudes. Amplio y cinematográfico. Lente de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Empresa Conjunta</h2><span class="cnt">1 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Empresa Conjunta · Acceso / Calificación</span><span class="shot__no">44</span></div><div class="shot__body"><h3 class="shot__title">Acceso / Calificación</h3><p class="shot__where">Fondo a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/jv-access-bg.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un activo de empresa conjunta terminado a la hora dorada: un distrito recién desarrollado o una industria moderna en funcionamiento, escala y progreso compartidos, luz cálida y baja, sin multitudes. Amplio y cinematográfico. Lente de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Fortalecimiento de Capital</h2><span class="cnt">5 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Fortalecimiento de Capital · Infraestructura</span><span class="shot__no">45</span></div><div class="shot__body"><h3 class="shot__title">Infraestructura</h3><p class="shot__where">Imagen de aplicación.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/ce-app-infrastructure.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Infraestructura de importancia nacional a escala: un gran puente, puerto, línea ferroviaria o red eléctrica, ingeniería monumental a la hora dorada, luz cálida, sin multitudes. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Fortalecimiento de Capital · Hospitalidad</span><span class="shot__no">46</span></div><div class="shot__body"><h3 class="shot__title">Hospitalidad</h3><p class="shot__where">Imagen de aplicación.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/ce-app-hospitality.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un desarrollo emblemático de hospitalidad o destino a la hora dorada: arquitectura refinada en el paisaje, luz cálida y baja, sin multitudes. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Fortalecimiento de Capital · Desarrollo nacional</span><span class="shot__no">47</span></div><div class="shot__body"><h3 class="shot__title">Desarrollo nacional</h3><p class="shot__where">Imagen de aplicación.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/ce-app-national.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un desarrollo nacional o regional a gran escala: un skyline moderno, distrito o plan maestro visto a la hora dorada, luz cálida, escala y ambición, sin multitudes. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Fortalecimiento de Capital · Empresa</span><span class="shot__no">48</span></div><div class="shot__body"><h3 class="shot__title">Empresa</h3><p class="shot__where">Imagen de aplicación.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/ce-app-enterprise.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una empresa consolidada en expansión: una instalación industrial moderna y limpia, sede corporativa o línea de producción a la hora dorada, luz cálida, capacidad, pocas personas. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Fortalecimiento de Capital · Acceso / Calificación</span><span class="shot__no">49</span></div><div class="shot__body"><h3 class="shot__title">Acceso / Calificación</h3><p class="shot__where">Fondo a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/ce-access-bg.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una obra emblemática terminada a la hora dorada: un distrito financiero, un frente marítimo desarrollado o una institución, luz cálida y baja, permanencia serena, sin multitudes. Amplio y cinematográfico. Lente de 24mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Inversión Estratégica</h2><span class="cnt">1 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Inversión Estratégica · Materiales tras la calificación</span><span class="shot__no">50</span></div><div class="shot__body"><h3 class="shot__title">Materiales tras la calificación</h3><p class="shot__where">Fondo a sangre completa.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/si-qualify-bg.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un interior emblemático silencioso u obra terminada a la hora dorada: una sala de juntas privada, una institución o un frente marítimo desarrollado, refinado y quieto, luz cálida y baja, sin personas. Cinematográfico. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Tayrona Emeralds</h2><span class="cnt">4 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Emeralds · En bruto y tallada</span><span class="shot__no">51</span></div><div class="shot__body"><h3 class="shot__title">En bruto y tallada</h3><p class="shot__where">Imagen puente.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/em-bridge.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una esmeralda colombiana tallada junto a su cristal en bruto, la misma piedra antes y después del tallado, sobre una superficie oscura bajo luz uniforme de lupa, mostrando la transformación de crudo a gema. Procedencia mineral, verde intenso, detalle fino. Lente macro de 100mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Emeralds · La veta</span><span class="shot__no">52</span></div><div class="shot__body"><h3 class="shot__title">La veta</h3><p class="shot__where">Lámina.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/em-plate-1.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una veta de esmeralda colombiana in situ en Gachalá: un cristal de esmeralda verde vivo incrustado en roca esquisto oscura bajo tierra, superficie mineral húmeda, cruda y geológica, luz direccional tenue. Lente macro de 60mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Emeralds · Recuperación</span><span class="shot__no">53</span></div><div class="shot__body"><h3 class="shot__title">Recuperación</h3><p class="shot__where">Lámina.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/em-plate-2.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Recuperación: cristales de esmeralda en bruto recién liberados de la roca gris, dispuestos sobre un paño de clasificación, húmedos y sin tratar, imperfecciones naturales, luz de día uniforme. Detalle mineral documental. Lente macro de 60mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Emeralds · Clasificación</span><span class="shot__no">54</span></div><div class="shot__body"><h3 class="shot__title">Clasificación</h3><p class="shot__where">Lámina.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/em-plate-3.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Clasificación: esmeralda en bruto graduada dispuesta a mano en hileras ordenadas sobre un paño neutro bajo luz uniforme, verdes y tamaños variados, una lupa cerca, auténtico y documental. Lente de 50mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Tayrona MgO</h2><span class="cnt">5 imágenes</span></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona MgO · El material</span><span class="shot__no">55</span></div><div class="shot__body"><h3 class="shot__title">El material</h3><p class="shot__where">Estudio de material.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/mgo-material.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un tablero de óxido de magnesio visto de canto bajo luz rasante: un panel mineral pálido y denso que muestra su sección transversal fibrosa y compacta, precisión industrial, tonos neutros fríos, sombra profunda. Estudio de material. Lente macro de 60mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona MgO · Del tablero al sistema</span><span class="shot__no">56</span></div><div class="shot__body"><h3 class="shot__title">Del tablero al sistema</h3><p class="shot__where">Sección.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/mgo-bridge.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una sección de un panel estructural aislado: revestimiento de MgO sobre un marco de acero galvanizado con núcleo aislante, sección transversal limpia y de ingeniería sobre un banco, luz industrial fría. Lente de 50mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona MgO · El tablero</span><span class="shot__no">57</span></div><div class="shot__body"><h3 class="shot__title">El tablero</h3><p class="shot__where">Lámina.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/mgo-plate-1.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un panel de revestimiento de MgO certificado por ICC: detalle de superficie y borde de un tablero de construcción pálido y denso, textura sutil, luz fría y uniforme, precisión industrial. Lente macro de 60mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona MgO · El sistema</span><span class="shot__no">58</span></div><div class="shot__body"><h3 class="shot__title">El sistema</h3><p class="shot__where">Lámina.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/mgo-plate-2.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un panel estructural aislado en una línea de fábrica: el marco de acero visible en su interior, un entorno de fabricación moderno y limpio, luz industrial fría, pocas personas. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona MgO · La estructura</span><span class="shot__no">59</span></div><div class="shot__body"><h3 class="shot__title">La estructura</h3><p class="shot__where">Lámina.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 4:3</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/mgo-plate-3.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un edificio terminado resistente al clima en un corredor de huracanes: una estructura moderna y duradera en calma bajo un dramático cielo costero, fortaleza de ingeniería, luz natural, sin multitudes. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div></section><section class="pagesec"><div class="sec-head"><h2 class="serif">Tayrona Entertainment Group</h2><span class="cnt">8 imágenes</span></div><p class="sec-note">Los seis fotogramas son títulos de archivo reales. Consigue los fotogramas oficiales, no los generes.</p><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Entertainment Group · En rodaje</span><span class="shot__no">60</span></div><div class="shot__body"><h3 class="shot__title">En rodaje</h3><p class="shot__where">Figura dividida.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/teg-model.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Una producción cinematográfica en marcha en un set oscurecido: una cámara de cine, equipos de iluminación y siluetas del equipo trabajando, luz cálida práctica contra la sombra profunda, atmósfera cinematográfica. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot"><div class="shot__bar"><span class="shot__loc">Tayrona Entertainment Group · Al mundo</span><span class="shot__no">61</span></div><div class="shot__body"><h3 class="shot__title">Al mundo</h3><p class="shot__where">Imagen puente.</p><div class="specs"><span class="spec"><b>Calidad</b> Alta</span><span class="spec"><b>Resolución</b> 4K</span><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Lote</b> 1</span><span class="spec"><b>Archivo</b> assets/teg-bridge.jpg</span></div><p class="plabel">Prompt</p><div class="prompt">Un fotograma encontrando a su público: una gran pantalla de cine iluminada brillando en una sala oscurecida, filas de asientos en silueta, luz cálida proyectada, reverencia silenciosa. Lente de 35mm. Ultrarrealista, fotográfico, indistinguible de una fotografía profesional real. Luz natural, color fiel a la realidad, grano natural fino, poca profundidad de campo cuando corresponda. No es un render, no es CGI, sin ilustración, sin sobresaturación, sin halos HDR, sin texto, sin marca de agua.</div></div></div><div class="shot shot--real"><div class="shot__bar"><span class="shot__loc">Tayrona Entertainment Group · Juana La Loca (fotograma)</span><span class="shot__no">62</span></div><div class="shot__body"><h3 class="shot__title">Juana La Loca (fotograma)</h3><div class="specs"><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Archivo</b> assets/films/teg-film-1.webp</span></div><p class="flag"><b>No generar.</b> Es un fotograma de archivo real. Consigue el fotograma oficial y guárdalo con el nombre indicado.</p></div></div><div class="shot shot--real"><div class="shot__bar"><span class="shot__loc">Tayrona Entertainment Group · Crónica de una muerte anunciada (fotograma)</span><span class="shot__no">63</span></div><div class="shot__body"><h3 class="shot__title">Crónica de una muerte anunciada (fotograma)</h3><div class="specs"><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Archivo</b> assets/films/teg-film-2.webp</span></div><p class="flag"><b>No generar.</b> Es un fotograma de archivo real. Consigue el fotograma oficial y guárdalo con el nombre indicado.</p></div></div><div class="shot shot--real"><div class="shot__bar"><span class="shot__loc">Tayrona Entertainment Group · La Misión (fotograma)</span><span class="shot__no">64</span></div><div class="shot__body"><h3 class="shot__title">La Misión (fotograma)</h3><div class="specs"><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Archivo</b> assets/films/teg-film-3.webp</span></div><p class="flag"><b>No generar.</b> Es un fotograma de archivo real. Consigue el fotograma oficial y guárdalo con el nombre indicado.</p></div></div><div class="shot shot--real"><div class="shot__bar"><span class="shot__loc">Tayrona Entertainment Group · Fitzcarraldo (fotograma)</span><span class="shot__no">65</span></div><div class="shot__body"><h3 class="shot__title">Fitzcarraldo (fotograma)</h3><div class="specs"><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Archivo</b> assets/films/teg-film-4.webp</span></div><p class="flag"><b>No generar.</b> Es un fotograma de archivo real. Consigue el fotograma oficial y guárdalo con el nombre indicado.</p></div></div><div class="shot shot--real"><div class="shot__bar"><span class="shot__loc">Tayrona Entertainment Group · Quo Vadis (fotograma)</span><span class="shot__no">66</span></div><div class="shot__body"><h3 class="shot__title">Quo Vadis (fotograma)</h3><div class="specs"><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Archivo</b> assets/films/teg-film-5.webp</span></div><p class="flag"><b>No generar.</b> Es un fotograma de archivo real. Consigue el fotograma oficial y guárdalo con el nombre indicado.</p></div></div><div class="shot shot--real"><div class="shot__bar"><span class="shot__loc">Tayrona Entertainment Group · Ágora (fotograma)</span><span class="shot__no">67</span></div><div class="shot__body"><h3 class="shot__title">Ágora (fotograma)</h3><div class="specs"><span class="spec"><b>Aspecto</b> 16:9</span><span class="spec"><b>Archivo</b> assets/films/teg-film-6.webp</span></div><p class="flag"><b>No generar.</b> Es un fotograma de archivo real. Consigue el fotograma oficial y guárdalo con el nombre indicado.</p></div></div></section>
+  <p class="footnote">Preparado para Sergi. Conjunto completo del sitio. Los tres héroes interiores (Nosotros, Principios, Gobernanza) reutilizan el Héroe del sitio compartido, de modo que 52 imágenes únicas más el héroe cubren el sitio; los seis fotogramas se consiguen, no se generan. Los nombres de archivo coinciden con el sitio en producción, listos para insertar.</p>
+</doc-page>
+<script src="doc-page.js"></script>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "Image Brief - Full Site -ES-";
+  // rAF raced with a short timeout: inside a cross-origin iframe (PrintMode),
+  // rAF can be throttled or paused even while the tab is focused, which would
+  // hang the scroll loop and never reach print(). Same pattern as
+  // buildExportSettleScript (export/shared.ts).
+  var raf = function () {
+    return Promise.race([
+      new Promise(function (r) { requestAnimationFrame(r); }),
+      new Promise(function (r) { setTimeout(r, 50); }),
+    ]);
+  };
+  var t0 = performance.now();
+  var mark = function (phase) {
+    var ms = Math.round(performance.now() - t0);
+    console.info('[autoprint]', phase, ms + 'ms');
+    try { parent.postMessage({ __omelette_autoprint: { phase: phase, ms: ms } }, '*'); } catch (e) {}
+  };
+  mark('start');
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    // A placeholder whose fetch failed (.sc-placeholder-error inside) keeps
+    // .sc-placeholder forever — don't wait on it. JS loop, not :has(), so an
+    // engine without :has() support can't throw out of the while and skip
+    // print() entirely.
+    var pendingPlaceholders = function () {
+      var all = settleRoot.querySelectorAll('.sc-placeholder'), n = 0;
+      for (var i = 0; i < all.length; i++)
+        if (!all[i].querySelector('.sc-placeholder-error')) n++;
+      return n;
+    };
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        pendingPlaceholders() === 0;
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  mark('settle-done' + (settleRoot ? ' (errs=' + settleRoot.querySelectorAll('.sc-placeholder-error').length + ' pending=' + pendingPlaceholders() + ')' : ''));
+  // Project support.js may predate runtime default-seeding; push via bridge.
+  if (isDc && window.__dcSetProps && window.__dcRootName) {
+    try {
+      const dpEl = document.querySelector('script[data-dc-script]');
+      const meta = JSON.parse((dpEl && dpEl.getAttribute('data-props')) || '{}');
+      const bag = {};
+      for (const k in meta)
+        if (k[0] !== '$' && meta[k] && meta[k].default !== undefined)
+          bag[k] = meta[k].default;
+      if (Object.keys(bag).length) {
+        window.__dcSetProps(window.__dcRootName(), bag);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    } catch (e) {}
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    var scrollDeadline = Date.now() + 4000;
+    for (let y = 0; y <= full && Date.now() < scrollDeadline; y += step) {
+      window.scrollTo(0, y);
+      await raf();
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  mark('scroll-done');
+  try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch (e) {}
+  mark('fonts-done');
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await raf();
+    sweep();
+    await raf();
+  } catch (e) {}
+  // A document that owns its print CSS (the doc-page starter injects the
+  // meta at runtime; hand-rolled print designs author it) gets no automatic
+  // page geometry and keeps its forced breaks: strip the injected default
+  // @page — write time cannot see a runtime-injected meta — skip the frame
+  // override below, and skip the fakepage-flattening further down. What
+  // still applies: the print baseline and break-hygiene defaults (no @page
+  // in either; low specificity, so the document's own print CSS wins) and
+  // the break-inside relaxation on >page elements (avoid on those cannot
+  // be honored whoever authored it).
+  var ownsPrint = !!document.querySelector('meta[name="omelette-owns-print" i]');
+  if (ownsPrint) {
+    var dst = document.querySelector('style[data-omelette-print-defaults]');
+    if (dst && dst.textContent) {
+      dst.textContent = dst.textContent.replace(/@page\b[^{}]*\{[^}]*\}/, '');
+    }
+  }
+  // Size the PDF page to the rendered design unless the file opted into
+  // standard paper via @page{size:letter|A4|…} or declared print ownership
+  // via the meta above. Decks own their own @page.
+  // Wrappers (body, …) lose padding+margin so the frame sits at (0,0); the
+  // frame itself loses only margin — its padding is INSIDE the measured
+  // rect and must stay, or content shifts and leaves a gap at bottom/right.
+  var __m = null;
+  try { __m = (() => {
+  var STAMP = true;
+  var docEl = document.documentElement;
+  var doc = { width: docEl.scrollWidth, height: docEl.scrollHeight };
+  // Name-presence check, case-insensitive — the same contract as the
+  // instant-PDF path's runtime check in deck-stage-export.ts. The name is
+  // a string literal here because that file interpolates this script into
+  // its print script, so importing a shared constant from it would be a
+  // cycle; measure.test.ts pins the literal so the two cannot drift apart
+  // silently.
+  var ownsPrint = !!document.querySelector('meta[name="omelette-owns-print" i]');
+
+  var ds = document.querySelector('deck-stage');
+  if (ds) {
+    var dw = Number(ds.getAttribute('width')) || 1920;
+    var dh = Number(ds.getAttribute('height')) || 1080;
+    var n = typeof ds.length === 'number' ? ds.length : ds.children.length;
+    var idx = typeof ds.index === 'number' ? ds.index : 0;
+    var frames = [];
+    for (var i = 0; i < n; i++) frames.push({ left: 0, top: 0, width: dw, height: dh });
+    return { kind: 'deck', source: 'declared', doc: doc, frames: frames,
+      authored: frames.map(function(){return{width:true,height:true}}),
+      deck: { width: dw, height: dh, slideCount: n, index: idx },
+      signals: { paperPage: false, pxPage: false, ownsPrint: ownsPrint } };
+  }
+
+  // Declared kind: a doc-page tag names the kind outright, so no signal
+  // heuristics run (like the deck branch above, signals report false —
+  // they describe inferred classifications only). The tag alone is not
+  // trusted: the element must have upgraded (shadowRoot present), so a
+  // leftover tag whose script was deleted falls through to the heuristics
+  // that handle plain markup.
+  var stageSx = window.scrollX || 0, stageSy = window.scrollY || 0;
+  var dp = document.querySelector('doc-page');
+  if (dp && dp.shadowRoot) {
+    // Crop to the sheet, not the host — the desk around it is screen-only
+    // chrome that must not land in PNG exports.
+    var sheet = dp.shadowRoot.querySelector('.sheet');
+    var sr = (sheet || dp).getBoundingClientRect();
+    return { kind: 'paper-doc', source: 'declared', doc: doc,
+      frames: [{ left: sr.left + stageSx, top: sr.top + stageSy,
+        width: sr.width, height: sr.height }],
+      authored: [{ width: false, height: false }],
+      signals: { paperPage: false, pxPage: false, ownsPrint: ownsPrint } };
+  }
+  var paperPage = false, pxPage = false;
+  var eachRule = function (fn) {
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rs; try { rs = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      for (var r = 0; r < rs.length; r++) {
+        fn(rs[r]);
+        if (rs[r].cssRules) for (var n = 0; n < rs[r].cssRules.length; n++) fn(rs[r].cssRules[n]);
+      }
+    }
+  };
+  eachRule(function (r) {
+    if (r.type !== 6) return;
+    var m = /\bsize\s*:\s*([^;}]+)/i.exec(r.cssText || '');
+    if (!m) return;
+    if (/\b(letter|a[3-5]|legal|ledger)\b/i.test(m[1])) paperPage = true;
+    if (/\d+(?:\.\d+)?px\b/i.test(m[1])) pxPage = true;
+  });
+  var signals = { paperPage: paperPage, pxPage: pxPage, ownsPrint: ownsPrint };
+
+  var pxVal = function (v) {
+    var m = /^(\d+(?:\.\d+)?)px$/.exec(v || ''); return m ? +m[1] : 0;
+  };
+  var authoredPx = function (el, prop) {
+    if (pxVal(el.style[prop])) return true;
+    var attr = el.getAttribute(prop);
+    if (attr && /^\d+$/.test(attr)) return true;
+    var hit = false;
+    eachRule(function (r) {
+      if (hit || r.type !== 1 || !r.style) return;
+      try { if (el.matches(r.selectorText) && pxVal(r.style[prop])) hit = true; } catch (e) {}
+    });
+    return hit;
+  };
+
+  var el = document.body, rootPxW = false;
+  for (;;) {
+    var kids = [];
+    for (var c = 0; c < el.children.length; c++) {
+      var t = el.children[c].tagName;
+      if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEMPLATE') kids.push(el.children[c]);
+    }
+    if (kids.length !== 1 || !(kids[0] instanceof HTMLElement)) break;
+    if (STAMP) el.setAttribute('data-om-frame-wrap', '');
+    el = kids[0];
+    rootPxW = authoredPx(el, 'width');
+    if (rootPxW) break;
+  }
+  if (!rootPxW) rootPxW = authoredPx(el, 'width');
+
+  // @page{size:letter} alone is a flowing doc; with a px-width root it's a
+  // fixed sheet pretending to be paper — fall through and size to render.
+  if (paperPage && !rootPxW) {
+    return { kind: 'paper-doc', source: 'inferred', doc: doc, signals: signals,
+      frames: [{ left: 0, top: 0, width: doc.width, height: doc.height }],
+      authored: [{ width: false, height: false }] };
+  }
+
+  var sx = window.scrollX || 0, sy = window.scrollY || 0;
+  var rectOf = function (e) {
+    var r = e.getBoundingClientRect();
+    var oy; try { oy = getComputedStyle(e).overflowY; } catch (err) {}
+    var h = oy === 'visible' ? Math.max(r.height, e.scrollHeight || 0) : r.height;
+    return { left: r.left + sx, top: r.top + sy, width: r.width, height: h };
+  };
+
+  // Multi-frame: off unless the page opts in via data-om-multi-frame on the
+  // stop element — the explicit opt-in is what guards against card grids
+  // and pricing tables that match the geometry but aren't separate
+  // canvases. Two ways to name the frames, explicit first:
+  // 1. Descendants marked data-om-frame-export (the social-frames starter
+  //    marks each asset frame; shells/panels around them are presentation,
+  //    so nesting is expected). Document order.
+  // 2. Fallback, no marked descendants: direct children with an authored px
+  //    width AND height (the original geometry heuristic).
+  // Frames may be different sizes (a gallery mixes 1080×1920 stories with
+  // 728×90 banners); data-om-frame-label rides along for export filenames.
+  if (el.hasAttribute('data-om-multi-frame')) {
+    var visOk = function (e) {
+      var cs; try { cs = getComputedStyle(e); } catch (err) { return false; }
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.position !== 'fixed';
+    };
+    // A frame's crop is its VISUAL box — never the scrollHeight-inflated
+    // rect that rectOf computes for page roots. Shadow-DOM hover controls
+    // (image-slot's Replace bar parks 29px below its host) and similar
+    // escaping UI contribute scrollable overflow to the frame, and the
+    // inflated height both squashes the nominal-size resize and drags
+    // content below the frame into the crop. Zoom-independent; bit every
+    // slot-bearing frame.
+    var frameRectOf = function (e) {
+      var r = e.getBoundingClientRect();
+      return { left: r.left + sx, top: r.top + sy, width: r.width, height: r.height };
+    };
+    var pushCand = function (list, e) {
+      if (!visOk(e)) return;
+      var rc = frameRectOf(e);
+      if (rc.width < 2 || rc.height < 2) return;
+      var lbl = e.getAttribute('data-om-frame-label');
+      if (lbl) rc.label = lbl;
+      list.push(rc);
+    };
+    var cands = [];
+    var marked = el.querySelectorAll('[data-om-frame-export]');
+    if (marked.length) {
+      for (var mk = 0; mk < marked.length; mk++) pushCand(cands, marked[mk]);
+    } else {
+      for (var k = 0; k < el.children.length; k++) {
+        var ch = el.children[k];
+        if (!authoredPx(ch, 'width') || !authoredPx(ch, 'height')) continue;
+        pushCand(cands, ch);
+      }
+    }
+    if (cands.length >= 2) {
+      return { kind: 'multi-frame', source: 'inferred', doc: doc, signals: signals,
+        frames: cands, authored: cands.map(function(){return{width:true,height:true}}) };
+    }
+  }
+
+  if (STAMP) el.setAttribute('data-om-frame', '');
+  return { kind: 'single-canvas', source: 'inferred', doc: doc, signals: signals,
+    frames: [rectOf(el)],
+    authored: [{ width: rootPxW, height: authoredPx(el, 'height') }] };
+})(); } catch (e) {}
+  var frame = null;
+  if (!ownsPrint && __m && __m.kind === 'single-canvas') {
+    var f = __m.frames && __m.frames[0];
+    if (f && f.width >= 200 && f.height >= 200) {
+      frame = f;
+      var fst = document.createElement('style');
+      fst.textContent = '@media print{@page{size:' + Math.ceil(f.width) + 'px ' +
+        Math.ceil(f.height) + 'px;margin:0}' +
+        'html,body,[data-om-frame-wrap]{padding:0!important;margin:0!important;background:none!important}' +
+        '[data-om-frame]{margin:0!important}}';
+      document.body.appendChild(fst);
+    }
+  }
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks (slides
+  // are sized to the page) and for fixed-size canvases (frame set, or an author
+  // px-based @page) — runs as before for flowing docs on letter/A4.
+  try {
+    if (!ds && !frame && !(__m && __m.signals && __m.signals.pxPage)) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a real @page margin only when the source has
+      // no @page of its own; computed style can't tell us (it reports screen
+      // media), so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /@page\s*\{[^}]*margin/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          // An owns-print doc's forced breaks are intentional sheet
+          // boundaries, never fake-paged simulation — don't strip them.
+          // The break-inside relaxation above still applies: avoid on a
+          // >page element is impossible to honor whoever authored it.
+          if (
+            !ownsPrint &&
+            (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always')
+          ) {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  mark('print-calling');
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>

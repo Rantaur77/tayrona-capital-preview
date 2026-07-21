@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Qvinto. High Jewellery Maison. Tayrona Capital.</title>
+<meta name="description" content="Qvinto. The High Jewellery Maison of Tayrona Capital. Colombian emeralds and the rarest stones beside them, owned from the mountain." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Manrope:wght@300;400;500;600&family=Spline+Sans+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="homepage.css" />
+<link rel="stylesheet" href="Qvinto.css" />
+<style>
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  @page { size: letter; margin: 0; }
+
+  @media print {
+    html, body { background: #060707; }
+    body { padding: 0.5in 0.55in; }
+
+    /* Freeze all entrance animations at their end state */
+    *, *::before, *::after {
+      animation-delay: -99s !important;
+      animation-duration: .001s !important;
+      animation-iteration-count: 1 !important;
+      animation-fill-mode: both !important;
+      animation-play-state: running !important;
+      transition-duration: 0s !important;
+    }
+
+    /* Reveal-on-scroll elements must be fully visible on paper */
+    .reveal { opacity: 1 !important; transform: none !important; }
+
+    /* Drop interactive chrome + full-screen overlays */
+    .nav, .nav__toggle, .grain, .vignette { display: none !important; }
+
+    /* Flatten scroll/interactive layout to static flow */
+    main, section, .container, .q-split, .q-plates, .q-boutique {
+      position: static !important;
+      overflow: visible !important;
+    }
+
+    /* Hero: give it a contained band instead of a full viewport */
+    .qhero {
+      min-height: 0 !important;
+      height: 6.4in !important;
+      break-inside: avoid;
+      break-after: page;
+      border-radius: 4px;
+      overflow: hidden !important;
+    }
+    .qhero__inner { padding-bottom: 2.2rem !important; }
+
+    /* Section rhythm on paper */
+    .section, .q-boutique, .q-inquire { padding-top: 2.2rem !important; padding-bottom: 2.2rem !important; }
+
+    /* Pagination hygiene */
+    h1, h2, h3 { break-after: avoid; }
+    .q-figure, figure, .q-plate, .tl { break-inside: avoid; }
+    p, li { orphans: 3; widows: 3; }
+
+    .q-section--emerald, .q-boutique, .q-origin, .q-craft { break-inside: avoid; }
+    .footer { break-before: page; }
+  }
+</style>
+</head>
+<body>
+
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#07140F"/><text x="50" y="64" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="46" fill="#BCA56D" text-anchor="middle">Q</text></svg>
+</template>
+
+<!-- Cinematic overlays -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" data-screen-label="Navigation">
+  <a class="nav__brand" href="index.html" aria-label="Tayrona Capital, home">
+    <img src="assets/TC_VELLUM.png" alt="Tayrona Capital" class="nav__logo" />
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      <li class="nav__item">
+        <a class="nav__link" href="index.html#group" aria-haspopup="true">The Group</a>
+        <div class="nav__panel" role="menu" aria-label="The Group">
+          <a class="nav__sub" href="about.html" role="menuitem"><span class="nav__sub-name">About</span></a>
+          <a class="nav__sub" href="history.html" role="menuitem"><span class="nav__sub-name">History</span></a>
+          <a class="nav__sub" href="governance.html" role="menuitem"><span class="nav__sub-name">Governance</span></a>
+          <a class="nav__sub" href="principles.html" role="menuitem"><span class="nav__sub-name">Principles</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link nav__link--active" href="tayrona-maisons.html" aria-haspopup="true">Tayrona Maisons</a>
+        <div class="nav__panel" role="menu" aria-label="Tayrona Maisons">
+          <a class="nav__sub" href="qvinto.html" role="menuitem"><span class="nav__sub-kicker">High Jewellery Maison</span><span class="nav__sub-name">Qvinto</span></a>
+          <a class="nav__sub" href="ameria-riva.html" role="menuitem"><span class="nav__sub-kicker">Haute Textile Maison</span><span class="nav__sub-name">Ameria Riva</span></a>
+          <a class="nav__sub" href="tayrona-cacao.html" role="menuitem"><span class="nav__sub-kicker">Cacao Maison</span><span class="nav__sub-name">Tayrona Cacao</span></a>
+          <a class="nav__sub" href="rudis-sylva.html" role="menuitem"><span class="nav__sub-kicker">Haute Horlogerie Maison</span><span class="nav__sub-name">Rudis Sylva</span></a>
+          <a class="nav__sub" href="sagana.html" role="menuitem"><span class="nav__sub-kicker">Ultra-Luxury Hospitality Maison</span><span class="nav__sub-name">Sagana</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="global-finance-development.html" aria-haspopup="true">Global Finance &amp; Development</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Global Finance and Development">
+          <span class="nav__panel-title">Programs</span>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Project Finance</span></a>
+          <a class="nav__sub" href="global-finance-development.html#programs" role="menuitem"><span class="nav__sub-name">Sovereign Finance</span></a>
+          <a class="nav__sub" href="joint-venture.html" role="menuitem"><span class="nav__sub-name">Joint Venture</span></a>
+          <a class="nav__sub" href="capital-enhancement.html" role="menuitem"><span class="nav__sub-name">Capital Enhancement</span></a>
+          <a class="nav__sub" href="strategic-investment.html" role="menuitem"><span class="nav__sub-name">Strategic Investment</span></a>
+        </div>
+      </li>
+      <li class="nav__item">
+        <a class="nav__link" href="tayrona-ventures.html" aria-haspopup="true">Tayrona Ventures</a>
+        <div class="nav__panel nav__panel--right" role="menu" aria-label="Tayrona Ventures">
+          <a class="nav__sub" href="tayrona-emeralds.html" role="menuitem"><span class="nav__sub-kicker">Origin Platform</span><span class="nav__sub-name">Tayrona Emeralds</span></a>
+          <a class="nav__sub" href="tayrona-mgo.html" role="menuitem"><span class="nav__sub-kicker">Industrial Platform</span><span class="nav__sub-name">Tayrona MgO</span></a>
+          <a class="nav__sub" href="tayrona-entertainment-group.html" role="menuitem"><span class="nav__sub-kicker">Cultural Platform</span><span class="nav__sub-name">Tayrona Entertainment Group</span></a>
+        </div>
+      </li>
+      <li class="nav__item"><a class="nav__link nav__link--cta" href="enquire.html">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="nav__toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="qhero" data-screen-label="Qvinto Hero">
+    <div class="qhero__scene" aria-hidden="true">
+      <img class="qhero__img" src="assets/qvinto-hero.webp" alt="" aria-hidden="true">
+    </div>
+    <div class="qhero__scrim" aria-hidden="true"></div>
+
+    <div class="qhero__inner">
+      <span class="q-eyebrow qhero__eyebrow reveal">High Jewellery Maison</span>
+      <h1 class="qhero__title reveal" style="--d:120ms">Qvinto</h1>
+      <p class="qhero__sub reveal" style="--d:260ms">From Mine to Masterpiece</p>
+    </div>
+  </section>
+
+  <!-- ===================== POSITIONING ===================== -->
+  <section class="section q-section q-position" data-screen-label="Positioning">
+    <div class="container q-position__inner">
+      <span class="q-eyebrow q-position__eyebrow reveal">The Maison</span>
+      <h2 class="q-position__title reveal" style="--d:80ms">Owned by Origin</h2>
+      <p class="q-position__lede reveal" style="--d:160ms">Each Maison begins with a rare material and the discipline to honour it.</p>
+      <p class="q-position__note reveal" style="--d:220ms">Qvinto is the Maison of high jewellery, built around the Colombian emerald and the rarest stones that stand beside it. Each is drawn from a source we own. Each is cut and set within our own workshops. And each is documented from the mountain to the hand that wears it. We do not buy the stone. We answer for it.</p>
+      <p class="q-position__accent reveal" style="--d:300ms">The emerald leads. <span class="gold">The rarest stones follow.</span></p>
+    </div>
+  </section>
+
+  <div class="q-divider" aria-hidden="true"></div>
+
+  <!-- ===================== ORIGIN & OWNERSHIP ===================== -->
+  <section class="section q-section--emerald q-origin" data-screen-label="Origin &amp; Ownership">
+    <div class="container">
+      <div class="q-split">
+        <figure class="q-figure q-split__media" data-magnetic data-screen-label="Origin image">
+          <div class="q-figure__bg" style="background-image:url('assets/emerald-2020s.jpg')"></div>
+        </figure>
+        <div class="q-split__text">
+          <span class="q-eyebrow q-split__eyebrow reveal">Origin &amp; Ownership</span>
+          <h2 class="q-split__title reveal" style="--d:80ms">Colombian Emeralds, 
+Owned From the Andes.</h2>
+          <p class="q-split__lead reveal" style="--d:140ms">Every stone is traceable to its source.</p>
+          <p class="q-split__body reveal" style="--d:200ms">The finest Colombian emeralds are not bought. They are held from the moment they leave the earth. Ours rise from the Gachala and Ubala concessions of the Eastern Andes, where Tayrona Emeralds works the source upstream of the Maison. Every stone is owned, controlled, and traced from rock to hand, with its provenance recorded at each step.</p>
+          <p class="q-split__accent reveal" style="--d:280ms">The origin is not a story we tell. It is a record we keep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="q-divider" aria-hidden="true"></div>
+
+  <!-- ===================== LAPIDARY & CRAFT ===================== -->
+  <section class="section q-section q-craft" data-screen-label="Lapidary &amp; Craft">
+    <div class="container">
+      <div class="q-split q-split--reverse">
+        <figure class="q-figure q-split__media" data-magnetic data-screen-label="Lapidary image">
+          <image-slot id="qv-lapidary" shape="rect" fit="cover" placeholder="Lapidary atelier: the cut, a stone freed under low light, emerald on black"></image-slot>
+        </figure>
+        <div class="q-split__text">
+          <span class="q-eyebrow q-split__eyebrow reveal">Lapidary &amp; Craft</span>
+          <h2 class="q-split__title reveal" style="--d:80ms"><span class="ln">We Do Not Cut the Stone.</span><span class="ln">We Release What Is Inside It.</span></h2>
+          <p class="q-split__body reveal" style="--d:160ms">An emerald is the most demanding of stones to cut. It is brittle, veined, and unforgiving, and a single misjudged facet is a fortune lost. Our master cutters study each rough stone at length, planning the single cut that will set its light free. The same discipline governs every gemstone and precious metal the Maison draws from the Group&rsquo;s origin network. Nothing leaves the workshop until it is worthy of the name.</p>
+          <p class="q-split__accent reveal" style="--d:240ms">Craftsmanship uncompromised.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="q-divider" aria-hidden="true"></div>
+
+  <!-- ===================== THE COLLECTIONS ===================== -->
+  <section class="section q-section q-collections" data-screen-label="The Collections">
+    <div class="container">
+      <div class="q-collections__head">
+        <span class="q-eyebrow q-collections__eyebrow reveal">High Jewellery</span>
+        <h2 class="q-collections__title reveal" style="--d:80ms">The Collections</h2>
+      </div>
+      <div class="q-plates">
+        <figure class="q-figure q-plate reveal" data-magnetic data-screen-label="Collection plate I">
+          <image-slot id="qv-plate-1" shape="rect" fit="cover" placeholder="Emerald high jewellery — necklace, gem-lit on black"></image-slot>
+        </figure>
+        <figure class="q-figure q-plate reveal" data-magnetic style="--d:100ms" data-screen-label="Collection plate II">
+          <image-slot id="qv-plate-2" shape="rect" fit="cover" placeholder="Emerald high jewellery — ring, gem-lit on black"></image-slot>
+        </figure>
+        <figure class="q-figure q-plate reveal" data-magnetic style="--d:200ms" data-screen-label="Collection plate III">
+          <image-slot id="qv-plate-3" shape="rect" fit="cover" placeholder="Emerald high jewellery — earrings, gem-lit on black"></image-slot>
+        </figure>
+      </div>
+      <p class="q-collections__foot reveal" style="--d:120ms">Made to outlive the hands that made it.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BOUTIQUE ARCHITECTURE ===================== -->
+  <section class="q-boutique" data-screen-label="Boutique Architecture">
+    <div class="q-boutique__media">
+      <figure class="q-figure">
+        <image-slot id="qv-boutique" shape="rect" fit="cover" placeholder="Qvinto boutique — gem-lit interior, emerald and gold, deep shadow, sculptural architecture"></image-slot>
+      </figure>
+    </div>
+    <div class="q-boutique__grade" aria-hidden="true"></div>
+    <div class="q-boutique__inner">
+      <span class="q-eyebrow q-boutique__eyebrow reveal">Boutique Architecture</span>
+      <h2 class="q-boutique__title reveal" style="--d:80ms">The setting is part of the stone.</h2>
+      <p class="q-boutique__body q-split__body reveal" style="--d:140ms">Each Qvinto boutique is conceived as a setting in its own right. Light is placed with the same intent as a stone, drawn low and deep. The architecture does not display the work. It receives it.</p>
+      <p class="q-boutique__cap reveal" style="--d:200ms">Gem-lit interiors</p>
+    </div>
+  </section>
+
+  <!-- ===================== LEGACY CLOSE ===================== -->
+  <section class="section q-section--emerald q-legacy" data-screen-label="The Legacy">
+    <div class="container">
+      <span class="q-eyebrow q-eyebrow--plain q-legacy__eyebrow reveal" style="justify-content:center">From origin to eternity</span>
+      <img class="q-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital" />
+      <p class="q-legacy__line reveal" style="--d:160ms">We secure the rare.<br />We honour the making.<br />We answer for it.</p>
+    </div>
+  </section>
+
+  <!-- ===================== INQUIRE ===================== -->
+  <section class="q-inquire" id="inquire" data-screen-label="Inquire">
+    <div class="container">
+      <a class="q-inquire__wordmark reveal" href="qvinto.html">
+        <h2 class="q-inquire__title">Qvinto</h2>
+        <span class="q-inquire__caption">Enter the Qvinto Maison</span>
+      </a>
+      <a class="text-link reveal" style="--d:160ms" href="enquire.html?interest=qvinto">ENQUIRE WITH QVINTO&nbsp; <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" id="footer" data-screen-label="Footer">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo-link" href="index.html" aria-label="Tayrona Capital, home">
+          <img class="footer__logo" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
+        </a>
+        <p class="footer__tag" style="font-size: 20px; text-align: right">A vertically integrated global luxury group.</p>
+      </div>
+      <div class="footer__col" style="padding-left: clamp(1rem, 2.8vw, 2.75rem)">
+        <p class="footer__col-title" style="font-weight: 500">The Group</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="governance.html">Governance</a></li>
+          <li><a href="principles.html">Principles</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-maisons.html">Tayrona Maisons</a></p>
+        <ul>
+          <li><a href="qvinto.html">Qvinto</a></li>
+          <li><a href="ameria-riva.html">Ameria Riva</a></li>
+          <li><a href="tayrona-cacao.html">Tayrona Cacao</a></li>
+          <li><a href="rudis-sylva.html">Rudis Sylva</a></li>
+          <li><a href="sagana.html">Sagana</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="global-finance-development.html">Global Finance &amp; Development</a></p>
+        <ul>
+          <li><a href="global-finance-development.html#programs">Project Finance</a></li>
+          <li><a href="global-finance-development.html#programs">Sovereign Finance</a></li>
+          <li><a href="joint-venture.html">Joint Venture</a></li>
+          <li><a href="capital-enhancement.html">Capital Enhancement</a></li>
+          <li><a href="strategic-investment.html">Strategic Investment</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500"><a href="tayrona-ventures.html">Tayrona Ventures</a></p>
+        <ul>
+          <li><a href="tayrona-emeralds.html">Tayrona Emeralds</a></li>
+          <li><a href="tayrona-mgo.html">Tayrona MgO</a></li>
+          <li><a href="tayrona-entertainment-group.html">Tayrona Entertainment Group</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <p class="footer__col-title" style="font-weight: 500">Contact</p>
+        <ul>
+          <li><a href="enquire.html">Enquiries</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; <span data-year>2026</span> Tayrona Capital Group Corporation. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="legal.html">Legal</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclosures.html">Disclosures</a>
+        <a href="sitemap.html">Sitemap</a>
+        <button type="button" data-cookie-prefs aria-label="Open cookie preferences">Cookie Preferences</button>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script src="homepage.js"></script>
+<script src="Qvinto.js"></script>
+
+<script src="cookie-consent.js"></script>
+
+<script>
+addEventListener('load', () => {
+  (async () => {
+    try { await document.fonts.ready; } catch (e) {}
+    const imgs = Array.from(document.images).filter((i) => !i.complete);
+    await Promise.race([
+      Promise.allSettled(imgs.map((i) => i.decode())),
+      new Promise((r) => setTimeout(r, 8000)),
+    ]);
+    setTimeout(() => window.print(), 500);
+  })();
+});
+</script>
+</body>
+</html>

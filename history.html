@@ -431,7 +431,6 @@
 
   .chapter-card {
     position: relative;
-    overflow: hidden;
     min-height: 76svh;
     display: flex;
     flex-direction: column;
@@ -546,82 +545,6 @@
   @media (max-width: 460px) {
     .footer__top { grid-template-columns: 1fr; }
   }
-
-  /* ==========================================================================
-     AWARD LAYER (history page only)
-     Sticky chapter rail, divider light-sweeps, masked line-rises,
-     Ken Burns + magnetic drift plumbing. All progressive enhancement.
-     ========================================================================== */
-
-  /* ---- Masked line-rise (descender room for the shared .reveal-line engine) ---- */
-  .hl-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
-
-  /* ---- Divider light-sweep on each chapter title card's hairline ---- */
-  .chapter-card::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 32%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    transform: translateX(-110%);
-    opacity: 0;
-    pointer-events: none;
-  }
-  .chapter-card.swept::after { animation: histSweep 1.9s var(--ease-out) forwards; }
-  @keyframes histSweep {
-    0%   { transform: translateX(-110%); opacity: 0; }
-    12%  { opacity: 1; }
-    88%  { opacity: 1; }
-    100% { transform: translateX(340%); opacity: 0; }
-  }
-
-  /* ---- Ghost year numerals: slow counter-drift on scroll ---- */
-  .chapter__year { will-change: transform; }
-
-  /* ---- Sticky chapter rail: mono kicker + era, crossfading per chapter ---- */
-  .hist-rail {
-    position: fixed;
-    right: clamp(1.2rem, 2.6vw, 3rem);
-    bottom: clamp(1.6rem, 4vh, 2.8rem);
-    z-index: 6000;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.5rem;
-    text-align: right;
-    pointer-events: none;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-  }
-  .hist-rail.is-on { opacity: 1; transform: none; }
-  .hist-rail__num {
-    font-family: var(--mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--gold);
-    transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
-  }
-  .hist-rail__era {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: 1.05rem;
-    line-height: 1;
-    color: rgba(246, 240, 228, 0.66);
-    transition: opacity 0.4s var(--ease-out) 60ms, transform 0.4s var(--ease-out) 60ms;
-  }
-  .hist-rail.is-swap .hist-rail__num,
-  .hist-rail.is-swap .hist-rail__era { opacity: 0; transform: translateY(5px); }
-  .hist-rail__tick {
-    width: 2.2rem;
-    height: 1px;
-    background: linear-gradient(to left, var(--gold), transparent);
-    opacity: 0.7;
-  }
-  @media (max-width: 900px) { .hist-rail { display: none; } }
 </style>
 <link id="gfont-Manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap">
 </head>
@@ -634,7 +557,6 @@
 <div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <div class="spine" aria-hidden="true"><div class="spine__fill"></div></div>
-<div class="hist-rail" aria-hidden="true"><span class="hist-rail__num"></span><span class="hist-rail__era"></span><span class="hist-rail__tick"></span></div>
 
 <!-- NAV -->
 <header class="nav" data-screen-label="Navigation">
@@ -700,7 +622,7 @@
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__inner">
       <span class="eyebrow reveal">Our History</span>
-      <h1 class="hist-hero-title"><span class="reveal-line hl-mask" style="--d:90ms"><span>A Group Built Over Generations</span></span></h1>
+      <h1 class="hist-hero-title reveal" style="--d:90ms">A Group Built Over Generations</h1>
       <p class="hist-standfirst reveal" style="--d:200ms">
         Tayrona&rsquo;s story begins not with a transaction but with a place. What follows is the long arc of a house built on ownership at the source, and the discipline to honour it.
       </p>
@@ -708,23 +630,23 @@
   </section>
 
   <!-- ============ CHAPTER I ============ -->
-  <div class="arc arc--1" data-rail-num="Chapter I" data-rail-era="1960 &mdash; 1995">
+  <div class="arc arc--1">
 
     <section class="chapter-card" data-screen-label="Chapter I — Title">
       <span class="chapter-card__num reveal">Chapter I</span>
       <span class="chapter-card__rule reveal" style="--d:80ms" aria-hidden="true"></span>
-      <h2 class="chapter-card__title"><span class="reveal-line hl-mask" style="--d:120ms"><span>Where Hospitality Meets Cinema</span></span></h2>
+      <h2 class="chapter-card__title reveal" style="--d:120ms">Where Hospitality Meets Cinema</h2>
       <p class="chapter-card__intro reveal" style="--d:220ms; text-wrap: balance;">The first half-century begins where two worlds meet: the warmth of a hotel and the craft of cinema.</p>
     </section>
 
     <!-- 1960s -->
     <section class="chapter" data-screen-label="Chapter I — 1960s">
-      <div class="chapter__media reveal">
-        <div class="chapter__img img-origins">
+      <div class="chapter__media">
+        <div class="chapter__img img-origins reveal">
           <div class="ch-blur" style="background-image:url('assets/chapter-1960s.jpg')"></div>
           <div class="ch-photo" style="background-image:url('assets/chapter-1960s.jpg')"></div>
         </div>
-        <div class="chapter__cap reveal" style="--d:280ms">
+        <div class="chapter__cap">
           <span class="chapter__cap-title">La Mesopotamia Hotel</span>
           <span class="chapter__cap-loc">Villa de Leyva, Colombia</span>
           <span class="chapter__cap-note">The first property of the Group</span>
@@ -742,11 +664,11 @@
 
     <!-- 1970 -->
     <section class="chapter chapter--reverse" data-screen-label="Chapter I — 1970s">
-      <div class="chapter__media reveal">
-        <div class="chapter__img ch-poster-bg">
+      <div class="chapter__media">
+        <div class="chapter__img ch-poster-bg reveal">
           <div class="ch-poster" style="background-image:url('assets/chapter-1970s.jpg')"></div>
         </div>
-        <div class="chapter__cap reveal" style="--d:280ms">
+        <div class="chapter__cap">
           <span class="chapter__cap-title">&ldquo;Burn!&rdquo;</span>
           <span class="chapter__cap-loc">Gillo Pontecorvo &middot; 1969</span>
           <span class="chapter__cap-note" style="white-space: nowrap;">Marlon Brando&rsquo;s 1968 stay drew the world of film to the property</span>
@@ -763,8 +685,8 @@
 
     <!-- 1980s -->
     <section class="chapter" data-screen-label="Chapter I — 1980s">
-      <div class="chapter__media reveal">
-        <div class="film-montage">
+      <div class="chapter__media">
+        <div class="film-montage reveal">
           <div class="film-frame film-frame--a" data-fill="assets/film-group.png">
             <span class="film-frame__ph"><span class="film-frame__name">Group portrait</span><span class="film-frame__cat">at the property</span></span>
           </div>
@@ -779,7 +701,7 @@
           </div>
         </div>
         <div class="film-montage__veil" aria-hidden="true"></div>
-        <div class="chapter__cap reveal" style="--d:280ms">
+        <div class="chapter__cap">
           <span class="chapter__cap-title">On Location in Colombia</span>
           <span class="chapter__cap-note">Robert De Niro, Liam Neeson, Klaus Kinski, and Bud Spencer among those hosted</span>
         </div>
@@ -796,9 +718,9 @@
 
     <!-- 1990s -->
     <section class="chapter chapter--reverse" data-screen-label="Chapter I — 1990s">
-      <div class="chapter__media reveal">
-        <div class="chapter__img img-steward" style="background-image:url('assets/james-1990s.jpg')"></div>
-        <div class="chapter__cap reveal" style="--d:280ms">
+      <div class="chapter__media">
+        <div class="chapter__img img-steward reveal" style="background-image:url('assets/james-1990s.jpg')"></div>
+        <div class="chapter__cap">
           <span class="chapter__cap-title">James Ordonez</span>
           <span class="chapter__cap-loc">A new steward &middot; 1995</span>
         </div>
@@ -815,12 +737,12 @@
   </div>
 
   <!-- ============ CHAPTER II ============ -->
-  <div class="arc arc--2" data-rail-num="Chapter II" data-rail-era="2000 &mdash; 2010">
+  <div class="arc arc--2">
 
     <section class="chapter-card" data-screen-label="Chapter II — Title">
       <span class="chapter-card__num reveal">Chapter II</span>
       <span class="chapter-card__rule reveal" style="--d:80ms" aria-hidden="true"></span>
-      <h2 class="chapter-card__title" style="max-width: 24ch;"><span class="reveal-line hl-mask" style="--d:120ms"><span>Tayrona,</span></span><span class="reveal-line hl-mask" style="--d:230ms"><span>A Country Partner</span></span></h2>
+      <h2 class="chapter-card__title reveal" style="--d:120ms; max-width: 24ch;">Tayrona,<br>A Country Partner</h2>
       <p class="chapter-card__intro reveal" style="--d:220ms; text-wrap: balance;">
         What began in culture became a capability that nations could put to work.
       </p>
@@ -828,9 +750,9 @@
 
     <!-- 2000s -->
     <section class="chapter" data-screen-label="Chapter II — 2000s">
-      <div class="chapter__media reveal">
-        <div class="chapter__img img-countries" style="background-image:url('assets/countries-2000s.jpg')"></div>
-        <div class="chapter__cap reveal" style="--d:280ms">
+      <div class="chapter__media">
+        <div class="chapter__img img-countries reveal" style="background-image:url('assets/countries-2000s.jpg')"></div>
+        <div class="chapter__cap">
           <span class="chapter__cap-title">A Country Partner</span>
           <span class="chapter__cap-loc">Alliances across more than twenty nations</span>
         </div>
@@ -848,12 +770,12 @@
   </div>
 
   <!-- ============ CHAPTER III ============ -->
-  <div class="arc arc--3" data-rail-num="Chapter III" data-rail-era="2010 &mdash; 2025">
+  <div class="arc arc--3">
 
     <section class="chapter-card" data-screen-label="Chapter III — Title">
       <span class="chapter-card__num reveal">Chapter III</span>
       <span class="chapter-card__rule reveal" style="--d:80ms" aria-hidden="true"></span>
-      <h2 class="chapter-card__title"><span class="reveal-line hl-mask" style="--d:120ms"><span>The New Golden Age</span></span></h2>
+      <h2 class="chapter-card__title reveal" style="--d:120ms">The New Golden Age</h2>
       <p class="chapter-card__intro reveal" style="--d:220ms">
         With the model proven, the house built at scale, then organized a lifetime&rsquo;s work into a single structure.
       </p>
@@ -861,9 +783,9 @@
 
     <!-- 2010s -->
     <section class="chapter" data-screen-label="Chapter III — 2010s">
-      <div class="chapter__media reveal">
-        <div class="chapter__img img-singapore" style="background-image:url('assets/singapore-2010s-web.jpg')"></div>
-        <div class="chapter__cap reveal" style="--d:280ms">
+      <div class="chapter__media">
+        <div class="chapter__img img-singapore reveal" style="background-image:url('assets/singapore-2010s-web.jpg')"></div>
+        <div class="chapter__cap">
           <span class="chapter__cap-title">Singapore</span>
           <span class="chapter__cap-loc">A global financial hub</span>
         </div>
@@ -880,9 +802,9 @@
 
     <!-- 2020s -->
     <section class="chapter chapter--reverse" data-screen-label="Chapter III — 2020s">
-      <div class="chapter__media reveal">
-        <div class="chapter__img img-emerald" style="background-image:url('assets/emerald-2020s.jpg')"></div>
-        <div class="chapter__cap reveal" style="--d:280ms">
+      <div class="chapter__media">
+        <div class="chapter__img img-emerald reveal" style="background-image:url('assets/emerald-2020s.jpg')"></div>
+        <div class="chapter__cap">
           <span class="chapter__cap-title">Tayrona Emeralds</span>
           <span class="chapter__cap-loc">A rare material, made to last</span>
         </div>
@@ -900,12 +822,12 @@
   </div>
 
   <!-- ============ CHAPTER IV ============ -->
-  <div class="arc arc--4" data-rail-num="Chapter IV" data-rail-era="Today">
+  <div class="arc arc--4">
 
     <section class="chapter-card" data-screen-label="Chapter IV — Title">
       <span class="chapter-card__num reveal">Chapter IV</span>
       <span class="chapter-card__rule reveal" style="--d:80ms" aria-hidden="true"></span>
-      <h2 class="chapter-card__title" style="max-width: 26ch;"><span class="reveal-line hl-mask" style="--d:120ms"><span>Our Future:</span></span><span class="reveal-line hl-mask" style="--d:230ms"><span>The Best is Yet to Come</span></span></h2>
+      <h2 class="chapter-card__title reveal" style="--d:120ms; max-width: 26ch;">Our Future:<br>The Best is Yet to Come</h2>
       <p class="chapter-card__intro reveal" style="--d:220ms">
         The houses carry the principle outward, and the long arc continues.
       </p>
@@ -913,9 +835,9 @@
 
     <!-- Today -->
     <section class="chapter" data-screen-label="Chapter IV — Today">
-      <div class="chapter__media reveal">
-        <div class="chapter__img img-today" style="background-image:url('assets/james-today.jpg')"></div>
-        <div class="chapter__cap reveal" style="--d:280ms">
+      <div class="chapter__media">
+        <div class="chapter__img img-today reveal" style="background-image:url('assets/james-today.jpg')"></div>
+        <div class="chapter__cap">
           <span class="chapter__cap-title">James Ordonez</span>
           <span class="chapter__cap-loc">At the source &middot; the Andes</span>
           <span class="chapter__cap-note">Where the rarest fibres begin</span>
@@ -948,7 +870,7 @@
     <div class="container">
       <span class="home-close__eyebrow reveal">Architects of Prosperity</span>
       <img class="hist-close__logo reveal" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" style="width: 196px; height: 82px; --d:80ms" />
-      <p class="hist-close__line" style="font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.5; letter-spacing: 0; color: var(--gold-soft);"><span class="reveal-line hl-mask" style="--d:160ms"><span>Building Nations.</span></span><span class="reveal-line hl-mask" style="--d:320ms"><span>Creating Prosperity.</span></span><span class="reveal-line hl-mask" style="--d:480ms"><span>Shaping Generations.</span></span></p>
+      <p class="hist-close__line reveal" style="--d:160ms; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.5; letter-spacing: 0; color: var(--gold-soft);">Building Nations.<br />Creating Prosperity.<br />Shaping Generations.</p>
     </div>
   </section>
 
@@ -1034,100 +956,24 @@
 <script>
   (function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var fine = window.matchMedia('(pointer: fine)').matches;
     var fill = document.querySelector('.spine__fill');
-
-    /* ---- Per-chapter motion state: parallax + slow Ken Burns + magnetic drift.
-       The scroll transform lives on .chapter__img (which no longer carries
-       .reveal, so the reveal engine's `.shown { transform:none !important }`
-       cannot cancel it). ---- */
-    var beats = [];
-    Array.prototype.forEach.call(document.querySelectorAll('.chapter'), function (ch) {
-      var img = ch.querySelector('.chapter__img');
-      var year = ch.querySelector('.chapter__year');
-      var amp = 0, base = 1, srange = 0, eligible = false;
-      if (img) {
-        var c = img.classList;
-        if (!c.contains('ch-poster-bg') && !c.contains('img-steward')) {
-          eligible = true;
-          if (c.contains('img-countries')) {            /* letterboxed contain composite: drift only */
-            amp = 3.5;
-          } else if (c.contains('img-emerald')) {       /* inset:0 cover: scale supplies the overscan */
-            amp = 4; base = 1.06; srange = 0.05;
-          } else {                                      /* -12% overscan covers: full drift + Ken Burns */
-            amp = 7; base = 1.04; srange = 0.05;
-          }
-        }
-      }
-      beats.push({ el: ch, img: eligible ? img : null, year: year,
-                   amp: amp, base: base, srange: srange,
-                   prog: 0.5, mx: 0, my: 0, tx: 0, ty: 0 });
-    });
-
-    function applyImg(b) {
-      if (!b.img) return;
-      var y = (b.prog - 0.5) * b.amp * 2;
-      var t = 'translate3d(' + b.mx.toFixed(2) + 'px, calc(' + y.toFixed(2) + '% + ' + b.my.toFixed(2) + 'px), 0)';
-      var s = b.base + b.prog * b.srange;
-      if (s !== 1) t += ' scale(' + s.toFixed(4) + ')';
-      b.img.style.transform = t;
-    }
-
-    /* ---- Sticky chapter rail: crossfade the kicker per chapter arc ---- */
-    var rail = document.querySelector('.hist-rail');
-    var railNum = rail ? rail.querySelector('.hist-rail__num') : null;
-    var railEra = rail ? rail.querySelector('.hist-rail__era') : null;
-    var arcs = Array.prototype.slice.call(document.querySelectorAll('.arc[data-rail-num]'));
-    var railCurrent = null, railTimer = null;
-    function setRail(arc) {
-      if (!rail || arc === railCurrent) return;
-      railCurrent = arc;
-      if (!arc) { rail.classList.remove('is-on'); return; }
-      var n = arc.getAttribute('data-rail-num') || '';
-      var e = arc.getAttribute('data-rail-era') || '';
-      if (!rail.classList.contains('is-on')) {
-        if (railNum) railNum.textContent = n;
-        if (railEra) railEra.textContent = e;
-        rail.classList.add('is-on');
-        return;
-      }
-      rail.classList.add('is-swap');
-      if (railTimer) clearTimeout(railTimer);
-      railTimer = setTimeout(function () {
-        if (railNum) railNum.textContent = n;
-        if (railEra) railEra.textContent = e;
-        rail.classList.remove('is-swap');
-      }, 240);
-    }
-
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('.chapter__img'));
     var ticking = false;
     function update() {
-      var vh = window.innerHeight;
-      var max = document.documentElement.scrollHeight - vh;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
       var p = max > 0 ? window.scrollY / max : 0;
       if (fill) fill.style.height = (p * 100).toFixed(2) + '%';
       if (!reduce) {
-        var driftYear = window.innerWidth > 900;
-        for (var i = 0; i < beats.length; i++) {
-          var b = beats[i];
-          var r = b.el.getBoundingClientRect();
-          if (r.bottom > 0 && r.top < vh) {
-            b.prog = (vh - r.top) / (vh + r.height);
-            applyImg(b);
-            if (b.year) {
-              b.year.style.transform = driftYear
-                ? 'translate3d(0,' + ((0.5 - b.prog) * 26).toFixed(2) + 'px,0)' : '';
-            }
+        for (var i = 0; i < imgs.length; i++) {
+          if (imgs[i].classList.contains('ch-poster-bg')) continue;
+          if (imgs[i].classList.contains('img-steward')) continue;
+          var media = imgs[i].parentElement;
+          var r = media.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < window.innerHeight) {
+            var prog = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+            imgs[i].style.transform = 'translate3d(0,' + ((prog - 0.5) * 14).toFixed(2) + '%,0)';
           }
         }
-      }
-      if (rail && arcs.length) {
-        var mid = vh * 0.5, active = null;
-        for (var j = 0; j < arcs.length; j++) {
-          var ar = arcs[j].getBoundingClientRect();
-          if (ar.top <= mid && ar.bottom >= mid) { active = arcs[j]; break; }
-        }
-        setRail(active);
       }
       ticking = false;
     }
@@ -1136,51 +982,6 @@
     }, { passive: true });
     window.addEventListener('resize', update, { passive: true });
     update();
-
-    /* ---- Magnetic drift on chapter photographs (fine pointers only) ---- */
-    if (!reduce && fine) {
-      beats.forEach(function (b) {
-        if (!b.img) return;
-        var media = b.el.querySelector('.chapter__media');
-        if (!media) return;
-        var raf = null;
-        function ease() {
-          b.mx += (b.tx - b.mx) * 0.1;
-          b.my += (b.ty - b.my) * 0.1;
-          if (Math.abs(b.tx - b.mx) < 0.1 && Math.abs(b.ty - b.my) < 0.1) {
-            b.mx = b.tx; b.my = b.ty;
-            applyImg(b);
-            raf = null;
-            return;
-          }
-          applyImg(b);
-          raf = requestAnimationFrame(ease);
-        }
-        function kick() { if (raf === null) raf = requestAnimationFrame(ease); }
-        media.addEventListener('mousemove', function (e) {
-          var r = media.getBoundingClientRect();
-          b.tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))) * 7;
-          b.ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2))) * 7;
-          kick();
-        });
-        media.addEventListener('mouseleave', function () { b.tx = 0; b.ty = 0; kick(); });
-      });
-    }
-
-    /* ---- Divider light-sweep: once, as each chapter title card enters ---- */
-    if (!reduce && 'IntersectionObserver' in window) {
-      var sweepIo = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            en.target.classList.add('swept');
-            sweepIo.unobserve(en.target);
-          }
-        });
-      }, { threshold: 0.35 });
-      Array.prototype.forEach.call(document.querySelectorAll('.chapter-card'), function (card) {
-        sweepIo.observe(card);
-      });
-    }
   })();
 
   // Fill 1980s montage frames from their data-fill scans when present;

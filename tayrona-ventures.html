@@ -19,8 +19,7 @@
     display: flex;
     align-items: center;
     overflow: hidden;
-    /* no isolation: the spine thread (a sibling of these panels) must slot
-       between each panel's scrim (z1) and its content (z2) */
+    isolation: isolate;
   }
   .fb-maison + .fb-maison { border-top: 1px solid rgba(188, 165, 109, 0.14); }
   .fb-maison__bg {
@@ -100,122 +99,6 @@
       background: linear-gradient(180deg, rgba(11,9,7,0.28) 0%, rgba(11,9,7,0.55) 52%, rgba(11,9,7,0.90) 100%);
     }
   }
-
-  /* ===== AWARD LAYER (page-local) — the industrial backbone of the group ===== */
-
-  /* ---- 1. Hero: masked line-rises with descender room for the italic g/y ---- */
-  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
-
-  /* ---- 2. Ghost stroke-type drifting behind sections ---- */
-  .tv-ghost-host { position: relative; overflow: hidden; }
-  .tv-ghost-host .container { position: relative; z-index: 1; }
-  .tv-ghost {
-    position: absolute;
-    left: 50%;
-    top: clamp(0.5rem, 4vh, 2.5rem);
-    transform: translateX(-50%) translateY(var(--tv-ghost-y, 0px));
-    font-family: var(--serif);
-    font-weight: 300;
-    font-style: italic;
-    font-size: clamp(7rem, 20vw, 17rem);
-    line-height: 1;
-    white-space: nowrap;
-    letter-spacing: 0.02em;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(188, 165, 109, 0.09);
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-  }
-
-  /* ---- 3. The Platforms as editorial doors: per-platform radial washes
-          (Emeralds #14463a / MgO #1e3a4a / TEG #3a1614) intensifying on hover,
-          plus a cursor-tracked spotlight (the venture__spot pattern, local) ---- */
-  .tv-door { --tv-tint: 20, 70, 58; --tv-glow: rgba(88, 188, 149, 0.20); }
-  .tv-door--mgo { --tv-tint: 30, 58, 74; --tv-glow: rgba(147, 180, 210, 0.18); }
-  .tv-door--teg { --tv-tint: 58, 22, 20; --tv-glow: rgba(210, 135, 125, 0.18); }
-  .tv-door__wash {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: radial-gradient(120% 110% at var(--tv-wash-x, 18%) 50%, rgba(var(--tv-tint), 0.42), transparent 70%);
-    opacity: 0.45;
-    transition: opacity 1.4s var(--ease-out);
-  }
-  .fb-maison--right .tv-door__wash { --tv-wash-x: 82%; }
-  .tv-door:hover .tv-door__wash { opacity: 0.95; }
-  .tv-door__spot {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    opacity: 0;
-    pointer-events: none;
-    background: radial-gradient(360px circle at var(--sx, 50%) var(--sy, 50%), var(--tv-glow), transparent 72%);
-    transition: opacity 0.6s var(--ease-out);
-  }
-  .tv-door:hover .tv-door__spot { opacity: 1; }
-
-  /* ---- 4. The Spine, rendered literally: a vertical gold thread drawing
-          itself down the platform stack, Origin -> Industrial -> Cultural.
-          Sits above each door's wash/scrim (z1), under its copy (z2). ---- */
-  .fb-stack { position: relative; }
-  .tv-spine {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: 1px;
-    z-index: 1;
-    pointer-events: none;
-  }
-  .tv-spine__track {
-    position: absolute;
-    inset: 0;
-    width: 1px;
-    background: rgba(246, 240, 228, 0.10);
-  }
-  .tv-spine__fill {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 100%;
-    background: linear-gradient(to bottom, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
-    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
-    transform: scaleY(var(--tv-spine, 0));
-    transform-origin: top center;
-    will-change: transform;
-  }
-  .tv-spine__node {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    transform: translate(-50%, -50%);
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: rgba(246, 240, 228, 0.18);
-    transition: background-color 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
-  }
-  .tv-spine__node.lit {
-    background: var(--gold-soft);
-    box-shadow: 0 0 14px 3px rgba(203, 183, 131, 0.72);
-  }
-  html:not(.js) .tv-spine { display: none; }
-  @media (max-width: 1024px) {
-    .tv-spine { display: none; }
-  }
-
-  /* ---- 5. Legacy close: masked line-rise, slow and deliberate ---- */
-  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
-
-  /* ---- Reduced motion: everything settles, nothing hides ---- */
-  @media (prefers-reduced-motion: reduce) {
-    .tv-spine__fill { transform: scaleY(1) !important; }
-    .tv-ghost { transform: translateX(-50%) !important; }
-    .tv-door__wash, .tv-door__spot { transition: none !important; }
-  }
 </style>
 </head>
 <body class="v-ventures">
@@ -294,14 +177,13 @@
 
     <div class="vhero__inner">
       <span class="v-eyebrow vhero__eyebrow reveal">Tayrona Ventures</span>
-      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>The engine behind everything else.</span></span></h1>
+      <h1 class="vhero__title reveal" style="--d:120ms">The engine behind everything else.</h1>
     </div>
 
   </section>
 
   <!-- ===================== THE DIVISION ===================== -->
-  <section class="section v-section v-position tv-ghost-host" data-screen-label="The Division">
-    <span class="tv-ghost" aria-hidden="true">Ventures</span>
+  <section class="section v-section v-position" data-screen-label="The Division">
     <div class="container v-position__inner">
       <p class="v-position__lede reveal" style="--d:80ms">Where Global Finance &amp; Development structures the capital and partnerships, Tayrona Ventures converts ambition into operating capability.</p>
       <p class="v-position__lede reveal" style="--d:120ms; margin-top: 1.15em;">A platform is a repeatable capability with defined partners, milestones, and controls, built to become a durable operating business. The Group is currently advancing three.</p>
@@ -325,11 +207,9 @@
 
   <div class="fb-stack">
 
-    <section class="fb-maison tv-door tv-door--em" data-screen-label="Tayrona Emeralds">
+    <section class="fb-maison" data-screen-label="Tayrona Emeralds">
       <div class="fb-maison__bg" style="background-image:url('assets/emerald-2020s.jpg')"></div>
       <div class="fb-maison__scrim" aria-hidden="true"></div>
-      <div class="tv-door__wash" aria-hidden="true"></div>
-      <div class="tv-door__spot" aria-hidden="true"></div>
       <div class="fb-maison__content">
         <div class="fb-maison__inner reveal">
           <span class="maison__descriptor">Origin</span>
@@ -341,11 +221,9 @@
       </div>
     </section>
 
-    <section class="fb-maison fb-maison--right tv-door tv-door--mgo" data-screen-label="Tayrona MgO">
+    <section class="fb-maison fb-maison--right" data-screen-label="Tayrona MgO">
       <div class="fb-maison__bg" style="background-image:url('assets/singapore-2010s-web.jpg')"></div>
       <div class="fb-maison__scrim" aria-hidden="true"></div>
-      <div class="tv-door__wash" aria-hidden="true"></div>
-      <div class="tv-door__spot" aria-hidden="true"></div>
       <div class="fb-maison__content">
         <div class="fb-maison__inner reveal">
           <span class="maison__descriptor">Industrial</span>
@@ -357,11 +235,9 @@
       </div>
     </section>
 
-    <section class="fb-maison tv-door tv-door--teg" data-screen-label="Tayrona Entertainment Group">
+    <section class="fb-maison" data-screen-label="Tayrona Entertainment Group">
       <div class="fb-maison__bg" style="background-image:url('assets/films/teg-film-1.webp')"></div>
       <div class="fb-maison__scrim" aria-hidden="true"></div>
-      <div class="tv-door__wash" aria-hidden="true"></div>
-      <div class="tv-door__spot" aria-hidden="true"></div>
       <div class="fb-maison__content">
         <div class="fb-maison__inner reveal">
           <span class="maison__descriptor">Cultural</span>
@@ -373,21 +249,12 @@
       </div>
     </section>
 
-    <div class="tv-spine" aria-hidden="true">
-      <span class="tv-spine__track"></span>
-      <span class="tv-spine__fill"></span>
-      <span class="tv-spine__node"></span>
-      <span class="tv-spine__node"></span>
-      <span class="tv-spine__node"></span>
-    </div>
-
   </div>
 
   <div class="v-divider" aria-hidden="true"></div>
 
   <!-- ===================== THE SPINE ===================== -->
-  <section class="section v-section--accent tv-ghost-host" id="spine" data-screen-label="The Spine">
-    <span class="tv-ghost" aria-hidden="true">Spine</span>
+  <section class="section v-section--accent" id="spine" data-screen-label="The Spine">
     <div class="container">
       <div class="v-position__inner" style="text-align:center;">
         <span class="v-eyebrow reveal" style="justify-content:center;">The Spine</span>
@@ -405,11 +272,7 @@
     <div class="container">
       <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">From the source to the extraordinary.</span>
       <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
-      <p class="v-legacy__line">
-        <span class="reveal-line" style="--d:160ms"><span>We own the origin.</span></span>
-        <span class="reveal-line" style="--d:340ms"><span>We control the journey.</span></span>
-        <span class="reveal-line" style="--d:520ms"><span>We create the extraordinary.</span></span>
-      </p>
+      <p class="v-legacy__line reveal" style="--d:160ms">We own the origin.<br />We control the journey.<br />We create the extraordinary.</p>
     </div>
   </section>
 
@@ -506,100 +369,6 @@
 <script src="image-slot.js"></script>
 <script src="homepage.js"></script>
 <script src="ventures.js"></script>
-
-<script>
-/* Tayrona Ventures — page-local award layer:
-   1) cursor-tracked spotlight on the three platform doors,
-   2) the literal Spine: a gold thread drawing itself down the platform stack,
-      lighting a node at each platform (Origin -> Industrial -> Cultural),
-   3) slow drift on the ghost stroke-type behind sections.
-   All rAF-driven, guarded for reduced motion and missing elements. */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = window.matchMedia('(pointer: fine)').matches;
-
-  /* ---- door spotlight (venture__spot pattern, replicated locally) ---- */
-  var doors = Array.prototype.slice.call(document.querySelectorAll('.tv-door'));
-  if (fine && !reduce) {
-    doors.forEach(function (door) {
-      door.addEventListener('mousemove', function (e) {
-        var r = door.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        door.style.setProperty('--sx', ((e.clientX - r.left) / r.width * 100).toFixed(2) + '%');
-        door.style.setProperty('--sy', ((e.clientY - r.top) / r.height * 100).toFixed(2) + '%');
-      });
-    });
-  }
-
-  /* ---- spine thread + ghost drift ---- */
-  var stack = document.querySelector('.fb-stack');
-  var spineEl = stack ? stack.querySelector('.tv-spine') : null;
-  var fill = spineEl ? spineEl.querySelector('.tv-spine__fill') : null;
-  var nodes = spineEl ? Array.prototype.slice.call(spineEl.querySelectorAll('.tv-spine__node')) : [];
-  var ghosts = Array.prototype.slice.call(document.querySelectorAll('.tv-ghost-host'))
-    .map(function (h) { return { h: h, g: h.querySelector('.tv-ghost') }; })
-    .filter(function (o) { return o.g; });
-
-  var nodeTops = [];
-  function layout() {
-    if (!stack || !spineEl) return;
-    nodeTops = [];
-    var panels = Array.prototype.slice.call(stack.querySelectorAll('.tv-door'));
-    panels.forEach(function (p, i) {
-      var t = p.offsetTop + p.offsetHeight / 2;
-      nodeTops.push(t);
-      if (nodes[i]) nodes[i].style.top = t + 'px';
-    });
-  }
-
-  if (reduce) {
-    /* settle everything: thread fully drawn, every platform node lit */
-    layout();
-    if (fill) fill.style.setProperty('--tv-spine', '1');
-    nodes.forEach(function (n) { n.classList.add('lit'); });
-    window.addEventListener('resize', layout, { passive: true });
-    return;
-  }
-
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-
-    /* the spine draws as the platform stack scrolls through view */
-    if (stack && fill) {
-      var r = stack.getBoundingClientRect();
-      if (r.height > 0) {
-        var p = Math.max(0, Math.min(1, (vh * 0.78 - r.top) / r.height));
-        fill.style.setProperty('--tv-spine', p.toFixed(4));
-        var drawn = p * r.height;
-        nodes.forEach(function (n, i) {
-          if (nodeTops[i] != null) n.classList.toggle('lit', drawn >= nodeTops[i]);
-        });
-      }
-    }
-
-    /* ghost type drift */
-    ghosts.forEach(function (o) {
-      var gr = o.h.getBoundingClientRect();
-      var gp = Math.max(0, Math.min(1, (vh - gr.top) / (vh + gr.height)));
-      o.g.style.setProperty('--tv-ghost-y', ((gp - 0.5) * 52).toFixed(2) + 'px');
-    });
-  }
-  function onScroll() {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }
-
-  if ((stack && fill) || ghosts.length) {
-    layout();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () { layout(); onScroll(); }, { passive: true });
-    window.addEventListener('load', function () { layout(); onScroll(); }, { passive: true });
-    update();
-  }
-})();
-</script>
 
 <script src="cookie-consent.js"></script>
 </body>

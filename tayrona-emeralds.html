@@ -27,112 +27,6 @@
         rgba(4,8,7,0.10) 34%,
         rgba(4,8,7,0.00) 58%);
   }
-
-  /* ===== AWARD LAYER (page-local) — the geological emerald world ===== */
-
-  /* Deeper, rawer accent washes than the shared Ventures default: this is the
-     mountain register (#14463a), not the boutique. Page-scoped override. */
-  body.v-emeralds {
-    --v-wash-from: #14463a;
-    --v-wash-mid:  #0c2e24;
-    --v-wash-to:   #071710;
-  }
-
-  /* ---- 1. Hero cinema: slow Ken Burns push-in on the mine-face photo ---- */
-  html.js .vhero__img {
-    animation: emKenBurns 16s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
-    transform-origin: 60% 45%;
-    will-change: transform;
-  }
-  @keyframes emKenBurns {
-    from { transform: scale(1.03); }
-    to   { transform: scale(1.08); }
-  }
-  /* masked line-rise for the hero title (descender room for the italic y) */
-  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
-
-  /* ---- 2. Ghost stroke-type behind the Positioning statement ---- */
-  .em-ghost-host { position: relative; overflow: hidden; }
-  .em-ghost-host .v-position__inner { z-index: 1; }
-  .em-ghost {
-    position: absolute;
-    left: 50%;
-    top: clamp(0.5rem, 4vh, 2.5rem);
-    transform: translateX(-50%) translateY(var(--em-ghost-y, 0px));
-    font-family: var(--serif);
-    font-weight: 300;
-    font-style: italic;
-    font-size: clamp(7rem, 22vw, 19rem);
-    line-height: 1;
-    white-space: nowrap;
-    letter-spacing: 0.02em;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(88, 188, 149, 0.10);
-    pointer-events: none;
-    user-select: none;
-    z-index: 0;
-  }
-
-  /* ---- 3. Traceability: the gold chain-of-custody thread ---- */
-  .v-chainsec .v-chain { position: relative; }
-  .em-thread {
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
-    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
-    transform: scaleX(var(--em-thread, 0));
-    transform-origin: left center;
-    pointer-events: none;
-    z-index: 1;
-    will-change: transform;
-  }
-  html:not(.js) .em-thread { display: none; }
-  .v-chainsec .v-step::before {
-    transition: background-color 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
-  }
-  .v-chainsec .v-step.lit::before {
-    background: var(--gold-soft);
-    box-shadow: 0 0 14px 3px rgba(203, 183, 131, 0.72);
-  }
-  .v-chainsec .v-step__num { transition: color 0.7s var(--ease-out); }
-  .v-chainsec .v-step.lit .v-step__num { color: var(--gold-soft); }
-
-  /* ---- 4. Beyond the Emerald: drifting crystal veil (parallax texture) ---- */
-  .em-parallax { position: relative; overflow: hidden; }
-  .em-parallax .em-parallax__bg {
-    position: absolute;
-    inset: -55% 0;
-    z-index: 0;
-    background-image: url('assets/emerald-origin-crystal.jpg');
-    background-size: cover;
-    background-position: center;
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
-  }
-  .em-parallax .em-parallax__veil {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background:
-      radial-gradient(125% 100% at 50% 40%, rgba(6, 18, 13, 0.68) 0%, rgba(5, 15, 11, 0.80) 55%, rgba(3, 10, 7, 0.92) 100%),
-      linear-gradient(160deg, rgba(20, 70, 58, 0.28), rgba(7, 23, 16, 0.10));
-  }
-  .em-parallax .container { position: relative; z-index: 2; }
-
-  /* ---- 5. Legacy close: masked line-rise, slow and deliberate ---- */
-  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
-
-  /* ---- Reduced motion: everything settles, nothing hides ---- */
-  @media (prefers-reduced-motion: reduce) {
-    html.js .vhero__img { animation: none !important; transform: none !important; }
-    .em-parallax .em-parallax__bg { transform: none !important; }
-    .em-ghost { transform: translateX(-50%) !important; }
-    .em-thread { transform: scaleX(1) !important; }
-  }
 </style>
 </head>
 <body class="v-emeralds">
@@ -209,15 +103,14 @@
 
     <div class="vhero__inner">
       <span class="v-eyebrow vhero__eyebrow reveal">Tayrona Ventures <span style="color:var(--gold-deep)">/</span> Origin Platform</span>
-      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>Tayrona Emeralds</span></span></h1>
+      <h1 class="vhero__title reveal" style="--d:120ms">Tayrona Emeralds</h1>
       <p class="vhero__sub reveal" style="--d:260ms">From the source of civilization,<br />to the future of <span class="em">luxury</span>.</p>
     </div>
 
   </section>
 
   <!-- ===================== POSITIONING ===================== -->
-  <section class="section v-section v-position em-ghost-host" data-screen-label="The Platform">
-    <span class="em-ghost" aria-hidden="true">Origin</span>
+  <section class="section v-section v-position" data-screen-label="The Platform">
     <div class="container v-position__inner">
       <span class="v-eyebrow v-position__eyebrow reveal">The Platform</span>
       <h2 class="v-position__title reveal" style="--d:80ms">We Begin at the Source</h2>
@@ -265,7 +158,6 @@
         <h2 class="v-chain__title reveal" style="--d:80ms">A record kept from rock to hand.</h2>
       </div>
       <div class="v-chain">
-        <div class="em-thread" aria-hidden="true"></div>
         <div class="v-step reveal">
           <span class="v-step__num">01</span>
           <h3 class="v-step__name">Source</h3>
@@ -344,9 +236,7 @@
   <div class="v-divider" aria-hidden="true"></div>
 
   <!-- ===================== BEYOND THE EMERALD ===================== -->
-  <section class="section v-section--accent v-position v-beyond em-parallax" data-screen-label="Beyond the Emerald">
-    <div class="em-parallax__bg" aria-hidden="true"></div>
-    <div class="em-parallax__veil" aria-hidden="true"></div>
+  <section class="section v-section--accent v-position v-beyond" data-screen-label="Beyond the Emerald">
     <div class="container v-position__inner">
       <span class="v-eyebrow v-position__eyebrow reveal">Beyond the Emerald</span>
       <h2 class="v-position__title reveal" style="--d:80ms">The emerald leads. It is not the only stone we hold.</h2>
@@ -369,11 +259,7 @@
     <div class="container">
       <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">From the rock to the hand.</span>
       <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
-      <p class="v-legacy__line">
-        <span class="reveal-line" style="--d:160ms"><span>We own the origin.</span></span>
-        <span class="reveal-line" style="--d:340ms"><span>We control the journey.</span></span>
-        <span class="reveal-line" style="--d:520ms"><span>We create the extraordinary.</span></span>
-      </p>
+      <p class="v-legacy__line reveal" style="--d:160ms">We own the origin.<br />We control the journey.<br />We create the extraordinary.</p>
     </div>
   </section>
 
@@ -470,74 +356,6 @@
 <script src="image-slot.js"></script>
 <script src="homepage.js"></script>
 <script src="ventures.js"></script>
-
-<script>
-/* Tayrona Emeralds — page-local award layer:
-   1) gold chain-of-custody thread drawing itself through the Traceability steps,
-   2) crystal-texture parallax drift behind Beyond the Emerald,
-   3) slow drift on the ghost "Origin" stroke-type.
-   All rAF-driven, guarded for reduced motion and missing elements. */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var thread = document.querySelector('.em-thread');
-  var chain = document.querySelector('.v-chainsec .v-chain');
-  var steps = chain ? Array.prototype.slice.call(chain.querySelectorAll('.v-step')) : [];
-  var ghost = document.querySelector('.em-ghost');
-  var ghostHost = document.querySelector('.em-ghost-host');
-  var pxItems = Array.prototype.slice.call(document.querySelectorAll('.em-parallax'))
-    .map(function (s) { return { s: s, bg: s.querySelector('.em-parallax__bg') }; })
-    .filter(function (o) { return o.bg; });
-
-  if (reduce) {
-    /* settle everything: thread fully drawn, every custody step lit */
-    if (thread) thread.style.setProperty('--em-thread', '1');
-    steps.forEach(function (st) { st.classList.add('lit'); });
-    return;
-  }
-
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-
-    /* chain-of-custody thread */
-    if (thread && chain) {
-      var r = chain.getBoundingClientRect();
-      var p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
-      thread.style.setProperty('--em-thread', p.toFixed(4));
-      var n = steps.length || 1;
-      steps.forEach(function (st, i) {
-        st.classList.toggle('lit', p >= (i + 0.55) / n);
-      });
-    }
-
-    /* crystal parallax drift */
-    pxItems.forEach(function (o) {
-      var rr = o.s.getBoundingClientRect();
-      var pp = Math.max(0, Math.min(1, (vh - rr.top) / (vh + rr.height)));
-      o.bg.style.transform = 'translate3d(0,' + ((pp - 0.5) * 34).toFixed(3) + '%,0)';
-    });
-
-    /* ghost type drift */
-    if (ghost && ghostHost) {
-      var gr = ghostHost.getBoundingClientRect();
-      var gp = Math.max(0, Math.min(1, (vh - gr.top) / (vh + gr.height)));
-      ghost.style.setProperty('--em-ghost-y', ((gp - 0.5) * 56).toFixed(2) + 'px');
-    }
-  }
-  function onScroll() {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }
-
-  if (thread || pxItems.length || ghost) {
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    update();
-  }
-})();
-</script>
 
 <script src="cookie-consent.js"></script>
 </body>

@@ -15,9 +15,7 @@
   var scene = document.querySelector('.qhero--image .qhero__scene');
   var hero = document.querySelector('.qhero--image');
   var els = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
-  var ghost = document.querySelector('.q-ghost');
-  var ghostHome = ghost ? ghost.parentElement : null;
-  if (!scene && !els.length && !ghost) return;
+  if (!scene && !els.length) return;
 
   var ticking = false;
 
@@ -29,14 +27,6 @@
       var cap = hero.offsetHeight * 0.105;
       var y = Math.min((window.scrollY || 0) * 0.14, cap);
       scene.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
-    }
-
-    if (ghost && ghostHome) {
-      var gr = ghostHome.getBoundingClientRect();
-      if (gr.bottom > -120 && gr.top < vh + 120) {
-        var gp = Math.max(0, Math.min(1, (vh - gr.top) / (vh + gr.height)));
-        ghost.style.transform = 'translate3d(0,' + ((gp - 0.5) * -14).toFixed(2) + '%,0)';
-      }
     }
 
     for (var i = 0; i < els.length; i++) {

@@ -258,105 +258,6 @@
     .gov-division { grid-template-columns: 1fr; gap: 0.4rem; }
   }
 
-  /* ==========================================================
-     AWARD LAYER — shared Group-page system (local to this page)
-     Masked line-rises, divider light-sweeps, roman indexes,
-     architectural colonnade hairlines. No JS, no layer.
-     ========================================================== */
-
-  /* descender-safe mask for line-rises */
-  .g-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
-
-  /* hero: slow Ken Burns push on the photo slot */
-  .gov-hero__slot {
-    will-change: transform;
-    transform-origin: 50% 42%;
-    animation: gKenBurns 18s ease-in-out infinite alternate;
-  }
-  @keyframes gKenBurns {
-    from { transform: scale(1.03); }
-    to   { transform: scale(1.08); }
-  }
-
-  /* divider light-sweep: one pass of gold along the section's top hairline */
-  .g-sweep { position: relative; }
-  .g-sweep::after {
-    content: '';
-    position: absolute;
-    top: -1px; left: 0;
-    width: 34%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    transform: translateX(-110%);
-    opacity: 0;
-    pointer-events: none;
-  }
-  .g-sweep.swept::after { animation: gRuleSweep 1.9s var(--ease-out) forwards; }
-  @keyframes gRuleSweep {
-    0%   { transform: translateX(-110%); opacity: 0; }
-    12%  { opacity: 1; }
-    88%  { opacity: 1; }
-    100% { transform: translateX(360%); opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .g-sweep.swept::after { animation: none !important; opacity: 0 !important; }
-  }
-
-  /* editorial index: roman numeral + hairline that lights on hover */
-  .g-index {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.35rem;
-  }
-  .g-index__num {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.3em;
-    color: var(--text-faint);
-    transition: color 0.6s var(--ease-out);
-  }
-  .g-index__line {
-    position: relative;
-    width: clamp(3rem, 4.5vw, 4.6rem);
-    height: 1px;
-    background: var(--line-soft);
-    overflow: hidden;
-  }
-  .g-index__line::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    transform: translateX(-110%);
-  }
-  .gov-section:hover .g-index__num { color: var(--gold); }
-  .gov-section:hover .g-index__line::after { animation: gIndexSweep 1.2s var(--ease-out) forwards; }
-  @keyframes gIndexSweep {
-    from { transform: translateX(-110%); }
-    to   { transform: translateX(110%); }
-  }
-
-  /* architectural ornament: vertical hairline colonnade, barely there */
-  .gov-colonnade {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: space-evenly;
-    pointer-events: none;
-  }
-  .gov-colonnade span {
-    width: 1px;
-    height: 100%;
-    background: linear-gradient(to bottom,
-      transparent 0%,
-      rgba(246, 240, 228, 0.045) 18%,
-      rgba(246, 240, 228, 0.045) 82%,
-      transparent 100%);
-  }
-  .gov-philosophy { position: relative; overflow: hidden; }
-  .gov-philosophy__inner { position: relative; z-index: 1; }
-
   /* ---- Footer (full six-column sitemap, matching History/Principles) ---- */
   .footer__top {
     grid-template-columns: 1.45fr 0.95fr 1fr 1.35fr 1.05fr 0.85fr;
@@ -457,16 +358,15 @@
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__inner">
-      <span class="eyebrow reveal-line g-mask"><span>Our Governance</span></span>
-      <h1 class="gov-hero__title reveal-line g-mask" style="--d:130ms"><span>Structure Is the First Promise</span></h1>
-      <p class="gov-hero__lede reveal" style="--d:300ms">Tayrona is a group of independent maisons, a financing division, and a set of long-term ventures, held together by a single standard. Governance is how that standard is kept: who decides, who answers, and what the Group refuses to compromise, in every maison and in every market.</p>
+      <span class="eyebrow reveal">Our Governance</span>
+      <h1 class="gov-hero__title reveal" style="--d:90ms">Structure Is the First Promise</h1>
+      <p class="gov-hero__lede reveal" style="--d:200ms">Tayrona is a group of independent maisons, a financing division, and a set of long-term ventures, held together by a single standard. Governance is how that standard is kept: who decides, who answers, and what the Group refuses to compromise, in every maison and in every market.</p>
     </div>
   </section>
 
   <!-- PHILOSOPHY BRIDGE -->
   <section class="gov-philosophy" data-screen-label="Philosophy Statement">
-    <div class="gov-colonnade" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="container container--narrow gov-philosophy__inner">
+    <div class="container container--narrow">
       <p class="gov-philosophy__statement reveal">Governance is usually defended as compliance, the rules a group agrees to follow so that others will do business with it. Tayrona treats it as <em>design.</em> The way a group is built decides what it can be trusted with, how long it can be relied on, and who answers when it matters. What follows is not a charter. It is the structure itself, stated plainly.</p>
     </div>
   </section>
@@ -475,31 +375,29 @@
   <div class="gov-list">
 
     <!-- 1 — THE ARCHITECTURE -->
-    <section class="container gov-section g-sweep" data-screen-label="The Architecture">
+    <section class="container gov-section" data-screen-label="The Architecture">
       <div class="gov-section__rail">
-        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">I</span><span class="g-index__line"></span></span>
-        <span class="eyebrow gov-section__eyebrow reveal-line g-mask" style="--d:60ms"><span>The Architecture</span></span>
+        <span class="eyebrow gov-section__eyebrow reveal">The Architecture</span>
       </div>
       <div class="gov-section__col">
-        <h2 class="gov-section__title reveal-line g-mask" style="--d:80ms"><span>One Group, Three Disciplines</span></h2>
+        <h2 class="gov-section__title reveal" style="--d:80ms">One Group, Three Disciplines</h2>
         <p class="gov-section__body reveal" style="--d:140ms">Tayrona is organized as a single group across three disciplines, each carrying a distinct part of the same work. Global Finance &amp; Development provides the means, the capital and financing that lay the foundation. Tayrona Ventures is the engine beneath it, the materials and holdings that do the hard, largely unseen work of making the rest possible. The maisons carry the result into the world, where craft becomes an object held in the hand.</p>
 
-        <p class="gov-section__feature reveal-line g-mask" style="--d:200ms"><span>Capital builds the foundation. Ventures builds the engine. Maisons bring it to the world.</span></p>
+        <p class="gov-section__feature reveal" style="--d:200ms">Capital builds the foundation. Ventures builds the engine. Maisons bring it to the world.</p>
 
         <p class="gov-section__body reveal" style="--d:240ms">The centre does not run the houses. It sets the standard they are held to and protects the coherence between them. Operations stay close to the craft and the country. Standards stay with the Group. The line between the two is deliberate, and it is the reason a house can be both autonomous and accountable.</p>
 
-        <p class="gov-section__closer reveal-line g-mask" style="--d:300ms"><span>We do not centralize the craft. We centralize the standard.</span></p>
+        <p class="gov-section__closer reveal" style="--d:300ms">We do not centralize the craft. We centralize the standard.</p>
       </div>
     </section>
 
     <!-- 2 — LEADERSHIP -->
-    <section class="container gov-section g-sweep" data-screen-label="Leadership">
+    <section class="container gov-section" data-screen-label="Leadership">
       <div class="gov-section__rail">
-        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">II</span><span class="g-index__line"></span></span>
-        <span class="eyebrow gov-section__eyebrow reveal-line g-mask" style="--d:60ms"><span>Leadership</span></span>
+        <span class="eyebrow gov-section__eyebrow reveal">Leadership</span>
       </div>
       <div class="gov-section__col">
-        <h2 class="gov-section__title reveal-line g-mask" style="--d:80ms"><span>Answerable by Name</span></h2>
+        <h2 class="gov-section__title reveal" style="--d:80ms">Answerable by Name</h2>
         <p class="gov-section__body reveal" style="--d:140ms">Authority at Tayrona is held by people, not diffused into process. James Ordonez has led the Group since 1995 and holds final authority over its direction and its maisons. Beneath that office, leadership is assigned by name and by discipline, so that every decision of consequence has someone who can be reached and held to it. A group that cannot tell you who is responsible is telling you something.</p>
 
         <div class="gov-hold reveal" style="--d:200ms" aria-label="Named leadership, pending confirmation">
@@ -508,45 +406,42 @@
           <p class="gov-hold__sub">Roster to be confirmed</p>
         </div>
 
-        <p class="gov-section__closer reveal-line g-mask" style="--d:260ms"><span>We do not hide behind the committee. We answer in person.</span></p>
+        <p class="gov-section__closer reveal" style="--d:260ms">We do not hide behind the committee. We answer in person.</p>
       </div>
     </section>
 
     <!-- 3 — INDEPENDENCE WITHIN THE GROUP -->
-    <section class="container gov-section g-sweep" data-screen-label="Independence">
+    <section class="container gov-section" data-screen-label="Independence">
       <div class="gov-section__rail">
-        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">III</span><span class="g-index__line"></span></span>
-        <span class="eyebrow gov-section__eyebrow reveal-line g-mask" style="--d:60ms"><span>Independence Within the Group</span></span>
+        <span class="eyebrow gov-section__eyebrow reveal">Independence Within the Group</span>
       </div>
       <div class="gov-section__col">
-        <h2 class="gov-section__title reveal-line g-mask" style="--d:80ms"><span>Co-equal by Design</span></h2>
+        <h2 class="gov-section__title reveal" style="--d:80ms">Co-equal by Design</h2>
         <p class="gov-section__body reveal" style="--d:140ms">The five maisons are equals. None outranks another, none subsidizes another, and none is asked to dilute its craft for the convenience of the Group. Each holds full authority over how its work is made. What they share is a standard, not a recipe. This is the discipline that lets a maison keep the independence its craft requires while belonging to something larger than itself.</p>
-        <p class="gov-section__closer reveal-line g-mask" style="--d:220ms"><span>We do not rank the maisons. We hold them to one standard.</span></p>
+        <p class="gov-section__closer reveal" style="--d:220ms">We do not rank the maisons. We hold them to one standard.</p>
       </div>
     </section>
 
     <!-- 4 — STEWARDSHIP -->
-    <section class="container gov-section g-sweep" data-screen-label="Stewardship">
+    <section class="container gov-section" data-screen-label="Stewardship">
       <div class="gov-section__rail">
-        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">IV</span><span class="g-index__line"></span></span>
-        <span class="eyebrow gov-section__eyebrow reveal-line g-mask" style="--d:60ms"><span>Stewardship</span></span>
+        <span class="eyebrow gov-section__eyebrow reveal">Stewardship</span>
       </div>
       <div class="gov-section__col">
-        <h2 class="gov-section__title reveal-line g-mask" style="--d:80ms"><span>Held to the Longer Horizon</span></h2>
+        <h2 class="gov-section__title reveal" style="--d:80ms">Held to the Longer Horizon</h2>
         <p class="gov-section__body reveal" style="--d:140ms">Tayrona commits to horizons most groups never have to answer for. Where it stands beside a nation, it shares that nation&rsquo;s patience and its risk, and it is measured by what remains long after the work is financed. Stewardship is not a department here. It is the condition under which the Group agrees to operate at all. The standard is simple. We do not take more from a place, a craft, or a partner than we leave behind.</p>
-        <p class="gov-section__closer reveal-line g-mask" style="--d:220ms"><span>We do not manage for the exit. We govern for what endures.</span></p>
+        <p class="gov-section__closer reveal" style="--d:220ms">We do not manage for the exit. We govern for what endures.</p>
       </div>
     </section>
 
   </div>
 
   <!-- CLOSING STATEMENT -->
-  <section class="gov-close g-sweep" data-screen-label="Closing Statement">
-    <div class="gov-colonnade" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <section class="gov-close" data-screen-label="Closing Statement">
     <div class="container gov-close__inner">
       <span class="home-close__eyebrow reveal">Architects of Prosperity</span>
       <img class="gov-close__logo reveal" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" style="--d:80ms" />
-      <p class="gov-close__line" style="font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.5; letter-spacing: 0; color: var(--gold-soft);"><span class="reveal-line g-mask" style="--d:160ms"><span>Building Nations.</span></span><span class="reveal-line g-mask" style="--d:300ms"><span>Creating Prosperity.</span></span><span class="reveal-line g-mask" style="--d:440ms"><span>Shaping Generations.</span></span></p>
+      <p class="gov-close__line reveal" style="--d:160ms; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.5; letter-spacing: 0; color: var(--gold-soft);">Building Nations.<br />Creating Prosperity.<br />Shaping Generations.</p>
     </div>
   </section>
 
@@ -632,24 +527,5 @@
 <script src="homepage.js"></script>
 
 <script src="cookie-consent.js"></script>
-<script>
-/* Governance — award layer: divider light-sweeps */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var sweeps = Array.prototype.slice.call(document.querySelectorAll('.g-sweep'));
-  if (!sweeps.length || reduce) return;
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('swept'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    sweeps.forEach(function (s) { io.observe(s); });
-  } else {
-    sweeps.forEach(function (s) { s.classList.add('swept'); });
-  }
-})();
-</script>
 </body>
 </html>

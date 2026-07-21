@@ -2,9 +2,8 @@
    TAYRONA CACAO. Cacao Maison. A maison page within the Tayrona Capital
    system. Inherits homepage.css (type scale, nav, footer, reveal engine).
    Warmed near-black canvas, roasted cacao as the living accent, canopy
-   green held connective, gold stays the hairline. Award layer: slow hero
-   settle, molten drift behind the Maison statement, cursor-lit rooms,
-   the Route thread that draws on scroll, masked line-rise close.
+   green held connective, gold stays the hairline. Static grove hero:
+   no zoom, no parallax (interactive glow reserved for a later pass).
    ========================================================================== */
 
 :root {
@@ -112,9 +111,7 @@ body { background-color: var(--bg); color: var(--text); }
   height: 100%;
   display: block;
 }
-/* photographic grove with a single slow settle: the frame breathes in
-   from 1.06 and comes to rest. Ends at scale(1), so reduced motion and
-   headless capture land on the true framing. */
+/* baked photographic grove: fixed framing, no zoom, no parallax */
 .qhero__img {
   position: absolute;
   inset: 0;
@@ -123,12 +120,6 @@ body { background-color: var(--bg); color: var(--text); }
   object-fit: cover;
   object-position: 50% 62%;
   display: block;
-  transform-origin: 50% 62%;
-}
-html.js .qhero__img { animation: cacaoHeroSettle 16s var(--ease-out) 0.2s both; }
-@keyframes cacaoHeroSettle {
-  from { transform: scale(1.06); }
-  to   { transform: scale(1); }
 }
 /* baked composition: canopy masses closing in from the edges */
 .qhero__grove {
@@ -220,42 +211,6 @@ html.js .qhero__img { animation: cacaoHeroSettle 16s var(--ease-out) 0.2s both; 
   background: radial-gradient(70% 55% at 50% 0%, rgba(224,164,104,0.10), transparent 64%);
   pointer-events: none;
 }
-
-/* ==========================================================================
-   MOLTEN VEIL. Deep roasted-brown washes with a gold-lit molten gradient
-   drifting slower than the copy behind the Maison statement (the local
-   twin of Qvinto's .q-parallax — Qvinto.css is not loaded on this page).
-   The rAF scroll handler in the page's inline script moves .c-molten__bg;
-   without JS or with reduced motion the layer simply stands still.
-   ========================================================================== */
-.c-molten {
-  position: relative;
-  overflow: hidden;
-  background: #120B06;
-}
-.c-molten__bg {
-  position: absolute;
-  inset: -55% 0;
-  z-index: 0;
-  background:
-    radial-gradient(56% 40% at 30% 40%, rgba(224, 164, 104, 0.15), transparent 68%),
-    radial-gradient(44% 34% at 68% 30%, rgba(188, 165, 109, 0.08), transparent 70%),
-    radial-gradient(72% 56% at 72% 66%, rgba(111, 71, 39, 0.55), transparent 74%),
-    radial-gradient(120% 90% at 50% 50%, #2A1A0E 0%, #150D07 58%, #0D0A07 100%);
-  will-change: transform;
-  transform: translate3d(0, 0, 0);
-}
-.c-molten__veil {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(120% 92% at 50% 46%,
-    rgba(13, 10, 7, 0) 0%,
-    rgba(13, 10, 7, 0.42) 68%,
-    rgba(13, 10, 7, 0.78) 100%);
-}
-.c-molten .q-position__inner { z-index: 2; }
 
 /* divider rule with a single sweep of gold light on enter */
 .q-divider {
@@ -478,30 +433,6 @@ html.js .qhero__img { animation: cacaoHeroSettle 16s var(--ease-out) 0.2s both; 
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(1.4rem, 2.2vw, 2.2rem);
 }
-/* Spotlight room card: a quiet frame that warms under the cursor.
-   The pod-light glow tracks the pointer via --sx/--sy (inline script),
-   the local twin of the homepage .venture__spot pattern. */
-.q-room {
-  position: relative;
-  padding: clamp(1rem, 1.5vw, 1.4rem) clamp(1rem, 1.5vw, 1.4rem) clamp(1.6rem, 2.2vw, 2rem);
-  border: 1px solid var(--line-soft);
-  background: rgba(246, 240, 228, 0.012);
-  overflow: hidden;
-  transition: border-color 0.6s var(--ease-out);
-}
-.q-room:hover { border-color: rgba(224, 164, 104, 0.26); }
-.q-room__spot {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0;
-  pointer-events: none;
-  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 40%),
-    rgba(224, 164, 104, 0.13), transparent 72%);
-  transition: opacity 0.6s var(--ease-out);
-}
-.q-room:hover .q-room__spot { opacity: 1; }
-.q-room > :not(.q-room__spot) { position: relative; z-index: 1; }
 .q-room__media { height: clamp(280px, 38vh, 420px); margin: 0; }
 .q-room__below { margin-top: 1.4rem; }
 .q-room__name {
@@ -527,44 +458,11 @@ html.js .qhero__img { animation: cacaoHeroSettle 16s var(--ease-out) 0.2s both; 
    ROUTE OF CACAO. The single parchment band: Sagana at the source.
    ========================================================================== */
 .q-route {
-  position: relative;
   background: var(--parchment);
   text-align: center;
   border-top: 1px solid var(--line-soft);
 }
 .q-route__inner { max-width: 54rem; margin-inline: auto; }
-
-/* The journey thread: a gold plumb line dropping from the dark of the
-   boutique into the parchment of the estate, drawing itself on scroll
-   (scaleY driven by the inline rAF handler) toward a small stop marker.
-   Without JS, or under reduced motion, the thread stands fully drawn. */
-.q-route__thread {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1px;
-  height: clamp(4.5rem, 9vh, 6.5rem);
-  background: rgba(138, 111, 60, 0.16);
-}
-.q-route__thread-fill {
-  position: absolute;
-  inset: 0;
-  display: block;
-  background: linear-gradient(to bottom, #8A6F3C, rgba(138, 111, 60, 0.45));
-  transform-origin: top center;
-}
-.q-route__thread::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -4px;
-  width: 5px;
-  height: 5px;
-  transform: translateX(-50%) rotate(45deg);
-  background: #8A6F3C;
-  opacity: 0.65;
-}
 .q-route .q-eyebrow { color: var(--gold-deep, #8A6F3C); }
 .q-route .q-eyebrow::before { background: linear-gradient(to right, var(--gold-deep, #8A6F3C), transparent); }
 .q-route__eyebrow { margin-bottom: 2.2rem; }
@@ -687,12 +585,6 @@ html.js .qhero__img { animation: cacaoHeroSettle 16s var(--ease-out) 0.2s both; 
   margin: 0 auto;
   text-wrap: balance;
 }
-/* masked line-rise close: room for italic descenders, a slower rise */
-.q-legacy .reveal-line {
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-  --rev: 1800ms;
-}
 
 /* ==========================================================================
    INQUIRE band
@@ -778,7 +670,4 @@ html.js .qhero__img { animation: cacaoHeroSettle 16s var(--ease-out) 0.2s both; 
 
 @media (prefers-reduced-motion: reduce) {
   .q-divider.swept::after { animation: none !important; opacity: 0 !important; }
-  html.js .qhero__img { animation: none !important; transform: none !important; }
-  .c-molten__bg { transform: none !important; }
-  .q-route__thread-fill { transform: none !important; }
 }

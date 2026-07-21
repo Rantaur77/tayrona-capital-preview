@@ -214,108 +214,6 @@
     .about-block__rail { margin-bottom: 0.4rem; }
   }
 
-  /* ==========================================================
-     AWARD LAYER — shared Group-page system (local to this page)
-     Masked line-rises, divider light-sweeps, roman indexes,
-     ghost typography. Everything degrades: no JS, no layer.
-     ========================================================== */
-
-  /* descender-safe mask for line-rises */
-  .g-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
-  /* keep the eyebrow-to-title breathing room the mask margin would otherwise eat */
-  .nation__eyebrow.g-mask { margin-bottom: calc(1.6rem - 0.14em); }
-
-  /* hero: slow Ken Burns push on the photo slot */
-  .about-hero__slot {
-    will-change: transform;
-    transform-origin: 55% 45%;
-    animation: gKenBurns 18s ease-in-out infinite alternate;
-  }
-  @keyframes gKenBurns {
-    from { transform: scale(1.03); }
-    to   { transform: scale(1.08); }
-  }
-
-  /* divider light-sweep: one pass of gold along the section's top hairline */
-  .g-sweep { position: relative; }
-  .g-sweep::after {
-    content: '';
-    position: absolute;
-    top: -1px; left: 0;
-    width: 34%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    transform: translateX(-110%);
-    opacity: 0;
-    pointer-events: none;
-  }
-  .g-sweep.swept::after { animation: gRuleSweep 1.9s var(--ease-out) forwards; }
-  @keyframes gRuleSweep {
-    0%   { transform: translateX(-110%); opacity: 0; }
-    12%  { opacity: 1; }
-    88%  { opacity: 1; }
-    100% { transform: translateX(360%); opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .g-sweep.swept::after { animation: none !important; opacity: 0 !important; }
-  }
-
-  /* editorial index: roman numeral + hairline that lights on hover */
-  .g-index {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.35rem;
-  }
-  .g-index__num {
-    font-family: var(--mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.3em;
-    color: var(--text-faint);
-    transition: color 0.6s var(--ease-out);
-  }
-  .g-index__line {
-    position: relative;
-    width: clamp(3rem, 4.5vw, 4.6rem);
-    height: 1px;
-    background: var(--line-soft);
-    overflow: hidden;
-  }
-  .g-index__line::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    transform: translateX(-110%);
-  }
-  .about-block:hover .g-index__num { color: var(--gold); }
-  .about-block:hover .g-index__line::after { animation: gIndexSweep 1.2s var(--ease-out) forwards; }
-  @keyframes gIndexSweep {
-    from { transform: translateX(-110%); }
-    to   { transform: translateX(110%); }
-  }
-
-  /* ghost typography: the brand name in transparent stroke behind Nation Building */
-  .nation { position: relative; overflow: hidden; }
-  .nation__inner { position: relative; z-index: 1; }
-  .nation__ghost {
-    position: absolute;
-    top: 50%; left: 50%;
-    z-index: 0;
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 300;
-    font-size: clamp(9rem, 24vw, 22rem);
-    line-height: 1;
-    white-space: nowrap;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(246, 240, 228, 0.07);
-    transform: translate(-50%, -50%) translateY(var(--gy, 0%));
-    will-change: transform;
-    pointer-events: none;
-    user-select: none;
-  }
-
   /* ---- Footer (full six-column sitemap, matching the Group pages) ---- */
   .footer__top {
     grid-template-columns: 1.45fr 0.95fr 1fr 1.35fr 1.05fr 0.85fr;
@@ -416,48 +314,45 @@
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__inner">
-      <span class="eyebrow reveal-line g-mask"><span>About Tayrona</span></span>
-      <h1 class="about-hero__title reveal-line g-mask" style="--d:130ms"><span>We Build What Endures</span></h1>
-      <p class="about-hero__lede reveal" style="--d:300ms">Tayrona is a vertically integrated global luxury group. We own each craft from its origin and build in each nation we enter. Where others invest and move on, we hold, we build, and we remain.</p>
+      <span class="eyebrow reveal">About Tayrona</span>
+      <h1 class="about-hero__title reveal" style="--d:90ms">We Build What Endures</h1>
+      <p class="about-hero__lede reveal" style="--d:200ms">Tayrona is a vertically integrated global luxury group. We own each craft from its origin and build in each nation we enter. Where others invest and move on, we hold, we build, and we remain.</p>
     </div>
   </section>
 
   <!-- NATION BUILDING (the heart of the page) -->
-  <section class="nation g-sweep" data-screen-label="Nation Building">
-    <span class="nation__ghost" aria-hidden="true" data-ghost>Tayrona</span>
+  <section class="nation" data-screen-label="Nation Building">
     <div class="container nation__inner">
-      <span class="eyebrow nation__eyebrow reveal-line g-mask"><span>Nation Building</span></span>
-      <h2 class="nation__title reveal-line g-mask" style="--d:110ms"><span>We Build What Nations Stand On</span></h2>
+      <span class="eyebrow nation__eyebrow reveal">Nation Building</span>
+      <h2 class="nation__title reveal" style="--d:80ms">We Build What Nations Stand On</h2>
       <p class="nation__body reveal" style="--d:140ms">Tayrona does not treat nation building as charity, and it is not a by-product of doing business. It is the work the Group is built to do. Through Global Finance &amp; Development, Tayrona works beside governments on the foundations a country is built from: infrastructure, hospitals, schools, energy, and the industries that give a nation its own momentum. We act as a country partner, not a passing financier, sharing the long horizon a nation is held to and the risk that comes with it. Every project answers one question that outlasts the rest. Will it still matter to the people who live here a generation from now. The answer takes shape in roads that connect once-isolated regions, in power that reaches where it never has, and in work that lifts a society rather than a single quarter. This is the difference between placing capital and building something that endures.</p>
-      <p class="nation__closer reveal-line g-mask" style="--d:220ms"><span>We do not finance a project. We help build a nation.</span></p>
+      <p class="nation__closer reveal" style="--d:220ms">We do not finance a project. We help build a nation.</p>
     </div>
   </section>
 
   <div class="about-list">
 
     <!-- THE CONVICTION -->
-    <section class="container about-block g-sweep" data-screen-label="The Conviction">
+    <section class="container about-block" data-screen-label="The Conviction">
       <div class="about-block__rail">
-        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">I</span><span class="g-index__line"></span></span>
-        <span class="eyebrow about-block__eyebrow reveal-line g-mask" style="--d:60ms"><span>The Conviction</span></span>
+        <span class="eyebrow about-block__eyebrow reveal">The Conviction</span>
       </div>
       <div class="about-block__col">
-        <h2 class="about-block__title" style="--d:80ms"><span class="reveal-line g-mask" style="--d:80ms"><span>We Create Value.</span></span><span class="reveal-line g-mask" style="--d:180ms"><span>We Do Not Extract It.</span></span></h2>
-        <p class="about-block__body reveal" style="--d:240ms">Most capital enters a place to take something out of it, a resource, a margin, a return, and leaves when the taking is done. Tayrona is built on the opposite instinct. We enter to build, and we measure ourselves by what stands after we arrive: the craft deepened, the community stronger, the nation more capable than before. Ownership, to us, is not a claim on value. It is a responsibility for it.</p>
-        <p class="about-block__closer reveal-line g-mask" style="--d:320ms"><span>We do not pass through. We put down roots.</span></p>
+        <h2 class="about-block__title reveal" style="--d:80ms">We Create Value.<br>We Do Not Extract It.</h2>
+        <p class="about-block__body reveal" style="--d:140ms">Most capital enters a place to take something out of it, a resource, a margin, a return, and leaves when the taking is done. Tayrona is built on the opposite instinct. We enter to build, and we measure ourselves by what stands after we arrive: the craft deepened, the community stronger, the nation more capable than before. Ownership, to us, is not a claim on value. It is a responsibility for it.</p>
+        <p class="about-block__closer reveal" style="--d:220ms">We do not pass through. We put down roots.</p>
       </div>
     </section>
 
     <!-- ORIGIN TO OBJECT -->
-    <section class="container about-block g-sweep" data-screen-label="Origin to Object">
+    <section class="container about-block" data-screen-label="Origin to Object">
       <div class="about-block__rail">
-        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">II</span><span class="g-index__line"></span></span>
-        <span class="eyebrow about-block__eyebrow reveal-line g-mask" style="--d:60ms"><span>Origin to Object</span></span>
+        <span class="eyebrow about-block__eyebrow reveal">Origin to Object</span>
       </div>
       <div class="about-block__col">
-        <h2 class="about-block__title" style="--d:80ms"><span class="reveal-line g-mask" style="--d:80ms"><span>One House,</span></span><span class="reveal-line g-mask" style="--d:180ms"><span>From the Ground Up</span></span></h2>
+        <h2 class="about-block__title reveal" style="--d:80ms">One House,<br>From the Ground Up</h2>
         <p class="about-block__body reveal" style="--d:140ms">Tayrona begins where value begins. We own the mountain the emeralds come from, the land the cacao grows on, the source of the rare fibre and the means to refine them. Owning the origin is what lets a maison stand behind its provenance. It is also what builds the place. The mine that yields a stone supports a region. The plantation that feeds a maison sustains a community. What reaches the world is the visible end of a chain that begins in the ground, in the work, and in the lives of the people at its source. Luxury and development are not two businesses here. They are two ends of one act.</p>
-        <p class="about-block__closer reveal-line g-mask" style="--d:220ms"><span>We do not source from the world. We build at the origin.</span></p>
+        <p class="about-block__closer reveal" style="--d:220ms">We do not source from the world. We build at the origin.</p>
       </div>
     </section>
 
@@ -466,26 +361,24 @@
   <div class="about-list">
 
     <!-- THE GROUP -->
-    <section class="container about-block g-sweep" data-screen-label="The Group">
+    <section class="container about-block" data-screen-label="The Group">
       <div class="about-block__rail">
-        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">III</span><span class="g-index__line"></span></span>
-        <span class="eyebrow about-block__eyebrow reveal-line g-mask" style="--d:60ms"><span>The Group</span></span>
+        <span class="eyebrow about-block__eyebrow reveal">The Group</span>
       </div>
       <div class="about-block__col">
-        <h2 class="about-block__title reveal-line g-mask" style="--d:80ms"><span>Finance, Ventures, and Maisons</span></h2>
+        <h2 class="about-block__title reveal" style="--d:80ms">Finance, Ventures, and Maisons</h2>
         <p class="about-block__body reveal" style="--d:140ms">One conviction holds three disciplines together. Global Finance &amp; Development lays the foundation, financing the means by which nations build and by which the Group builds with them. Tayrona Ventures is the engine beneath it, the owned origins and industrial holdings that make everything upstream possible, from the mine and the plantation to the materials of housing and infrastructure. The maisons are where the work becomes visible, five houses that carry the finished result into the world, each the steward of a single rare craft. The same standard governs all three, and the same hand is answerable for it.</p>
-        <p class="about-block__feature" style="--d:200ms"><span class="reveal-line g-mask" style="--d:200ms"><span>Capital builds the foundation.</span></span><span class="reveal-line g-mask" style="--d:320ms"><span>Ventures builds the engine.</span></span><span class="reveal-line g-mask" style="--d:440ms"><span>Maisons bring it to the world.</span></span></p>
+        <p class="about-block__feature reveal" style="--d:200ms">Capital builds the foundation.<br>Ventures builds the engine.<br>Maisons bring it to the world.</p>
       </div>
     </section>
 
     <!-- ORIGINS -->
-    <section class="container about-block g-sweep" data-screen-label="Origins">
+    <section class="container about-block" data-screen-label="Origins">
       <div class="about-block__rail">
-        <span class="g-index reveal" aria-hidden="true"><span class="g-index__num">IV</span><span class="g-index__line"></span></span>
-        <span class="eyebrow about-block__eyebrow reveal-line g-mask" style="--d:60ms"><span>Origins</span></span>
+        <span class="eyebrow about-block__eyebrow reveal">Origins</span>
       </div>
       <div class="about-block__col">
-        <h2 class="about-block__title reveal-line g-mask" style="--d:80ms"><span>It Began With a Place</span></h2>
+        <h2 class="about-block__title reveal" style="--d:80ms">It Began With a Place</h2>
         <p class="about-block__body reveal" style="--d:140ms">Tayrona&rsquo;s story begins not with a transaction but with a place. Its earliest roots were in a small collection of boutique hotels in South America in the 1960s, properties built around hospitality, discretion, and a sense of place. The group that grew from them never lost those instincts. Across five maisons, a financing division, and the ventures that supply them, the same conviction still holds. Build for the long horizon. Honour the origin. Leave more than you take.</p>
         <div class="about-block__link reveal" style="--d:220ms">
           <a class="text-link" href="history.html">Read Our Full History&nbsp; <span class="arrow">&rarr;</span></a>
@@ -496,11 +389,11 @@
   </div>
 
   <!-- CLOSING STATEMENT -->
-  <section class="about-close g-sweep" data-screen-label="Closing Statement">
+  <section class="about-close" data-screen-label="Closing Statement">
     <div class="container">
       <span class="home-close__eyebrow reveal">Architects of Prosperity</span>
       <img class="about-close__logo reveal" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" style="--d:80ms" />
-      <p class="about-close__line" style="font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.5; letter-spacing: 0; color: var(--gold-soft);"><span class="reveal-line g-mask" style="--d:160ms"><span>Building Nations.</span></span><span class="reveal-line g-mask" style="--d:300ms"><span>Creating Prosperity.</span></span><span class="reveal-line g-mask" style="--d:440ms"><span>Shaping Generations.</span></span></p>
+      <p class="about-close__line reveal" style="--d:160ms; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(1.6rem, 2.9vw, 2.5rem); line-height: 1.5; letter-spacing: 0; color: var(--gold-soft);">Building Nations.<br />Creating Prosperity.<br />Shaping Generations.</p>
     </div>
   </section>
 
@@ -586,50 +479,5 @@
 <script src="homepage.js"></script>
 
 <script src="cookie-consent.js"></script>
-<script>
-/* About — award layer: divider light-sweeps + ghost word drift */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* one gold light pass along each section hairline on enter */
-  var sweeps = Array.prototype.slice.call(document.querySelectorAll('.g-sweep'));
-  if (sweeps.length && !reduce) {
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('swept'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12 });
-      sweeps.forEach(function (s) { io.observe(s); });
-    } else {
-      sweeps.forEach(function (s) { s.classList.add('swept'); });
-    }
-  }
-
-  /* ghost typography drifts a few percent slower than the copy */
-  var ghosts = Array.prototype.slice.call(document.querySelectorAll('[data-ghost]'));
-  if (ghosts.length && !reduce) {
-    var ticking = false;
-    var update = function () {
-      ticking = false;
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      ghosts.forEach(function (g) {
-        var host = g.parentElement;
-        if (!host) return;
-        var r = host.getBoundingClientRect();
-        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
-        g.style.setProperty('--gy', ((0.5 - p) * 14).toFixed(2) + '%');
-      });
-    };
-    var onScroll = function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    update();
-  }
-})();
-</script>
 </body>
 </html>

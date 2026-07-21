@@ -3,7 +3,7 @@
    Capital system. Inherits homepage.css (type scale, nav, footer, reveal
    engine). Cool slate near-black canvas, blued-steel as the living accent,
    amethyst held as the gemstone secondary, gold stays the hairline.
-   Hero: one slow Ken Burns settle (1.08 to rest), then still.
+   Static movement hero: no zoom, no parallax.
    ========================================================================== */
 
 :root {
@@ -105,13 +105,6 @@ body { background-color: var(--bg); color: var(--text); }
   object-fit: cover;
   object-position: 50% 42%;
   display: block;
-  transform-origin: 50% 42%;
-  animation: rsKenBurns 11s var(--ease-out) both;
-  will-change: transform;
-}
-@keyframes rsKenBurns {
-  from { transform: scale(1.08); }
-  to   { transform: scale(1); }
 }
 /* Text-legibility scrim only: anchored bottom-left, weighted away from the
    watch on the right so the image stays bright and true to colour. */
@@ -181,32 +174,6 @@ body { background-color: var(--bg); color: var(--text); }
   inset: 0;
   background: radial-gradient(70% 55% at 50% 0%, rgba(157, 176, 198, 0.12), transparent 64%);
   pointer-events: none;
-}
-
-/* ===== Precision ornament: a faint balance wheel turning behind the
-   Harmonious Oscillator section. Concentric hairlines and a tick ring,
-   one slow revolution every 150s — felt, never watched. ===== */
-.q-oscillator .container { position: relative; z-index: 2; }
-.rs-wheel {
-  position: absolute;
-  top: 50%;
-  right: -12%;
-  width: clamp(560px, 62vw, 980px);
-  aspect-ratio: 1;
-  transform: translateY(-50%);
-  color: rgba(157, 176, 198, 0.10);
-  pointer-events: none;
-  z-index: 0;
-}
-.rs-wheel svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  animation: rsWheelTurn 150s linear infinite;
-}
-@keyframes rsWheelTurn {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
 }
 
 /* divider rule with a single sweep of gold light on enter */
@@ -353,29 +320,6 @@ body { background-color: var(--bg); color: var(--text); }
   flex-direction: column;
 }
 .rs-pillar + .rs-pillar { border-left: 1px solid var(--line); }
-/* editorial index rule: hairline that carries one steel light-sweep on enter */
-.rs-pillar__rule {
-  position: relative;
-  display: block;
-  height: 1px;
-  width: 100%;
-  background: var(--line-soft);
-  overflow: hidden;
-  margin-bottom: 1.7rem;
-}
-.rs-pillar__rule::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 38%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, var(--steel), transparent);
-  transform: translateX(-120%);
-  opacity: 0;
-}
-.rs-pillar.swept .rs-pillar__rule::after {
-  animation: ruleSweep 1.9s var(--ease-out) var(--d, 0ms) forwards;
-}
 .rs-pillar__num {
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -618,10 +562,7 @@ body { background-color: var(--bg); color: var(--text); }
   border-top: 1px solid var(--line);
   padding-top: clamp(2.4rem, 4vh, 3.2rem);
 }
-.rs-next__item { transition: transform 0.55s var(--ease-out); }
-.rs-next__item:hover { transform: translateY(-5px); }
-.rs-next__item .rs-next__t { transition: color 0.55s var(--ease-out); }
-.rs-next__item:hover .rs-next__t { color: var(--steel-bright); }
+.rs-next__item { }
 .rs-next__k {
   font-family: var(--mono);
   font-size: 0.62rem;
@@ -679,12 +620,6 @@ body { background-color: var(--bg); color: var(--text); }
   color: var(--gold-soft);
   margin: 0 auto;
   text-wrap: balance;
-}
-/* masked line-rise: room for italic descenders + a slower, more deliberate rise */
-.q-legacy .reveal-line {
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-  --rev: 2100ms;
 }
 
 /* Draped blue-silk closing (fabric lifted from the hero, drifts on scroll) */
@@ -782,20 +717,15 @@ body { background-color: var(--bg); color: var(--text); }
   .q-split__text { max-width: none; }
   .rs-pillars__grid { grid-template-columns: 1fr; }
   .rs-pillar { padding: 0; }
-  /* each pillar now opens with its own .rs-pillar__rule hairline */
-  .rs-pillar + .rs-pillar { border-left: 0; border-top: 0; padding-top: 2.6rem; margin-top: 2.6rem; }
+  .rs-pillar + .rs-pillar { border-left: 0; border-top: 1px solid var(--line); padding-top: 2.6rem; margin-top: 2.6rem; }
   .rs-pillar__points { margin-top: 1.6rem; }
   .rs-next__grid { grid-template-columns: 1fr; gap: 2.4rem; }
 }
 @media (max-width: 680px) {
   .spine { display: none; }
   .q-split__media { height: clamp(300px, 50vh, 420px); }
-  .rs-wheel { right: -35%; opacity: 0.6; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .q-divider.swept::after { animation: none !important; opacity: 0 !important; }
-  .qhero__img { animation: none !important; }
-  .rs-wheel svg { animation: none !important; }
-  .rs-pillar.swept .rs-pillar__rule::after { animation: none !important; opacity: 0 !important; }
 }

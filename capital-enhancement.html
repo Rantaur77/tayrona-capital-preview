@@ -294,60 +294,6 @@
 
   /* Comet test (Capital Enhancement only): slow the divider light-sweep slightly */
   .v-divider.swept::after { animation-duration: 2.6s; }
-
-  /* ===== GFD AWARD LAYER — sovereign capital, the patrimoine blue world ===== */
-
-  /* Patrimoine canvas: the division sits on sovereign navy-black. */
-  body.v-gfd {
-    --v-bg: #070F22;
-    --v-bg-raise: #0A1733;
-    --v-wash-from: #12233C;
-    --v-wash-mid:  #0B1730;
-    --v-wash-to:   #070F22;
-  }
-
-  /* ---- 1. Hero: staggered masked line-rise (descender room for italics) ---- */
-  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
-
-  /* ---- 2. How It Creates Value: gold thread drawing itself across the
-          three-stage value chain (Participation, Deployment, Realization) ---- */
-  #value .ce-value {
-    position: relative;
-    border-top: 1px solid var(--line-gold);
-    padding-top: clamp(2.4rem, 4.5vh, 3.4rem);
-  }
-  .gfd-thread {
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
-    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
-    transform: scaleX(var(--gfd-thread, 0));
-    transform-origin: left center;
-    pointer-events: none;
-    z-index: 1;
-    will-change: transform;
-  }
-  html:not(.js) .gfd-thread { display: none; }
-  .ce-value__item::before {
-    transition: background 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
-  }
-  .ce-value__item.lit::before {
-    background: linear-gradient(to bottom, var(--gold-soft), transparent);
-    box-shadow: 0 0 10px 1px rgba(203, 183, 131, 0.55);
-  }
-  .ce-value__name { transition: color 0.7s var(--ease-out); }
-  .ce-value__item.lit .ce-value__name { color: var(--gold-soft); }
-
-  /* ---- 3. Legacy close: masked line-rise, slow and deliberate ---- */
-  .v-legacy .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 2100ms; }
-
-  /* ---- Reduced motion: everything settles, nothing hides ---- */
-  @media (prefers-reduced-motion: reduce) {
-    .gfd-thread { transform: scaleX(1) !important; }
-  }
 </style>
 </head>
 <body class="v-gfd">
@@ -426,8 +372,8 @@
 
     <div class="vhero__inner">
       <span class="v-eyebrow vhero__eyebrow reveal">Capital Enhancement Program</span>
-      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>Capital designed to multiply.</span></span></h1>
-      <p class="vhero__sub reveal" style="--d:280ms">A structured capital framework for <span class="em">qualified participants</span>, designed to deploy<br />significant capital into Tayrona-led initiatives and convert capacity into long-term value.</p>
+      <h1 class="vhero__title reveal" style="--d:120ms">Capital designed to multiply.</h1>
+      <p class="vhero__sub reveal" style="--d:200ms">A structured capital framework for <span class="em">qualified participants</span>, designed to deploy<br />significant capital into Tayrona-led initiatives and convert capacity into long-term value.</p>
     </div>
 
   </section>
@@ -457,7 +403,6 @@
         <p class="v-position__note reveal" style="--d:160ms; margin-top:1.5rem;">Capital moves through a disciplined, multi-stage framework, designed to convert financial participation into long-term value through controlled deployment across the Tayrona ecosystem.</p>
       </div>
       <ul class="ce-value">
-        <li class="gfd-thread" aria-hidden="true" role="presentation"></li>
         <li class="ce-value__item reveal">
           <h3 class="ce-value__name">Capital Participation</h3>
           <p class="ce-value__desc">Qualified participants place significant capital into a controlled program framework designed for institutional oversight and disciplined execution.</p>
@@ -656,7 +601,7 @@
     <div class="container">
       <span class="v-eyebrow v-eyebrow--plain v-legacy__eyebrow reveal" style="justify-content:center;">Capital structured. Value multiplied. Progress sustained.</span>
       <img class="v-legacy__logo reveal" style="--d:80ms" src="assets/TC_VELLUM.png" alt="Tayrona Capital Financial Group" />
-      <p class="v-legacy__line reveal-line" style="--d:160ms"><span>We finance what nations are built on.</span></p>
+      <p class="v-legacy__line reveal" style="--d:160ms">We finance what nations are built on.</p>
     </div>
   </section>
 
@@ -774,45 +719,6 @@
     });
   }, { threshold: 0.6 });
   dividers.forEach(function (d) { io.observe(d); });
-})();
-</script>
-
-<script>
-/* Capital Enhancement — page-local award layer: the gold value thread
-   drawing itself across the three stages (Participation, Deployment,
-   Realization) as the chain enters view. rAF-driven, guarded. */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var thread = document.querySelector('.gfd-thread');
-  var chain = document.querySelector('#value .ce-value');
-  var steps = chain ? Array.prototype.slice.call(chain.querySelectorAll('.ce-value__item')) : [];
-  if (!thread || !chain) return;
-
-  if (reduce) {
-    thread.style.setProperty('--gfd-thread', '1');
-    steps.forEach(function (st) { st.classList.add('lit'); });
-    return;
-  }
-
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var r = chain.getBoundingClientRect();
-    var p = Math.max(0, Math.min(1, (vh * 0.9 - r.top) / (vh * 0.55)));
-    thread.style.setProperty('--gfd-thread', p.toFixed(4));
-    var n = steps.length || 1;
-    steps.forEach(function (st, i) {
-      st.classList.toggle('lit', p >= (i + 0.55) / n);
-    });
-  }
-  function onScroll() {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
 })();
 </script>
 

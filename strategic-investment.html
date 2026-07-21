@@ -17,10 +17,10 @@
   .vhero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
   .vhero__scrim {
     background: linear-gradient(to top,
-      rgba(7,15,34,0.90) 0%,
-      rgba(7,15,34,0.58) 12%,
-      rgba(7,15,34,0.20) 28%,
-      rgba(7,15,34,0.02) 46%,
+      rgba(6,7,6,0.90) 0%,
+      rgba(6,7,6,0.58) 12%,
+      rgba(6,7,6,0.20) 28%,
+      rgba(6,7,6,0.02) 46%,
       transparent 62%);
   }
   .vignette { box-shadow: inset 0 0 160px 10px rgba(0,0,0,0.30); }
@@ -190,64 +190,6 @@
     background: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold-soft) 50%, var(--gold) 80%, transparent);
     box-shadow: 0 0 5px rgba(188, 165, 109, 0.45);
   }
-
-  /* ===== GFD AWARD LAYER — sovereign capital, the patrimoine blue world ===== */
-
-  /* Patrimoine canvas: the division sits on sovereign navy-black. */
-  body.v-gfd {
-    --v-bg: #070F22;
-    --v-bg-raise: #0A1733;
-    --v-wash-from: #12233C;
-    --v-wash-mid:  #0B1730;
-    --v-wash-to:   #070F22;
-  }
-
-  /* ---- 1. Hero cinema: slow Ken Burns push-in on the aerial photograph ---- */
-  html.js .vhero__img {
-    animation: gfdKenBurns 16s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
-    transform-origin: 50% 45%;
-    will-change: transform;
-  }
-  @keyframes gfdKenBurns {
-    from { transform: scale(1.03); }
-    to   { transform: scale(1.08); }
-  }
-  /* masked line-rise for the hero title (descender room for italics) */
-  .vhero .reveal-line { padding-bottom: 0.14em; margin-bottom: -0.14em; --rev: 1900ms; }
-
-  /* ---- 2. Evaluation: gold thread drawing itself down the four
-          considerations (vertical twin of the division's model threads) ---- */
-  .si-eval { position: relative; }
-  .gfd-thread-v {
-    display: none;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 2px;
-    height: 100%;
-    background: linear-gradient(180deg, var(--gold-deep), var(--gold) 55%, var(--gold-soft));
-    box-shadow: 0 0 12px 1px rgba(188, 165, 109, 0.5);
-    transform: scaleY(var(--gfd-thread, 0));
-    transform-origin: top center;
-    pointer-events: none;
-    will-change: transform;
-  }
-  html:not(.js) .gfd-thread-v { display: none !important; }
-  @media (min-width: 681px) {
-    html.js .si-eval { padding-left: clamp(1.8rem, 3.5vw, 2.8rem); }
-    .gfd-thread-v { display: block; }
-  }
-  .si-eval__idx { transition: color 0.7s var(--ease-out), text-shadow 0.7s var(--ease-out); }
-  .si-eval__item.lit .si-eval__idx {
-    color: var(--gold);
-    text-shadow: 0 0 18px rgba(203, 183, 131, 0.55);
-  }
-
-  /* ---- Reduced motion: everything settles, nothing hides ---- */
-  @media (prefers-reduced-motion: reduce) {
-    html.js .vhero__img { animation: none !important; transform: none !important; }
-    .gfd-thread-v { transform: scaleY(1) !important; }
-  }
 </style>
 </head>
 <body class="v-gfd">
@@ -324,8 +266,8 @@
 
     <div class="vhero__inner">
       <span class="v-eyebrow vhero__eyebrow reveal">Strategic Investment Programs</span>
-      <h1 class="vhero__title"><span class="reveal-line" style="--d:120ms"><span>Selective structures</span></span><span class="reveal-line" style="--d:240ms"><span>for distinct</span></span><span class="reveal-line" style="--d:360ms"><span>opportunities.</span></span></h1>
-      <p class="vhero__sub reveal" style="--d:480ms">An invitation-only framework for <span class="em">qualified partners</span> requiring tailored<br />structuring, executive discretion, and long-term strategic alignment.</p>
+      <h1 class="vhero__title reveal" style="--d:120ms">Selective structures<br />for distinct<br />opportunities.</h1>
+      <p class="vhero__sub reveal" style="--d:200ms">An invitation-only framework for <span class="em">qualified partners</span> requiring tailored<br />structuring, executive discretion, and long-term strategic alignment.</p>
     </div>
 
   </section>
@@ -378,7 +320,6 @@
         <p class="v-position__note reveal" style="--d:160ms; margin-top:1.5rem;">Every engagement is assessed individually and in confidence. No two are alike, and none proceeds without direct executive conviction.</p>
       </div>
       <ul class="si-eval">
-        <li class="gfd-thread-v" aria-hidden="true" role="presentation"></li>
         <li class="si-eval__item reveal">
           <span class="si-eval__idx">01</span>
           <div class="si-eval__body">
@@ -572,45 +513,6 @@
     });
   }, { threshold: 0.6 });
   dividers.forEach(function (d) { io.observe(d); });
-})();
-</script>
-
-<script>
-/* Strategic Investment — page-local award layer: the vertical gold thread
-   drawing itself down the four considerations as the list enters view.
-   rAF-driven, guarded for reduced motion and missing elements. */
-(function () {
-  'use strict';
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var thread = document.querySelector('.gfd-thread-v');
-  var list = document.querySelector('.si-eval');
-  var steps = list ? Array.prototype.slice.call(list.querySelectorAll('.si-eval__item')) : [];
-  if (!thread || !list) return;
-
-  if (reduce) {
-    thread.style.setProperty('--gfd-thread', '1');
-    steps.forEach(function (st) { st.classList.add('lit'); });
-    return;
-  }
-
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var r = list.getBoundingClientRect();
-    var p = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / Math.min(r.height, vh * 0.8)));
-    thread.style.setProperty('--gfd-thread', p.toFixed(4));
-    var n = steps.length || 1;
-    steps.forEach(function (st, i) {
-      st.classList.toggle('lit', p >= (i + 0.55) / n);
-    });
-  }
-  function onScroll() {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
 })();
 </script>
 
